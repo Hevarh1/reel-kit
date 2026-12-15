@@ -1,5 +1,7 @@
 # Reel editing kit
 
+**Use with an AI assistant:** connect the [local MCP server](mcp_server/README.md) to inspect videos and render reels from a private workspace.
+
 Choose a workflow:
 
 - **[General reels](workflows/general/README.md):** combine multiple clips, add music and SRT captions, and choose from 12 caption styles.

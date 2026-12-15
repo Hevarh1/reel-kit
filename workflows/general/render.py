@@ -28,7 +28,7 @@ def run(args, **kw):
     subprocess.run(args, check=True, **kw)
 
 def probe(path):
-    return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)]))
+    return json.loads(subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file,pipe','-show_streams','-show_format','-of','json',str(path)]))
 
 def srt_to_ass(source, destination, style):
     font, size, color, outline, bold, width, shadow, align = STYLES[style]
@@ -94,7 +94,7 @@ def main():
             scale = ('scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920' if fit == 'cover' else 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black')
             has_audio = any(s['codec_type']=='audio' for s in info['streams'])
             target = temp / f'{i:04}.mp4'
-            cmd = ['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(start),'-i',str(path)]
+            cmd = ['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(start),'-protocol_whitelist','file,pipe','-i',str(path)]
             if not has_audio: cmd += ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
             cmd += ['-t',str(duration),'-map','0:v:0','-map', '0:a:0' if has_audio else '1:a:0', '-vf',f'{scale},fps={fps},setsar=1,format=yuv420p', '-af','aresample=48000,apad', '-c:v','libx264','-preset','veryfast','-crf','20','-c:a','aac','-ar','48000','-ac','2',str(target)]
             print(f'Preparing clip {i+1}/{len(clips)}: {path.name}', flush=True)
@@ -107,7 +107,7 @@ def main():
         cmd = ['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(joined)]
         if data.get('music'):
             music = data['music']
-            cmd += ['-stream_loop','-1','-i',str((base/music['src']).resolve()),'-filter_complex',f"[1:a]volume={float(music.get('volume', .2))}[music];[0:a][music]amix=inputs=2:duration=first:dropout_transition=0[a]",'-map','0:v:0','-map','[a]']
+            cmd += ['-stream_loop','-1','-protocol_whitelist','file,pipe','-i',str((base/music['src']).resolve()),'-filter_complex',f"[1:a]volume={float(music.get('volume', .2))}[music];[0:a][music]amix=inputs=2:duration=first:dropout_transition=0[a]",'-map','0:v:0','-map','[a]']
         if data.get('captions'):
             srt_to_ass((base/data['captions']).resolve(), temp/'captions.ass', style)
             # A relative filename in a controlled temporary directory avoids filter-path escaping.
