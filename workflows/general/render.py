@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from looks import LOOKS, look_filter
+
 # ASS colours are &HAABBGGRR. Each preset changes typography, layout or treatment.
 STYLES = {
     'clean':      ('Arial', 62, '&H00FFFFFF', '&H00000000', 1, 3, 1, 2),
@@ -65,6 +67,7 @@ def main():
     parser.add_argument('manifest', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--style', choices=STYLES, help='Override the manifest caption style')
+    parser.add_argument('--look', choices=LOOKS, help='Apply a full reel look')
     args = parser.parse_args()
     manifest = args.manifest.resolve()
     data = json.loads(manifest.read_text(encoding='utf-8'))
@@ -73,7 +76,9 @@ def main():
     if not clips: parser.error('manifest must contain at least one clip')
     fps = data.get('fps', 30)
     if not isinstance(fps, int) or not 1 <= fps <= 60: parser.error('fps must be an integer from 1 to 60')
-    style = args.style or data.get('style', 'clean')
+    look = args.look or data.get('look')
+    if look is not None and look not in LOOKS: parser.error('unknown reel look: ' + str(look))
+    style = args.style or data.get('style') or (LOOKS[look]['caption'] if look else 'clean')
     if style not in STYLES: parser.error('unknown style: ' + style)
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'): parser.error('ffmpeg and ffprobe are required')
     output = args.out.resolve()
@@ -92,6 +97,8 @@ def main():
             fit = clip.get('fit', 'cover')
             if fit not in ('cover','contain'): raise ValueError('fit must be cover or contain')
             scale = ('scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920' if fit == 'cover' else 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black')
+            if look:
+                scale += ',' + look_filter(look, duration)
             has_audio = any(s['codec_type']=='audio' for s in info['streams'])
             target = temp / f'{i:04}.mp4'
             cmd = ['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(start),'-protocol_whitelist','file,pipe','-i',str(path)]

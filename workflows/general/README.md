@@ -14,4 +14,27 @@ Each clip has `src`, optional `start` and `end` in seconds, and `fit`: `cover` c
 
 Caption styles: `clean`, `karaoke`, `bold`, `minimal`, `neon`, `editorial`, `typewriter`, `boxed`, `pop`, `documentary`, `headline`, and `pastel`. These are twelve distinct typography and layout presets. `karaoke` is a yellow caption look; SRT does not contain word timings, so it does not animate individual words. Fonts depend on those installed locally; libass substitutes missing fonts. For animated word-timed captions and graphics, use the shared `subs/`, `graphics/`, and `compose/` tools described in the main README, with the assembled reel as the clean video.
 
-The renderer overwrites the output path. It uses temporary intermediate files and re-encodes each clip for consistent dimensions and frame rate. It does not yet provide transitions, beat detection, or automatic reframing.
+The renderer overwrites the output path. It uses temporary intermediate files and re-encodes each clip for consistent dimensions and frame rate. Without a look, clips use hard cuts. It does not yet provide overlapping transitions, beat detection, or automatic reframing.
+
+## Full reel looks
+
+![Preview of the ten reel looks](../../docs/reel-looks-preview.png)
+
+The preview uses an AI-generated sample image.
+
+Use `--look cinematic` (or set `"look": "cinematic"` in the manifest) to apply a treatment to every clip. The look changes the footage's color and framing, adds graphic accents and short fades or flash cuts, and chooses a matching caption style. Use `--style` or the manifest's `style` to override the caption choice. Without a look the original behavior is unchanged.
+
+| Look | Treatment |
+|---|---|
+| `cinematic` | Warm, muted, grain and cinema bars |
+| `travel` | Bright, warm with a cream mat |
+| `energetic` | Vivid high contrast, colored edges and flash cuts |
+| `documentary` | Muted, vignette and fine frame |
+| `retro` | Faded warm color, grain and an inset frame |
+| `noir` | High-contrast monochrome and cinema bars |
+| `neon` | Cool grade and cyan/magenta frame |
+| `scrapbook` | Warm soft color, paper mat and tape accents |
+| `product` | Bright clean image in a neutral mat |
+| `news` | Cool broadcast treatment with header and ticker panels |
+
+The short fades are applied independently to each clip; they don't overlap clips or change the length. These are automatic visual treatments, not automatic editorial decisions: they do not rearrange footage, add titles, detect beats, or create a story. Some frames or captions can obscure important content, so preview and adjust your footage. All looks retain original source audio and work without captions.

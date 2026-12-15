@@ -20,7 +20,7 @@ if not WORKSPACE.is_dir():
     raise SystemExit('REEL_KIT_WORKSPACE must be an existing directory.')
 
 sys.path.insert(0, str(ROOT / 'workflows' / 'general'))
-from render import STYLES  # noqa: E402
+from render import STYLES, LOOKS  # noqa: E402
 
 mcp = FastMCP('Reel Kit')
 VIDEO_EXTENSIONS = {'.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi'}
@@ -52,7 +52,7 @@ class Clip(BaseModel):
 @mcp.tool()
 def list_styles() -> dict:
     """List available caption styles and explain their limitations."""
-    return {'styles': list(STYLES), 'note': 'These are SRT caption looks, not word-timed animations. Karaoke is a yellow look.'}
+    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
 
 
 @mcp.tool()
@@ -70,13 +70,15 @@ def inspect_video(path: str) -> dict:
 
 @mcp.tool()
 def render_reel(clips: list[Clip], output: str, captions: str | None = None,
-                style: str = 'clean', music: str | None = None,
-                music_volume: float = 0.2, fps: int = 30) -> dict:
+                style: str | None = None, music: str | None = None,
+                music_volume: float = 0.2, fps: int = 30, look: str | None = None) -> dict:
     """Render an ordered vertical reel locally. Paths are inside the workspace. Captions are an existing SRT timed to the final sequence. Never overwrites an existing output."""
     if not clips:
         raise ValueError('Provide at least one clip.')
-    if style not in STYLES:
+    if style is not None and style not in STYLES:
         raise ValueError('Unknown caption style; call list_styles.')
+    if look is not None and look not in LOOKS:
+        raise ValueError('Unknown reel look; call list_styles.')
     if not 1 <= fps <= 60 or not 0 <= music_volume <= 2:
         raise ValueError('fps must be 1–60 and music_volume must be 0–2.')
     target = local_path(output, must_exist=False, extensions={'.mp4'})
@@ -93,7 +95,11 @@ def render_reel(clips: list[Clip], output: str, captions: str | None = None,
         if clip.end is not None:
             entry['end'] = clip.end
         entries.append(entry)
-    data = {'clips': entries, 'style': style, 'fps': fps}
+    data = {'clips': entries, 'fps': fps}
+    if style is not None:
+        data['style'] = style
+    if look is not None:
+        data['look'] = look
     if captions:
         data['captions'] = str(local_path(captions, extensions={'.srt'}))
     if music:
@@ -105,7 +111,7 @@ def render_reel(clips: list[Clip], output: str, captions: str | None = None,
         result = subprocess.run([sys.executable, str(ROOT / 'workflows/general/render.py'), str(manifest), '--out', str(target)], capture_output=True, text=True, timeout=3600)
     if result.returncode:
         raise RuntimeError('Render failed: ' + (result.stderr or result.stdout)[-3000:])
-    return {'output': str(target.relative_to(WORKSPACE)), 'message': 'Rendered locally.', 'captions': bool(captions), 'style': style}
+    return {'output': str(target.relative_to(WORKSPACE)), 'message': 'Rendered locally.', 'captions': bool(captions), 'style': style or (LOOKS[look]['caption'] if look else 'clean'), 'look': look}
 
 
 if __name__ == '__main__':
