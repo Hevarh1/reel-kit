@@ -2,7 +2,7 @@
 CHUNKS.forEach((c,ci)=>{
   if(ci===0){ c.words[0].t0=-1; c.t0=-1; }   // first words are on screen from the very first frame (cover frame)
   const html=c.words.map(w=>`<span>${w.w}</span>`).join('');
-  add(html,'',(t,e)=>{
+  add(html,TH.captionCSS||'',(t,e)=>{
     if(t<c.t0-.06||t>c.end||CAPHIDE.some(([a,b])=>c.t0>=a&&c.t0<b)) return false;
     const onl=halfK(t)>.5; e.classList.toggle('onlight',onl&&!TH.darkPanel); e.classList.toggle('onpanel',onl); e.style.top=capY(t)+'px';
     e.style.fontSize=onl?(c.hero?'82px':'68px'):''; e.style.left=onl?'30px':''; e.style.width=onl?'1020px':'';

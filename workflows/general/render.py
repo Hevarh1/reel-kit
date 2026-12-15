@@ -35,6 +35,7 @@ def probe(path):
 def srt_to_ass(source, destination, style):
     font, size, color, outline, bold, width, shadow, align = STYLES[style]
     box = 3 if style in ('boxed', 'documentary') else 1
+    margin_v = 320 if align == 8 else 720
     header = f'''[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -44,7 +45,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font},{size},{color},{color},{outline},{outline},{-1 if bold else 0},0,0,0,100,100,0,0,{box},{width},{shadow},{align},100,100,320,1
+Style: Default,{font},{size},{color},{color},{outline},{outline},{-1 if bold else 0},0,0,0,100,100,0,0,{box},{width},{shadow},{align},100,240,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

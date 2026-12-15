@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Local stdio MCP interface for Reel Kit. Configure REEL_KIT_WORKSPACE first."""
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 from typing import Literal
+
+from animated import render_animated
 
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, Field
@@ -24,6 +27,7 @@ from render import STYLES, LOOKS  # noqa: E402
 
 mcp = FastMCP('Reel Kit')
 VIDEO_EXTENSIONS = {'.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi'}
+VISUAL_BEATS = ['kinetic','orbit','diagram','editorial','broadcast','scrapbook','terminal','comic','spotlight','stack']
 AUDIO_EXTENSIONS = {'.mp3', '.wav', '.m4a', '.aac', '.flac', '.ogg', '.opus'}
 
 
@@ -49,10 +53,18 @@ class Clip(BaseModel):
     fit: Literal['cover', 'contain'] = 'cover'
 
 
+class VisualBeat(BaseModel):
+    kind: Literal['kinetic','orbit','diagram','editorial','broadcast','scrapbook','terminal','comic','spotlight','stack']
+    a: float = Field(ge=0, description='Start time in seconds on the finished reel')
+    b: float = Field(gt=0, description='End time in seconds on the finished reel')
+    title: str = Field(default='', max_length=100)
+    subtitle: str = Field(default='', max_length=160)
+
+
 @mcp.tool()
 def list_styles() -> dict:
     """List available caption styles and explain their limitations."""
-    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
+    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'animated_visual_beats': VISUAL_BEATS, 'instagram_safe_zone': {'canvas': '1080x1920', 'text_area': 'x=100..840, y=270..1248', 'note': 'Conservative approximation; platform UI varies. Check long text and the final video.'}, 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
 
 
 @mcp.tool()
@@ -71,8 +83,13 @@ def inspect_video(path: str) -> dict:
 @mcp.tool()
 def render_reel(clips: list[Clip], output: str, captions: str | None = None,
                 style: str | None = None, music: str | None = None,
-                music_volume: float = 0.2, fps: int = 30, look: str | None = None) -> dict:
-    """Render an ordered vertical reel locally. Paths are inside the workspace. Captions are an existing SRT timed to the final sequence. Never overwrites an existing output."""
+                music_volume: float = 0.2, fps: int = 30, look: str | None = None,
+                visual_beats: list[VisualBeat] | None = None) -> dict:
+    """Render a reel locally. visual_beats are timed scenes in seconds on the final sequence; keep titles short and review Instagram safe areas. Captions are an existing SRT. Never overwrites output."""
+    if visual_beats:
+        for beat in visual_beats:
+            if not math.isfinite(beat.a) or not math.isfinite(beat.b) or beat.b <= beat.a:
+                raise ValueError('Visual beat times must be finite and end after start.')
     if not clips:
         raise ValueError('Provide at least one clip.')
     if style is not None and style not in STYLES:
@@ -108,10 +125,13 @@ def render_reel(clips: list[Clip], output: str, captions: str | None = None,
     with tempfile.TemporaryDirectory(prefix='reel-mcp-') as directory:
         manifest = Path(directory) / 'edit.json'
         manifest.write_text(json.dumps(data), encoding='utf-8')
-        result = subprocess.run([sys.executable, str(ROOT / 'workflows/general/render.py'), str(manifest), '--out', str(target)], capture_output=True, text=True, timeout=3600)
-    if result.returncode:
-        raise RuntimeError('Render failed: ' + (result.stderr or result.stdout)[-3000:])
-    return {'output': str(target.relative_to(WORKSPACE)), 'message': 'Rendered locally.', 'captions': bool(captions), 'style': style or (LOOKS[look]['caption'] if look else 'clean'), 'look': look}
+        intermediate = Path(directory) / 'base.mp4' if visual_beats else target
+        result = subprocess.run([sys.executable, str(ROOT / 'workflows/general/render.py'), str(manifest), '--out', str(intermediate)], capture_output=True, text=True, timeout=3600)
+        if result.returncode:
+            raise RuntimeError('Render failed: ' + (result.stderr or result.stdout)[-3000:])
+        if visual_beats:
+            render_animated(sys.executable, intermediate, target, [beat.model_dump() for beat in visual_beats], fps, Path(directory))
+    return {'output': str(target.relative_to(WORKSPACE)), 'message': 'Rendered locally.', 'captions': bool(captions), 'style': style or (LOOKS[look]['caption'] if look else 'clean'), 'look': look, 'animated_visual_beats': len(visual_beats or [])}
 
 
 if __name__ == '__main__':

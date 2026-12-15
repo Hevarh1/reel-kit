@@ -19,13 +19,14 @@ const THEMES={
  flow :{palette:{accent:'#1F8A8A',accent2:'#6FD6CF',ink:'#2B2C30',paper:'#F8F3EC'}, panelBg:p=>`linear-gradient(180deg,#fff,${p.paper})`, darkPanel:false, cards:false, glow:false, capHL:'color', takeBg:'linear-gradient(160deg,#26272B,#141416)'},
  night:{palette:{accent:'#C8FF2E',accent2:'#3FE0FF',ink:'#070A16',paper:'#0A0F24'}, panelBg:p=>`linear-gradient(180deg,${p.paper},${p.ink})`, darkPanel:true, cards:true, glow:true, capHL:'glow', takeBg:'linear-gradient(160deg,#0A0F24,#070A16)'},
  punch:{palette:{accent:'#FF4A1C',accent2:'#FFD21F',ink:'#111111',paper:'#FFFFFF'}, panelBg:p=>p.paper, darkPanel:false, cards:false, glow:false, capHL:'box', takeBg:'#111111'}};
+if(typeof EXTRA_THEMES!=='undefined') Object.assign(THEMES,EXTRA_THEMES);
 const TH=THEMES[typeof THEME==='string'&&THEMES[THEME]?THEME:'flow'], PAL=Object.assign({},TH.palette,(typeof PALETTE==='object'&&PALETTE)||{});
 const ACC=PAL.accent, ACC2=PAL.accent2, INK=PAL.ink, PAPER=PAL.paper;
 const PINK=TH.darkPanel?'#fff':INK;                     // text colour inside panels
 const PHALO=TH.darkPanel?PAL.ink:PAPER;                 // halo behind panel labels
 const WINK=TH.cards?'#fff':INK;                         // text colour of notes/words on the wall
 const WHALO=TH.cards?'none':'0 0 22px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)';
-const CARD=TH.cards?`background:rgba(7,10,22,.82);border-radius:26px;padding:18px 14px 16px;box-shadow:0 0 0 2px ${ACC}55,0 12px 40px rgba(0,0,0,.45);`:'';
+const CARD=TH.cardCSS?TH.cardCSS(PAL):(TH.cards?`background:rgba(7,10,22,.82);border-radius:26px;padding:18px 14px 16px;box-shadow:0 0 0 2px ${ACC}55,0 12px 40px rgba(0,0,0,.45);`:'');
 const GLOW=c=>TH.glow?`text-shadow:0 0 18px ${c}99,0 0 42px ${c}55;`:'';
 // presence: smooth rise in, drift out. returns [opacity, y]
 const pres=(t,a,b,din=.55,dout=.35,dy=44)=>{const p=tw(t,a,din,E.expo), q=tw(t,b-dout,dout,E.inn); return [clamp((t-a)/(din*.5))*(1-q),(1-p)*dy-q*dy*.7]};

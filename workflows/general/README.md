@@ -38,3 +38,7 @@ Use `--look cinematic` (or set `"look": "cinematic"` in the manifest) to apply a
 | `news` | Cool broadcast treatment with header and ticker panels |
 
 The short fades are applied independently to each clip; they don't overlap clips or change the length. These are automatic visual treatments, not automatic editorial decisions: they do not rearrange footage, add titles, detect beats, or create a story. Some frames or captions can obscure important content, so preview and adjust your footage. All looks retain original source audio and work without captions.
+
+## Animated overlays
+
+The shared `graphics/` renderer can add animated captions, callouts, quotes, statistics, messages, progress bars, split panels and other overlays over the assembled reel. It provides 15 themes and works with any footage. See [overlay themes and components](../overlay-themes.md) for setup and examples. The MCP `render_reel` tool can also composite timed animated visual beats over the finished reel.
