@@ -1,38 +1,111 @@
-# Reel editing kit
+<div align="center">
 
-**Use with an AI assistant:** connect the [local MCP server](mcp_server/README.md) to inspect videos and render reels from a private workspace.
+# Reel Kit
 
-Choose a workflow:
+### Your footage. Your ideas. Your edit.
 
-- **[General reels](workflows/general/README.md):** combine multiple clips, add music and SRT captions, and choose from 12 caption styles.
-- **[Talking-head reels](workflows/talking-head/README.md):** clean up speech, add word-timed animated captions and motion graphics.
+Turn clips and conversations into vertical videos with captions, motion graphics, and a local AI assistant.
 
-Both workflows share the existing graphics, audio and quality-check tools. The general workflow produces vertical video from mixed sources; the talking-head workflow below remains available for existing projects.
-
-## Open-source inspiration
-
-The general workflow and caption presets take inspiration from the template-based captions in [tscaps](https://github.com/francozanardi/tscaps), [CapCut Agentic](https://github.com/adnanemed/capcut-agentic), and the motion and caption tools in [Kerf](https://github.com/kamalivaturi/kerf). These are references rather than bundled dependencies; this kit's implementation is independent.
-
-## Talking-head reel kit
-
-Turn a raw talking-to-camera video into a finished vertical reel (Instagram Reels, TikTok, Shorts) with code instead of a timeline editor:
-
-1. **Clean cut**: remove restarts, repeated takes and long pauses without clipping word endings.
-2. **Subtitles**: word-timed, animated, from a speech-to-text JSON.
-3. **Motion graphics**: flowing ribbons, drawn lines, split screens, titles, rendered from an HTML page with transparency.
-4. **Sound**: voice polish and quiet synthesized sound effects.
-5. **Export**: 1080x1920, composited with ffmpeg.
+[Get started](#get-started) · [See what you can make](#make-it-move) · [Connect an AI assistant](#connect-an-ai-assistant) · [Explore the workflows](#choose-your-workflow)
 
 <p>
-<img src="docs/flow_sorani.gif" width="240" alt="flow design, Kurdish Sorani demo">
-<img src="docs/night_english.gif" width="240" alt="night design, English demo">
+  <img src="docs/flow_sorani.gif" width="240" alt="Animated Sorani captions and drawn graphics demo">
+  <img src="docs/night_english.gif" width="240" alt="Animated English captions and motion graphics demo">
 </p>
 
-*Demo renders over a placeholder figure (your video goes there). Yellow numbers on the stills below are seconds.*
+</div>
 
-It works for **right-to-left and left-to-right languages**. It was built for **Kurdish Sorani** (Vazirmatn typeface, Sorani transcript fixes) and ships with a Sorani demo and an English demo. One setting in `graphics/config.js` switches direction and font, so Arabic, Persian or any other language is a font and a fixes file away.
+Reel Kit is an open-source, code-driven toolkit for Reels, Shorts, and other vertical videos. Bring a collection of clips, a talking-head recording, or a mix of both. Assemble your footage, add a visual treatment, and layer in motion that fits the story.
 
-It is designed to be driven by an AI coding assistant (see `skill/SKILL.md`, a ready-made skill for Claude), but every step is a plain script you can run yourself.
+**Work locally.** The MCP server runs on your computer and does not upload your video files. Your assistant may share the conversation, filenames, or metadata with its provider depending on its settings. [Read the privacy details.](mcp_server/README.md#privacy)
+
+## Make it move
+
+Pick a look for the footage. Choose a caption treatment. Then add visual moments where they matter:
+
+| Create | What it does |
+|---|---|
+| **A complete reel** | Combine clips, trim them, frame them vertically, mix music, and export a 1080 × 1920 video. |
+| **A visual look** | Choose from 10 reel looks, including cinematic, travel, noir, scrapbook, product, and broadcast-inspired news. |
+| **A motion sequence** | Add kinetic type, orbiting graphics, drawn diagrams, paper notes, a terminal, comic bursts, spotlights, and more. |
+| **Captions** | Apply one of 12 SRT caption styles, or use the word-timed animated caption workflow. |
+| **A cleaner conversation** | Use the talking-head tools to select takes, shorten pauses, polish voice audio, and add graphics. |
+
+The visual beats are timed overlays you can combine throughout a video. The general reel looks change color, framing, accents, and clip-boundary fades. They don't automatically choose shots or cut to music. The MCP workflow accepts an existing SRT file; it doesn't transcribe speech for you.
+
+## Choose your workflow
+
+- **[General reels →](workflows/general/README.md)** Combine footage for a product launch, trip, event, screen recording, or anything else.
+- **[Talking-head videos →](workflows/talking-head/README.md)** Clean up speech and build a word-timed edit around a speaker.
+- **[Animated overlays →](workflows/overlay-themes.md)** Explore themes, visual beats, components, and Instagram placement guidance.
+- **[Local MCP server →](mcp_server/README.md)** Give a compatible AI assistant tools to inspect clips and render a reel.
+
+The tools can be used together: assemble a reel first, then add visual beats or build a custom graphics timeline over the result.
+
+## Get started
+
+You'll need **Python 3.10+**, **FFmpeg and FFprobe**, **Node.js/npm**, and an MCP-compatible assistant if you want to use the server. FFmpeg needs the `ass` filter for SRT captions. From a terminal:
+
+```sh
+git clone https://github.com/Hevarh1/reel-kit.git
+cd reel-kit
+python3 -m venv .venv
+.venv/bin/python -m pip install -r mcp_server/requirements.txt
+.venv/bin/python -m playwright install chromium
+(cd graphics && npm install)
+```
+
+On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`. For the talking-head tools, install the additional dependencies listed in [Requirements](#requirements).
+
+### Connect an AI assistant
+
+Create a folder **outside the repository** for your footage and output. Add this local server to your assistant's MCP configuration, replacing the paths with absolute paths on your computer:
+
+```json
+{
+  "mcpServers": {
+    "reel-kit": {
+      "command": "/absolute/path/to/reel-kit/.venv/bin/python",
+      "args": ["/absolute/path/to/reel-kit/mcp_server/server.py"],
+      "env": {
+        "REEL_KIT_WORKSPACE": "/absolute/path/to/my-reel-files"
+      }
+    }
+  }
+}
+```
+
+Restart the assistant if needed, then try:
+
+> Inspect my two clips, combine them into a vertical reel, use the travel look and my captions.srt file, and add an orbit title from 1 to 4 seconds.
+
+The server confines its file paths to the configured workspace and won't overwrite an existing output. Setup details, supported formats, and privacy boundaries are in the [MCP guide](mcp_server/README.md).
+
+### Prefer the command line?
+
+Create a JSON edit file from [the example](workflows/general/example.json), point it at your clips, and run:
+
+```sh
+python3 workflows/general/render.py /path/to/edit.json --look cinematic --out /path/to/reel.mp4
+```
+
+Paths inside the edit file are relative to that file. The command-line renderer overwrites its output path; captions and music are optional. See the [general reel guide](workflows/general/README.md) for the full format.
+
+## Languages and placement
+
+The graphics engine supports left-to-right and right-to-left layouts, with demos for English and Kurdish Sorani. Fonts, transcript corrections, and text direction can be configured for your language. Always review captions and placement against your footage.
+
+New MCP visual beats and SRT captions target a conservative Instagram-safe area, but app controls vary. Check the finished video for collisions with profile information, captions, and side buttons. [See the placement guide.](workflows/overlay-themes.md#instagram-safe-areas)
+
+## Built in the open
+
+Reel Kit's independent implementation draws inspiration from projects such as [tscaps](https://github.com/francozanardi/tscaps), [CapCut Agentic](https://github.com/adnanemed/capcut-agentic), [Kerf](https://github.com/kamalivaturi/kerf), and [OpenCut](https://github.com/kuntokinte/opencut). Thanks to the creators building open tools for video.
+
+---
+
+## The talking-head toolkit
+
+The following reference covers the original speech-editing and graphics pipeline. The same graphics tools can also be used over general footage.
 
 ## Requirements
 
@@ -60,7 +133,7 @@ python3 shot.py sheet_en.jpg 2 5.5 9 11.4
 
 ## Designs
 
-Pick a look with one line in `graphics/config.js`; every component and the subtitles restyle themselves.
+Pick a theme with one line in `graphics/config.js`; the panels, captions, and supported components restyle themselves. In addition to the three original themes below, 12 more are listed in the [overlay guide](workflows/overlay-themes.md).
 
 | `THEME` | Look |
 |---|---|
@@ -170,7 +243,7 @@ The result lands around -14 LUFS. All effects are synthesized, so there is nothi
 
 ## Design notes
 
-- **Safe zones (1080x1920):** keep the top ~220 px and the bottom ~420 px clear, and the right edge (x > 940) between y 900 and 1500, where the app draws its buttons. Subtitles sit at y 1330, or y 800 in split-screen mode.
+- **Safe zones (1080×1920):** aim important content inside x 100–840 and y 270–1248 for a conservative Instagram layout. The original graphics timeline can use other positions; check your captions and overlays against your actual footage and the current app interface. See the [placement guide](workflows/overlay-themes.md#instagram-safe-areas).
 - **Leave the speaker alone.** Background removal on phone footage frays around hands and hair; putting graphics "behind" the person looks cheap. Put graphics beside the head, on the chest area, or in a split panel.
 - **Flow over pop.** Lines that draw on, masks that reveal, slow drifts and gentle push-ins read as edited by a person. Boxes, pills and neon glows on everything read as a template.
 - **Split screens** suit lists and explanations; full-screen takeovers work once or twice per video.
