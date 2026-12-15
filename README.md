@@ -41,6 +41,8 @@ Mix a **reel look** for the footage with an **animated visual beat**, an **overl
 
 These change the footage treatment and add a matching default caption style. Select one with `--look` or ask your assistant to use it.
 
+![Preview of all ten reel looks on an illustrated landscape](docs/design-preview-reel-looks.png)
+
 | Look | Visual direction |
 |---|---|
 | `cinematic` | Warm, muted color, grain, cinema bars, and fades |
@@ -58,6 +60,8 @@ These change the footage treatment and add a matching default caption style. Sel
 
 These are different timed compositions—not just color changes. Combine them at different moments in the same video. The MCP server can render them over your footage.
 
+![Animated preview of all ten visual beats on an illustrated landscape](docs/design-preview-visual-beats.gif)
+
 | Beat | Visuals and motion |
 |---|---|
 | `kinetic` | Oversized typography slams in from the side |
@@ -74,6 +78,8 @@ These are different timed compositions—not just color changes. Combine them at
 ### 15 overlay themes
 
 Themes restyle supported panels, callouts, and captions. They can be used with footage of any kind in the graphics workflow.
+
+![Preview of all fifteen overlay themes on an illustrated landscape](docs/design-preview-overlay-themes.jpg)
 
 | Theme | Character |
 |---|---|
@@ -94,6 +100,8 @@ Themes restyle supported panels, callouts, and captions. They can be used with f
 | `monochrome` | Restrained black-and-white treatment |
 
 ### 12 caption styles
+
+![Preview of all twelve caption styles](docs/design-preview-captions.png)
 
 `clean` · `karaoke` · `bold` · `minimal` · `neon` · `editorial` · `typewriter` · `boxed` · `pop` · `documentary` · `headline` · `pastel`
 

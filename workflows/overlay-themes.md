@@ -2,9 +2,9 @@
 
 These themes work on any footage: talking-head, product, travel, screen recordings or mixed clips. The three original themes (`flow`, `night`, `punch`) remain available. The twelve additional themes are `editorial`, `broadcast`, `creator`, `cyber`, `terminal`, `scrapbook`, `luxury`, `sport`, `education`, `wellness`, `comic`, and `monochrome`.
 
-![Overlay theme examples](../docs/overlay-themes-preview.jpg)
+![Overlay theme examples](../docs/design-preview-overlay-themes.jpg)
 
-The preview uses a generated sample image. Each panel shows a callout, progress bar and caption in the selected theme; the three original themes and the new themes use the same component timeline. Theme choices change colors, panel backgrounds, selected text emphasis, card treatments and caption typography. They do not automatically place graphics or edit footage.
+The preview uses a simple illustrated sample background. Each panel shows a callout, progress bar and caption in the selected theme; the three original themes and the new themes use the same component timeline. Theme choices change colors, panel backgrounds, selected text emphasis, card treatments and caption typography. They do not automatically place graphics or edit footage.
 
 In `graphics/config.js`, choose a theme and remove or adjust `PALETTE` if it overrides the theme's colors:
 

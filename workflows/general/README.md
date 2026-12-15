@@ -18,9 +18,9 @@ The renderer overwrites the output path. It uses temporary intermediate files an
 
 ## Full reel looks
 
-![Preview of the ten reel looks](../../docs/reel-looks-preview.png)
+![Preview of the ten reel looks](../../docs/design-preview-reel-looks.png)
 
-The preview uses an AI-generated sample image.
+The preview uses a simple illustrated sample background.
 
 Use `--look cinematic` (or set `"look": "cinematic"` in the manifest) to apply a treatment to every clip. The look changes the footage's color and framing, adds graphic accents and short fades or flash cuts, and chooses a matching caption style. Use `--style` or the manifest's `style` to override the caption choice. Without a look the original behavior is unchanged.
 
