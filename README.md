@@ -33,6 +33,72 @@ Pick a look for the footage. Choose a caption treatment. Then add visual moments
 
 The visual beats are timed overlays you can combine throughout a video. The general reel looks change color, framing, accents, and clip-boundary fades. They don't automatically choose shots or cut to music. The MCP workflow accepts an existing SRT file; it doesn't transcribe speech for you.
 
+## The design library
+
+Mix a **reel look** for the footage with an **animated visual beat**, an **overlay theme**, and a **caption style**. Each category controls a different part of the edit.
+
+### 10 reel looks
+
+These change the footage treatment and add a matching default caption style. Select one with `--look` or ask your assistant to use it.
+
+| Look | Visual direction |
+|---|---|
+| `cinematic` | Warm, muted color, grain, cinema bars, and fades |
+| `travel` | Bright, warm footage in an airy cream frame |
+| `energetic` | Vivid contrast, colored edges, and flash cuts |
+| `documentary` | Muted color, vignette, and a fine frame |
+| `retro` | Faded warmth, grain, an inset frame, and flashes |
+| `noir` | High-contrast monochrome with cinema bars |
+| `neon` | Cool color with cyan and magenta framing |
+| `scrapbook` | Soft warmth, a paper mat, and tape accents |
+| `product` | Bright footage in a clean, neutral frame |
+| `news` | Cool broadcast-inspired bars and graphic rules |
+
+### 10 animated visual beats
+
+These are different timed compositions—not just color changes. Combine them at different moments in the same video. The MCP server can render them over your footage.
+
+| Beat | Visuals and motion |
+|---|---|
+| `kinetic` | Oversized typography slams in from the side |
+| `orbit` | Elliptical tracks and an orbiting dot reveal a title |
+| `diagram` | A curved path draws itself between nodes |
+| `editorial` | A chapter number and serif title wipe on |
+| `broadcast` | A live tag and lower-third bars wipe into view |
+| `scrapbook` | A tilted paper note, tape, and star drop in |
+| `terminal` | A console reveals text with a blinking cursor |
+| `comic` | A burst and outlined lettering slam across the frame |
+| `spotlight` | A circular mask reveals a focused area and title |
+| `stack` | Colored cards drop into a layered stack |
+
+### 15 overlay themes
+
+Themes restyle supported panels, callouts, and captions. They can be used with footage of any kind in the graphics workflow.
+
+| Theme | Character |
+|---|---|
+| `flow` | Soft paper and drawn lines |
+| `night` | Dark cards and neon glow |
+| `punch` | Heavy type and highlighter accents |
+| `editorial` | Serif typography and warm editorial accents |
+| `broadcast` | Bold news-inspired blocks |
+| `creator` | Bright, bold creator-style callouts |
+| `cyber` | Glowing sci-fi outlines |
+| `terminal` | Monospace text and console-inspired graphics |
+| `scrapbook` | Warm paper-inspired cards and dotted textures |
+| `luxury` | Refined serif typography and gold accents |
+| `sport` | High-contrast, italic, energetic type |
+| `education` | Rounded cards and clear instructional colors |
+| `wellness` | Gentle greens and soft rounded cards |
+| `comic` | Dotted textures and bold, bright emphasis |
+| `monochrome` | Restrained black-and-white treatment |
+
+### 12 caption styles
+
+`clean` · `karaoke` · `bold` · `minimal` · `neon` · `editorial` · `typewriter` · `boxed` · `pop` · `documentary` · `headline` · `pastel`
+
+These are SRT caption treatments. `karaoke` is a yellow look, not word-by-word animation; the separate word-timed workflow can animate transcript-based captions.
+
 ## Choose your workflow
 
 - **[General reels →](workflows/general/README.md)** Combine footage for a product launch, trip, event, screen recording, or anything else.
