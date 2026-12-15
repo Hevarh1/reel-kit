@@ -1,0 +1,10 @@
+{
+  "fps": 30,
+  "style": "editorial",
+  "clips": [
+    {"src": "clip-one.mp4", "start": 0, "end": 3.5, "fit": "cover"},
+    {"src": "clip-two.mp4", "start": 1, "end": 5, "fit": "contain"}
+  ],
+  "captions": "captions.srt",
+  "music": {"src": "music.mp3", "volume": 0.2}
+}

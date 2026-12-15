@@ -1,4 +1,17 @@
-# Talking-head reel kit
+# Reel editing kit
+
+Choose a workflow:
+
+- **[General reels](workflows/general/README.md):** combine multiple clips, add music and SRT captions, and choose from 12 caption styles.
+- **[Talking-head reels](workflows/talking-head/README.md):** clean up speech, add word-timed animated captions and motion graphics.
+
+Both workflows share the existing graphics, audio and quality-check tools. The general workflow produces vertical video from mixed sources; the talking-head workflow below remains available for existing projects.
+
+## Open-source inspiration
+
+The general workflow and caption presets take inspiration from the template-based captions in [tscaps](https://github.com/francozanardi/tscaps), [CapCut Agentic](https://github.com/adnanemed/capcut-agentic), and the motion and caption tools in [Kerf](https://github.com/kamalivaturi/kerf). These are references rather than bundled dependencies; this kit's implementation is independent.
+
+## Talking-head reel kit
 
 Turn a raw talking-to-camera video into a finished vertical reel (Instagram Reels, TikTok, Shorts) with code instead of a timeline editor:
 
