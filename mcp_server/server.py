@@ -11,7 +11,7 @@ from typing import Literal
 
 from animated import render_animated
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP, Image
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,8 +24,21 @@ if not WORKSPACE.is_dir():
 
 sys.path.insert(0, str(ROOT / 'workflows' / 'general'))
 from render import STYLES, LOOKS  # noqa: E402
+sys.path.insert(0, str(ROOT / 'workflows' / 'motion'))
+import studio as motion_studio  # noqa: E402
 
-mcp = FastMCP('Reel Kit')
+mcp = FastMCP('Reel Kit', instructions=(
+    'For a request to make a video from a simple English or Kurdish prompt, use '
+    'start_motion_film. The connected assistant chooses the script, style, fonts, '
+    'camera, transitions and sound, then authors, proofs, renders and reviews the '
+    'film without routine stage approvals. Plan real subject action inside scenes, '
+    'use BRAND-DIRECTION.md to author subject-specific brand art and transformations, '
+    'LIVING-CINEMA.md and stable local clocks through cinematic handoffs, '
+    'and honor explicit style requests. Creating a project is not delivery. '
+    'Full-library source production uses the coding assistant’s file/terminal '
+    'tools and the supplied production commands. Data-only clients use the '
+    'separate plan renderer and must not claim full source rendering.'
+))
 VIDEO_EXTENSIONS = {'.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi'}
 VISUAL_BEATS = ['kinetic','orbit','diagram','editorial','broadcast','scrapbook','terminal','comic','spotlight','stack']
 AUDIO_EXTENSIONS = {'.mp3', '.wav', '.m4a', '.aac', '.flac', '.ogg', '.opus'}
@@ -62,9 +75,113 @@ class VisualBeat(BaseModel):
 
 
 @mcp.tool()
+def start_motion_film(prompt: str, project: str | None = None,
+                      language: Literal['auto','en','ckb','ar','fa','ku'] = 'auto') -> dict:
+    """Start making a finished original video from one simple Kurdish or English prompt. Use this first for prompt-to-video requests; no footage or technical choices required. Auto-selects output-language typography and motion direction, creates the full Cinetic project, and returns the complete author/proof/render/review handoff. The connected coding assistant must execute those steps and deliver the MP4, not stop at this packet. Does not itself call a language model or execute film source."""
+    from prompt_film import start
+    if project is not None:
+        local_path(project,must_exist=False)
+    return start(prompt,WORKSPACE,project=project,language=language)
+
+
+@mcp.prompt()
+def make_video(prompt: str) -> str:
+    """Make an original Reel Kit video from an English or Kurdish description, with live scene action and cinematic handoffs unless another style is requested."""
+    return ('Use Reel Kit start_motion_film with the following prompt. Complete the '
+            'returned authoring, proof, sound, render and decoded review steps in '
+            'this request. Choose the creative details yourself and deliver a '
+            'playable MP4 with editable source and credits. Prompt: ' + prompt)
+
+
+@mcp.tool()
 def list_styles() -> dict:
     """List available caption styles and explain their limitations."""
-    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'animated_visual_beats': VISUAL_BEATS, 'instagram_safe_zone': {'canvas': '1080x1920', 'text_area': 'x=100..840, y=270..1248', 'note': 'Conservative approximation; platform UI varies. Check long text and the final video.'}, 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
+    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'animated_visual_beats': VISUAL_BEATS, 'motion_studio': {'tools': ['start_motion_film','direct_motion_brief','motion_library','motion_guidance','create_motion_project','preview_motion_film','render_motion_film','review_motion_film','review_content_motion'], 'scenes': ['canvas','jump'], 'transitions': list(motion_studio.TRANSITIONS), 'library_entries': 192, 'engines': ['studio','remotion'], 'languages': ['en','ckb'], 'note': 'Create original films without footage. The assistant authors scenes from the prompt; call motion_guidance first.'}, 'instagram_safe_zone': {'canvas': '1080x1920', 'text_area': 'x=100..840, y=270..1248', 'note': 'Conservative approximation; platform UI varies. Check long text and the final video.'}, 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
+
+
+@mcp.tool()
+def motion_guidance(topic: Literal['overview','direction','effects','type','tools','library','designs','camera','sound','kurdish','rendering'] = 'overview') -> dict:
+    """Read built-in Cinetic Studio guidance before turning a prompt into an original film. The assistant directs and authors scenes; no local LLM or remote media upload is involved."""
+    result=motion_studio.guidance(topic)
+    result['reel_kit_workflow']=(ROOT/'skill/motion.md').read_text()
+    result['plan_format']=(ROOT/'workflows/motion/README.md').read_text()
+    return result
+
+
+@mcp.tool()
+def motion_library(query: str = '', category: str | None = None, language: str = 'auto', limit: int = 12) -> dict:
+    """Find motion building blocks by what the brief needs: typography, transitions, camera, UI, objects, backgrounds, designs or Studio effects. Includes joined-script cautions. The assistant chooses and adapts them; Remotion pieces require a Remotion project."""
+    from library import search
+    return search(query,category,language,limit)
+
+
+@mcp.tool()
+def review_content_motion(path: str, regions: list[dict]) -> dict:
+    """Check pixel evolution INSIDE fixed scene regions of a locked-camera proof. The assistant supplies normalized x/y/width/height and a name for each region; the user need not name coordinates. Helps catch static content inside moving boxes. Requires a fixed camera/frame: it does not track or subtract camera motion, and cannot judge narrative quality. Inspect actual subject/state changes too."""
+    from content_motion import inspect
+    return inspect(local_path(path,extensions=VIDEO_EXTENSIONS),regions)
+
+
+@mcp.tool()
+def direct_motion_brief(brief: str, language: Literal['auto','en','ckb','ar','fa','ku'] = 'auto', treatment: str = 'auto') -> dict:
+    """Turn a simple brief into a production packet: language/font defaults, treatment choices, relevant library candidates and the creative steps the assistant must perform. This is direction guidance, not an automatic language-model generator."""
+    from library import brief_packet
+    return brief_packet(brief,language,treatment)
+
+
+@mcp.tool()
+def create_motion_project(project: str, brief: str, starter: Literal['original','jump'] = 'original',
+                          format: Literal['portrait','landscape'] = 'portrait',
+                          ink: Literal['Cobalt','Coral','Lagoon'] = 'Cobalt',
+                          language: Literal['auto','en','ckb','ar','fa','ku'] = 'auto',
+                          engine: Literal['studio','remotion'] = 'studio') -> dict:
+    """Create a new editable film project inside the workspace. Original projects preserve the brief and await scenes authored by the assistant. Jump is the real upstream five-second ink reference, with fixed outlined text."""
+    folder=local_path(project,must_exist=False)
+    if not folder.parent.is_dir():raise ValueError('Project parent directory must already exist.')
+    width,height=(1080,1920) if format=='portrait' else (1920,1080)
+    result=motion_studio.create_project(folder,brief,starter=starter,width=width,height=height,ink=ink,language=language,engine=engine)
+    result['project']=str(folder.relative_to(WORKSPACE))
+    if engine=='studio':result['plan']=str((folder/'plan.json').relative_to(WORKSPACE))
+    return result
+
+
+@mcp.tool()
+def preview_motion_film(plan: dict, output: str, times: list[float]) -> Image:
+    """Render 1–16 concrete frames of the assistant-authored motion plan and return the PNG sheet for visual review. output is a fresh PNG inside the workspace. Read motion_guidance for the plan schema. Requires motion dependencies."""
+    target=local_path(output,must_exist=False,extensions={'.png'})
+    motion_studio.preview(plan,target,WORKSPACE,times)
+    return Image(path=str(target))
+
+
+@mcp.tool()
+def render_motion_film(plan: dict, output: str) -> dict:
+    """Render an original film from an assistant-authored data plan, without source-code execution. Supports vector layers, animated text/images, native Jump, Cinetic transitions, local music and contact effects. Saves the source plan alongside the fresh MP4; never overwrites. Read motion_guidance first."""
+    target=local_path(output,must_exist=False,extensions={'.mp4'})
+    motion_studio.check_output(target,WORKSPACE,'.mp4')
+    motion_studio.validate(plan,WORKSPACE)
+    source=target.with_suffix('.motion.json')
+    # Validate companion paths as carefully as the movie destination, including symlinks.
+    local_path(str(source),must_exist=False,extensions={'.json'})
+    encoded=json.dumps(plan,ensure_ascii=False,indent=2)+'\n'
+    if source.exists():
+        if source.read_text(encoding='utf-8')!=encoded:
+            raise FileExistsError('A different source plan already exists; choose a fresh output filename.')
+    else:
+        with source.open('x',encoding='utf-8') as file:file.write(encoded)
+    result=motion_studio.render(plan,target,WORKSPACE)
+    result['output']=str(target.relative_to(WORKSPACE));result['source_plan']=str(source.relative_to(WORKSPACE))
+    result['asset_base']=str(WORKSPACE)
+    return result
+
+
+@mcp.tool()
+def review_motion_film(path: str, report_folder: str, silent: bool = False) -> dict:
+    """Check the encoded motion film with Cinetic Studio: timestamps, frames, color tags, audio loudness and true peak. Writes sheets and an HTML review into a fresh workspace folder. Set silent for an intentionally silent film; playback and listening still need human/agent review."""
+    movie=local_path(path,extensions={'.mp4','.mov','.m4v'})
+    folder=local_path(report_folder,must_exist=False)
+    result=motion_studio.review(movie,folder,WORKSPACE,silent)
+    result['report_folder']=str(folder.relative_to(WORKSPACE))
+    return result
 
 
 @mcp.tool()

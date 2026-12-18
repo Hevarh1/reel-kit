@@ -6,6 +6,30 @@ __pycache__/
 *.wav
 *.flac
 *.mp3
+package-lock.json
 
 # Personal edits and media belong outside the repository.
 /projects/
+
+# Optional isolated motion environment and generated films.
+/.venv-motion/
+/examples/motion/exports/
+
+# Local OS files and downloaded browser runtime.
+.DS_Store
+.remotion/
+
+# Generated promo renders, captures, analysis and machine-local job state.
+/promo/*/exports/
+/promo/*/out/
+/promo/*/stills/
+/promo/*/review-stills/
+/promo/*/master-review*/
+/promo/*/audio/
+/promo/*/reel-kit-job.json
+/promo/*/pace*.json
+/promo/*/output/
+/promo/reel-kit-cinetic/assets/
+/promo/reel-kit-cinetic/scene/
+# Also ignore node_modules when it is a symlink to shared dependencies.
+node_modules

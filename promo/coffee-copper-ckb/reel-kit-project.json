@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "engine": "remotion",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "language": "ckb",
+  "starter_sha256": "46278d52da21eb317d39396f2f68562ab75597523b4415d5a288aabf69b17c81"
+}

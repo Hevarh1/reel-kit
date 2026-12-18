@@ -1,0 +1,6 @@
+numpy
+scipy
+skia-python
+uharfbuzz
+opencv-python
+python-bidi>=0.6,<1

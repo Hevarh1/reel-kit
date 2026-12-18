@@ -1,0 +1,724 @@
+{
+  "brief": "Create a long cinematic Kurdish Reel Kit feature showcase. Show every feature family: prompt direction, shaped typography, living scenes, objects, UI, camera depth, transitions, ink/pixels, bilingual text, sound, editing and export. Original style and score; real internal motion and transformations. Deliver finished vertical video.",
+  "language": "ckb",
+  "font": "Vazirmatn",
+  "direction": "rtl",
+  "defaults": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": "Choose the shortest duration that proves the idea."
+  },
+  "treatments": {
+    "cinematic": {
+      "name": "Cinematic",
+      "palette": [
+        "#060b12",
+        "#a4ffe0",
+        "#f1f6f5",
+        "#575299"
+      ],
+      "description": "Connected camera travel, dimensional surfaces, selective focus and strong scene handoffs. Keep joined type in a clear foreground reading plane. Adapt the world to the subject; do not repeat a portal in every film.",
+      "search": "FaceDive WhipGate DepthField RackFocus PullTilt GrowIris LightSweep"
+    },
+    "editorial": {
+      "name": "Editorial",
+      "palette": [
+        "#faf9f6",
+        "#15171a",
+        "#315cce"
+      ],
+      "description": "Clear shaped type, generous spacing, deliberate cuts and one visual argument.",
+      "search": "calm editorial line camera"
+    },
+    "ink": {
+      "name": "Ink",
+      "palette": [
+        "#faf9f6",
+        "#154cf7",
+        "#ff5f19"
+      ],
+      "description": "Material color, printed texture, anticipation, contact and shaped-ink transformations.",
+      "search": "ink morph print contact"
+    },
+    "product": {
+      "name": "Product",
+      "palette": [
+        "#f5f7fa",
+        "#172034",
+        "#487af0"
+      ],
+      "description": "One task, authentic UI state changes, close detail and a connected result.",
+      "search": "ui window control camera join"
+    },
+    "playful": {
+      "name": "Playful",
+      "palette": [
+        "#f9ebda",
+        "#273344",
+        "#f26b3a"
+      ],
+      "description": "Soft physical motion, changing scale, expressive objects and readable payoffs.",
+      "search": "playful object shape loop"
+    },
+    "atmospheric": {
+      "name": "Atmospheric",
+      "palette": [
+        "#10131d",
+        "#ecedf5",
+        "#91b3ff"
+      ],
+      "description": "Controlled depth, local focus, light and a restrained musical arc.",
+      "search": "depth focus light camera calm"
+    },
+    "explainer": {
+      "name": "Explainer",
+      "palette": [
+        "#f2f5ed",
+        "#203b35",
+        "#b5dc62"
+      ],
+      "description": "A clear question, moving evidence, comparisons, diagrams and a visual answer.",
+      "search": "build list control emphasis line"
+    }
+  },
+  "recommended_treatment": "cinematic",
+  "tools": {
+    "total_available": 217,
+    "categories": {
+      "type": 43,
+      "turn": 23,
+      "fx": 21,
+      "camera": 11,
+      "ui": 35,
+      "host": 7,
+      "object": 26,
+      "ground": 12,
+      "design": 14,
+      "authoring": 3,
+      "studio": 22
+    },
+    "matches": [
+      {
+        "name": "GrowIris",
+        "category": "turn",
+        "purpose": [
+          "join"
+        ],
+        "subject": [
+          "button",
+          "card",
+          "shape"
+        ],
+        "mood": [
+          "calm",
+          "bold"
+        ],
+        "frames": 6,
+        "summary": "a circle, rounded box or ellipse grows out of an object until it is the next scene, which settles from smaller inside",
+        "use": "carries the press: a button, a pill or a card grows into the scene it promises (cause and effect)",
+        "caution": "start it where the object really is; content far from the opening point leaves an almost empty plate",
+        "reel": {
+          "film": "library-turns",
+          "from": 305,
+          "to": 416
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/turns/GrowIris.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-turns.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "GrowIris",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "WhipGate",
+        "category": "turn",
+        "purpose": [
+          "join"
+        ],
+        "subject": [
+          "frame",
+          "scene"
+        ],
+        "mood": [
+          "bold"
+        ],
+        "frames": 22,
+        "summary": "an accelerating whip, a two-frame gate inside the blur, and the next scene arriving at whip speed, its smear clearing",
+        "use": "carries the motion: a fast whip between two scenes on one ground tone",
+        "caution": "both scenes should share a ground tone; the gate does not hide a jump from light to dark",
+        "reel": {
+          "film": "library-turns",
+          "from": 511,
+          "to": 584
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/turns/WhipGate.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-turns.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "WhipGate",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "FaceDive",
+        "category": "turn",
+        "purpose": [
+          "join"
+        ],
+        "subject": [
+          "shape",
+          "icon",
+          "scene"
+        ],
+        "mood": [
+          "bold",
+          "technical"
+        ],
+        "frames": 12,
+        "summary": "the camera dives through a polygon face (a hexagon cube face, a tile) that already holds the next scene; the face outruns its picture",
+        "use": "carries the object: its face already holds the next scene; for a diagram of objects where one of them is the next subject",
+        "caution": "draw nothing over the face; it must be the subject, not a decoration; it is flatter than planned and the inside does not turn",
+        "reel": {
+          "film": "library-turns",
+          "from": 1032,
+          "to": 1113
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/turns/FaceDive.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-turns.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "FaceDive",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "LightSweep",
+        "category": "fx",
+        "purpose": [
+          "emphasis"
+        ],
+        "subject": [
+          "card",
+          "button"
+        ],
+        "mood": [
+          "calm",
+          "bold"
+        ],
+        "frames": 12,
+        "summary": "a sheen crosses a surface once, a soft bell of light with no hard rim (a hot leading line only with edge), clipped to the box",
+        "use": "a card, a button or a glass panel at the moment it matters",
+        "caution": "once per surface; a sweep on everything is wallpaper",
+        "reel": {
+          "film": "library-fx",
+          "from": 0,
+          "to": 65
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/fx/LightSweep.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-fx.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "LightSweep",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "DepthField",
+        "category": "camera",
+        "purpose": [
+          "enter",
+          "exit",
+          "idle"
+        ],
+        "subject": [
+          "layer",
+          "card",
+          "icon"
+        ],
+        "mood": [
+          "calm",
+          "technical"
+        ],
+        "frames": 20,
+        "summary": "a field of chips at different depths: they arrive large from outside and shrink into place at their own speeds, drift apart, and fly out past the edges on a push",
+        "use": "the many things a product connects (teams, tools, sources) gathering round one centre, and leaving it",
+        "caution": "5-12 things at three or more depths, never on a grid; the centre stays sharp and still",
+        "reel": {
+          "film": "library-camera",
+          "from": 190,
+          "to": 279
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/camera/DepthField.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-camera.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "DepthField",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "PullTilt",
+        "category": "camera",
+        "purpose": [
+          "enter",
+          "idle"
+        ],
+        "subject": [
+          "card",
+          "window"
+        ],
+        "mood": [
+          "calm",
+          "technical"
+        ],
+        "frames": 11,
+        "summary": "from close on the corner of a card the camera pulls back and swings round it, so the card turns away in perspective and its footer shows, then keeps drifting",
+        "use": "introducing a product surface as an object: a composer, a window, a dialog",
+        "caution": "the card must be finished at the close view; give it a real shadow",
+        "reel": {
+          "film": "library-camera",
+          "from": 340,
+          "to": 419
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/camera/PullTilt.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-camera.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "PullTilt",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "RackFocus",
+        "category": "camera",
+        "purpose": [
+          "enter",
+          "emphasis"
+        ],
+        "subject": [
+          "scene",
+          "window"
+        ],
+        "mood": [
+          "calm",
+          "editorial"
+        ],
+        "frames": 8,
+        "summary": "the lens finds its subject: the shot arrives soft and snaps sharp under a slow push, or the picture softens for a moment and refocuses",
+        "use": "the arrival of a screen or picture the viewer must read next; a change of state",
+        "caution": "keep the soft part short (6-8 f); one per scene",
+        "reel": {
+          "film": "library-camera",
+          "from": 420,
+          "to": 469
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/camera/RackFocus.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-camera.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "RackFocus",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      }
+    ],
+    "language": "ckb",
+    "note": "Catalog entries are creative building blocks, not automatic quality guarantees. Remotion projects include Reel Kit joined-script overlays; upstream cautions remain visible. Verification covers sampled fixtures with Inter/Vazirmatn, not every prop, font or future film. Studio helpers work in custom Python source."
+  },
+  "subject_tools": {
+    "total_available": 217,
+    "categories": {
+      "type": 43,
+      "turn": 23,
+      "fx": 21,
+      "camera": 11,
+      "ui": 35,
+      "host": 7,
+      "object": 26,
+      "ground": 12,
+      "design": 14,
+      "authoring": 3,
+      "studio": 22
+    },
+    "matches": [
+      {
+        "name": "ActiveScene",
+        "category": "authoring",
+        "engine": "reel-kit",
+        "summary": "Original evolving artwork: assembly, deforming flow/terrain and growing networks. Optional material for an authored scene.",
+        "tags": "subject build transform object state internal motion live artwork",
+        "source": "workflows/motion/recipes/ActiveScene.tsx",
+        "joined_script": "preserve_shaped_runs"
+      },
+      {
+        "name": "FloorTilt",
+        "category": "camera",
+        "purpose": [
+          "build",
+          "join"
+        ],
+        "subject": [
+          "layer",
+          "line",
+          "pattern"
+        ],
+        "mood": [
+          "bold",
+          "technical"
+        ],
+        "frames": 13,
+        "summary": "the flat ground a line sits on tilts away into a floor seen from above and turned, so the line lies on it and the next things land on it",
+        "use": "turning a statement into a place: the floor the next objects stand on",
+        "caution": "the plane must carry a grid or a block so the tilt reads; land things after the tilt",
+        "reel": {
+          "film": "library-camera",
+          "from": 280,
+          "to": 339
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/camera/FloorTilt.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-camera.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "FloorTilt",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "InkLine",
+        "category": "type",
+        "purpose": [
+          "enter",
+          "build"
+        ],
+        "subject": [
+          "line",
+          "word"
+        ],
+        "mood": [
+          "calm",
+          "editorial"
+        ],
+        "frames": 45,
+        "summary": "a centred line built word by word: each word cuts on in a tint (grey, a hue path, warm light) and inks while the line re-centres, most of the move on the arrival frame",
+        "use": "the voice-over line: a statement said word by word on the voice or the beat",
+        "caution": "one word every 6-12 frames; faster and the tint never shows; pass fit when the line could outgrow the frame (it sets the whole line smaller from the first word, never a size jump per word); the heat path is a fair match only",
+        "reel": {
+          "film": "library-type",
+          "from": 1281,
+          "to": 1520
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/type/InkLine.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-type.md",
+        "joined_script": "whole_run_review",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "InkLine",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "CornerLine",
+        "category": "type",
+        "purpose": [
+          "enter",
+          "build"
+        ],
+        "subject": [
+          "line",
+          "word"
+        ],
+        "mood": [
+          "editorial",
+          "technical"
+        ],
+        "frames": 40,
+        "summary": "a line built word by word inside four small corner marks that jump outward as it widens; the marks arrive as doubled dashes that collapse to squares",
+        "use": "one framed statement: a tagline, a definition, the line the film is about",
+        "caution": "structure for one line at a time; never frame every line of a film; a fair match only: the doubled-dash arrival is short and small and reads only at full size",
+        "reel": {
+          "film": "library-type",
+          "from": 1669,
+          "to": 1738
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/type/CornerLine.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-type.md",
+        "joined_script": "whole_run_review",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "CornerLine",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "MorphBox",
+        "category": "fx",
+        "purpose": [
+          "build",
+          "join"
+        ],
+        "subject": [
+          "card",
+          "window",
+          "shape"
+        ],
+        "mood": [
+          "calm",
+          "technical"
+        ],
+        "frames": 14,
+        "summary": "one rounded shape becomes the next (a pill, a card, a window), each stage's content wiping in behind a soft edge",
+        "use": "carries the object: one surface that changes shape keeps the eye; for thinking becoming an answer, a pill becoming a card becoming a window",
+        "caution": "keep the stages in one surface colour; lay each stage's content out at that stage's size; morphBoxAt gives the box on any frame",
+        "reel": {
+          "film": "library-fx",
+          "from": 366,
+          "to": 465
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/fx/MorphBox.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-fx.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "MorphBox",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "RowTrack",
+        "category": "camera",
+        "purpose": [
+          "idle",
+          "build"
+        ],
+        "subject": [
+          "list",
+          "card",
+          "photo"
+        ],
+        "mood": [
+          "calm",
+          "editorial"
+        ],
+        "frames": 100,
+        "summary": "the camera tracks sideways along a row of slots, cards or years at a constant height, slowing steadily, each one taking its turn at the centre",
+        "use": "a row of things that belong together (a tray, a timeline, a shelf) shown as one long object instead of cuts",
+        "caution": "end on a slow crawl, never a dead stop, never a reverse; its lowered smear was seen in a preview only",
+        "reel": {
+          "film": "library-camera",
+          "from": 634,
+          "to": 743
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/camera/RowTrack.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-camera.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "RowTrack",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "GitHubIssueCard",
+        "category": "host",
+        "purpose": [
+          "build"
+        ],
+        "subject": [
+          "card"
+        ],
+        "mood": [
+          "technical"
+        ],
+        "frames": 6,
+        "summary": "one GitHub Projects card (state glyph, repo and number, title, labels, assignees) that can lift and ride a pointer",
+        "use": "a card carried out of its column",
+        "caution": "thumb is the product's own attachment: only when the story attaches something",
+        "reel": {
+          "film": "library-hosts",
+          "from": 50,
+          "to": 90,
+          "shownIn": "GitHubIssueColumn"
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/hosts/GitHubIssueCard.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-hosts.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "GitHubIssueColumn",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      },
+      {
+        "name": "Cream",
+        "category": "design",
+        "purpose": [
+          "build"
+        ],
+        "subject": [
+          "palette",
+          "type"
+        ],
+        "mood": [
+          "calm",
+          "editorial"
+        ],
+        "frames": 75,
+        "summary": "a warm cream ground, calm grotesk statements, a text serif for the greeting, a faithful light UI, one earthy accent, two faint circles turning",
+        "use": "an assistant or writing product shown doing one task end to end",
+        "caution": "the serif for one role only; no full stops on the lines",
+        "reel": {
+          "film": "library-designs",
+          "from": 450,
+          "to": 524
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/designs/Cream.ts",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-designs.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames.",
+        "reel_kit_verification": {
+          "status": "sampled_fixture_passed",
+          "languages": [
+            "en",
+            "ckb"
+          ],
+          "sampled_frames_per_language": 24,
+          "portrait_samples_per_language": 2,
+          "fixture": "Cream",
+          "adaptation": "native choreography with script font/measurement scope"
+        }
+      }
+    ],
+    "language": "ckb",
+    "note": "Catalog entries are creative building blocks, not automatic quality guarantees. Remotion projects include Reel Kit joined-script overlays; upstream cautions remain visible. Verification covers sampled fixtures with Inter/Vazirmatn, not every prop, font or future film. Studio helpers work in custom Python source."
+  },
+  "motion_layers": {
+    "subject": "What acts, deforms, assembles or changes state inside each shot? Name the consequence.",
+    "internal_timeline": "Plan meaningful internal development through held scenes; allow deliberate still reading windows. Honor the brief rather than adding constant decoration.",
+    "camera": "Support the subject. Moving a container or camera alone does not make its contents develop.",
+    "handoff": "Carry a real object, shape or consequence into the next scene.",
+    "proof": "Review a locked-camera version with fixed frames. Measure content regions with review_content_motion and inspect the actual changing subject."
+  },
+  "constraints": "Honor detailed direction, supplied assets, timing, brand and requested review stages. These recommendations are defaults, not overrides.",
+  "steps": [
+    "Write the promise and three distinct openings; choose the clearest.",
+    "Select one treatment and a connected transformation from the catalog.",
+    "Write the timed words, beats, handoffs and sound contacts.",
+    "Build the hardest two seconds and inspect actual frames, including Kurdish shaping.",
+    "Render, compare the weak passage, polish and check the encoded export."
+  ],
+  "contract": "The user supplies the idea. The assistant chooses typography, palette, timing, devices and renderer. Never ask the user to specify API names or substitute the brief into the Jump sample."
+}

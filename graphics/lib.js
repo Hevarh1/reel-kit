@@ -174,3 +174,56 @@ function codeWall(i,lines,o={}){ const K=TK[i], A=K.a+.35, B=K.b, cps=o.cps||((l
     lines.forEach((l,k)=>{ const m=Math.round(clamp(n-starts[k],0,l.length)); if(rows[k].dataset.m!=m){ rows[k].dataset.m=m; rows[k].innerHTML=esc(l.slice(0,m)).replace(/(\/\/.*)$/,`<span style="color:#6B7280">$1</span>`).replace(/\b(const|let|function|return|if|else|for|import|from|def|class|await|async)\b/g,`<span style="color:${ACC2}">$1</span>`); } if(n>=starts[k]){cr=k;cc=m;} });
     const cu=e.querySelector('.cur'); cu.style.left=(96+cc*(o.fs||34)*.6)+'px'; cu.style.top=(cr*1.55*(o.fs||34)+6)+'px'; cu.style.opacity=(Math.floor(t*2.5)%2||n<off)?1:0;
     e.style.transform=`translateY(${-Math.max(0,cr-14)*1.55*(o.fs||34)}px)`;},'',TKC[i]); }
+
+// ---------------- 3D (three.js) ----------------
+// Needs three.js: run `npm install` in this folder. One shared WebGL renderer draws every 3D scene into its own
+// 2D canvas, so there is no browser limit on the number of scenes and every frame is still a pure function of t.
+let _gl=null;
+function _renderer(w,h){
+  if(!window.THREE) throw new Error('3D scenes need three.js: run `npm install` in the graphics folder');
+  if(!_gl){ _gl=new THREE.WebGLRenderer({alpha:true,antialias:true,premultipliedAlpha:true}); _gl.setPixelRatio(1); _gl.setClearColor(0x000000,0); }
+  if(_gl.domElement.width!==w||_gl.domElement.height!==h) _gl.setSize(w,h,false);
+  return _gl;
+}
+// scene3d({a,b,x,y,w,h, seed, setup(T,scene,camera,rand)->state, update(t,p,state,scene,camera), fov, dist, parent, always})
+//   a,b: seconds on screen. x,y: centre in frame pixels, w,h: box size (default 600x600 at 540,900).
+//   setup runs once (T is three.js): build meshes, lights, return anything you want to keep. Use rand() (seeded per scene)
+//   instead of Math.random, so parts rendered in parallel build the identical scene.
+//   update runs every frame: p = seconds since a. It MUST set everything from t/p alone (no random, no accumulation).
+//   Hidden during split screens unless always:true. Pass parent:TKC[i] with always:true to put a scene in a takeover.
+function scene3d(o){
+  const w=o.w||600, h=o.h||600, a=o.a, b=o.b; let sc=null, cam=null, st=null, ctx=null;
+  return add(`<canvas width="${w}" height="${h}" style="display:block"></canvas>`,`left:${(o.x===undefined?540:o.x)-w/2}px;top:${(o.y===undefined?900:o.y)-h/2}px;width:${w}px;height:${h}px`,(t,e)=>{
+    if(!within(t,a,b)||(!o.always&&inHalf(t))) return false;
+    const r=_renderer(w,h);
+    if(!sc){ sc=new THREE.Scene(); cam=new THREE.PerspectiveCamera(o.fov||35,w/h,.1,100); cam.position.set(0,0,o.dist||6); let sd=o.seed||7; const rand=()=>{sd=(sd*16807)%2147483647;return sd/2147483647}; st=(o.setup&&o.setup(THREE,sc,cam,rand))||{}; ctx=e.firstChild.getContext('2d'); }
+    if(o.update) o.update(t,t-a,st,sc,cam);
+    r.render(sc,cam); ctx.clearRect(0,0,w,h); ctx.drawImage(r.domElement,0,0);
+    const [op,dy]=pres(t,a,b,o.din,o.dout,o.dy===undefined?44:o.dy); e.style.opacity=op; e.style.transform=`translateY(${dy}px)`;
+  },'',o.parent);
+}
+// solid3d(T, geometry, {color, edge}) -> Group: a mesh in the design's look, and lights3d(T, scene): the matching lights.
+//   night: dark glass with neon edges, punch: flat colour with ink edges, flow: soft matte.
+function solid3d(T,g,o={}){
+  const grp=new T.Group(), col=new T.Color(o.color||ACC), smooth=g.type==='TorusGeometry'||g.type==='TorusKnotGeometry'||(g.parameters&&g.parameters.detail>0);
+  const mat=TH.glow?new T.MeshStandardMaterial({color:PAL.paper,roughness:.22,metalness:.35,emissive:col,emissiveIntensity:.02})
+    :new T.MeshStandardMaterial({color:col,roughness:TH.capHL==='box'?.6:.38,metalness:.05,flatShading:!smooth||TH.capHL==='box'});
+  grp.add(new T.Mesh(g,mat));
+  if(TH.glow||TH.capHL==='box') grp.add(new T.LineSegments(new T.EdgesGeometry(g,smooth?25:20),new T.LineBasicMaterial({color:new T.Color(TH.glow?(o.edge||ACC2):INK)})));
+  return grp;
+}
+function lights3d(T,scene){ const key=new T.DirectionalLight(0xffffff,2.6); key.position.set(3,4,5); const rim=new T.DirectionalLight(new T.Color(ACC2),1.6); rim.position.set(-4,-2,-3); scene.add(new T.AmbientLight(0xffffff,.9),key,rim); }
+// shape3d(kind, a, b, {side:'L'|'R', x, y, size, color, edge, spin, tilt}) : a lit solid in the design's colours, beside the head.
+//   kind: 'cube' | 'ico' | 'octa' | 'sphere' | 'torus' | 'knot'.  spin = radians per second (default 0.9).
+function shape3d(kind,a,b,o={}){ const R=o.side==='R', size=o.size||480; sfx('pop',a,{g:-22,pan:o.side?(R?.5:-.5):0});
+  scene3d({a,b,w:size,h:size,x:o.x===undefined?(o.side?(R?850:230):540):o.x,y:o.y===undefined?420:o.y,
+   setup:(T,scene)=>{
+    const geo={cube:()=>new T.BoxGeometry(1.5,1.5,1.5),ico:()=>new T.IcosahedronGeometry(1.2,0),octa:()=>new T.OctahedronGeometry(1.35),sphere:()=>new T.IcosahedronGeometry(1.2,2),
+      torus:()=>new T.TorusGeometry(1,.4,28,80),knot:()=>new T.TorusKnotGeometry(.85,.28,180,22)}[kind];
+    if(!geo) throw new Error('shape3d: unknown kind '+kind);
+    const grp=solid3d(T,geo(),o); scene.add(grp); lights3d(T,scene); return {grp};
+   },
+   update:(t,p,s)=>{ const pe=tw(t,a,.7,E.expo), qx=tw(t,b-.35,.35,E.inn), sp=o.spin===undefined?.9:o.spin;
+    s.grp.rotation.set((o.tilt===undefined?.5:o.tilt)+Math.sin(t*.8)*.1, sp*p+(1-pe)*3.2, .08);
+    s.grp.scale.setScalar(Math.max(.001,(.25+.75*pe)*(1-.25*qx))); }});
+}

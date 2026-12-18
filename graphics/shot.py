@@ -5,18 +5,13 @@
 import sys,os,json,argparse,cv2,numpy as np
 from fractions import Fraction
 from playwright.sync_api import sync_playwright
+from _browser import open_scene
 ap=argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('times',type=float,nargs='*'); ap.add_argument('--video'); ap.add_argument('--fps',default='30000/1001')
 a=ap.parse_args(); FPS=float(Fraction(a.fps)); HERE=os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.join(HERE,'work'),exist_ok=True)
 CX,CY=525,600   # zoom centre, must match compose/comp.py
 cap=cv2.VideoCapture(a.video) if a.video else None; tiles=[]
 with sync_playwright() as p:
-    kw=dict(args=['--no-sandbox','--allow-file-access-from-files'])
-    if os.environ.get('CHROME'): kw['executable_path']=os.environ['CHROME']
-    elif os.path.exists('/usr/bin/google-chrome'): kw['executable_path']='/usr/bin/google-chrome'
-    b=p.chromium.launch(**kw)
-    pg=b.new_page(viewport={'width':1080,'height':1920}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('file://'+os.path.join(HERE,'scene.html')); pg.wait_for_timeout(1500); pg.evaluate("document.fonts.ready")
-    if errs: sys.exit('page errors: '+repr(errs))
+    b,pg=open_scene(p)
     XF=pg.evaluate('XFORM'); json.dump(XF,open(os.path.join(HERE,'work/xform.json'),'w')); json.dump(pg.evaluate('SFXEV'),open(os.path.join(HERE,'work/sfx_events.json'),'w'))
     def xf(t):
         z=1.0;y=0.0

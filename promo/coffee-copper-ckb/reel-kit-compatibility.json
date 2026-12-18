@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "adaptations": [
+    {
+      "name": "MarkPhrase",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "BlurSweep",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "RollType",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "TrackedType",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "LightWord",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "DropWord",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "ArcToss",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "TypeHead",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "CaretFollow",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "InlineChip",
+      "adaptation": "whole-word RTL layout"
+    },
+    {
+      "name": "GatherLine",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "SplitWord",
+      "adaptation": "whole-word RTL layout"
+    },
+    {
+      "name": "PartStack",
+      "adaptation": "whole-word RTL layout"
+    },
+    {
+      "name": "EatSquares",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "OutlineFill",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "RandomFill",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "LetterRewrite",
+      "adaptation": "whole-word RTL layout"
+    },
+    {
+      "name": "CaretCam",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "LockupType",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "TumbleLockup",
+      "adaptation": "joined word units; native choreography"
+    },
+    {
+      "name": "ConstructType",
+      "adaptation": "joined word units; native choreography"
+    }
+  ],
+  "shared": [
+    "RTL font metrics",
+    "whole-run raster",
+    "joined UI typing",
+    "word selection handles"
+  ]
+}

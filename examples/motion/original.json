@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "scenes": [
+    {
+      "duration": 2.5,
+      "background": "#faf9f6",
+      "elements": [
+        {"type": "text", "text": "Give ideas", "x": 540, "y": 820, "size": 110, "fill": "#101416", "keyframes": [{"t": 0, "y": 870, "opacity": 0}, {"t": 0.3, "y": 820, "opacity": 1, "ease": "arrive"}, {"t": 1.2, "opacity": 1}, {"t": 1.45, "opacity": 0}]},
+        {"type": "text", "text": "momentum", "x": 540, "y": 980, "size": 122, "fill": "#154cf7", "keyframes": [{"t": 0, "scale": 0.8, "opacity": 0}, {"t": 0.4, "scale": 1, "opacity": 1, "ease": "settle"}, {"t": 1.2, "y": 980}, {"t": 1.45, "y": 1020}, {"t": 1.8, "y": 650, "rotation": -8}, {"t": 2.5, "y": 980, "rotation": 0}]},
+        {"type": "path", "fill": "#faf9f6", "stroke": "#154cf7", "stroke_width": 7, "x": 250, "y": 1110, "commands": [["M", 0, 0], ["Q", 290, 80, 580, 0]], "keyframes": [{"t": 0, "reveal": 0}, {"t": 0.6, "reveal": 1}, {"t": 1.2, "scale": 1}, {"t": 1.45, "scale": 0.8}, {"t": 1.8, "scale": 1, "ease": "settle"}]}
+      ]
+    },
+    {"kind": "jump", "duration": 5, "ink": "Coral", "transition": "seam"},
+    {
+      "duration": 2.5,
+      "background": "#101416",
+      "transition": "bands",
+      "elements": [
+        {"type": "text", "text": "Make yours move", "x": 540, "y": 850, "size": 102, "fill": "#faf9f6", "keyframes": [{"t": 0, "y": 880, "opacity": 0}, {"t": 0.5, "y": 850, "opacity": 1, "ease": "arrive"}]},
+        {"type": "text", "text": "Reel Kit", "x": 540, "y": 1030, "size": 70, "fill": "#d0fb55"}
+      ]
+    }
+  ],
+  "audio": {"effects": [{"time": 1.8, "kind": "whoosh", "volume": 0.12}, {"time": 6.25, "kind": "impact", "volume": 0.4}]}
+}

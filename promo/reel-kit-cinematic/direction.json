@@ -1,0 +1,314 @@
+{
+  "brief": "A completely different Kurdish Reel Kit promo: obsidian glass, teal and violet light, photographic depth, cinematic camera motion and strong connected transitions. Use the wider Cinetic Remotion library. 22-second portrait film, joined Sorani type, music and sound. Original light-field artwork, no invented app interface.",
+  "language": "ckb",
+  "font": "Vazirmatn",
+  "direction": "rtl",
+  "defaults": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": "Choose the shortest duration that proves the idea."
+  },
+  "treatments": {
+    "editorial": {
+      "name": "Editorial",
+      "palette": [
+        "#faf9f6",
+        "#15171a",
+        "#315cce"
+      ],
+      "description": "Clear shaped type, generous spacing, deliberate cuts and one visual argument.",
+      "search": "calm editorial line camera"
+    },
+    "ink": {
+      "name": "Ink",
+      "palette": [
+        "#faf9f6",
+        "#154cf7",
+        "#ff5f19"
+      ],
+      "description": "Material color, printed texture, anticipation, contact and shaped-ink transformations.",
+      "search": "ink morph print contact"
+    },
+    "product": {
+      "name": "Product",
+      "palette": [
+        "#f5f7fa",
+        "#172034",
+        "#487af0"
+      ],
+      "description": "One task, authentic UI state changes, close detail and a connected result.",
+      "search": "ui window control camera join"
+    },
+    "playful": {
+      "name": "Playful",
+      "palette": [
+        "#f9ebda",
+        "#273344",
+        "#f26b3a"
+      ],
+      "description": "Soft physical motion, changing scale, expressive objects and readable payoffs.",
+      "search": "playful object shape loop"
+    },
+    "atmospheric": {
+      "name": "Atmospheric",
+      "palette": [
+        "#10131d",
+        "#ecedf5",
+        "#91b3ff"
+      ],
+      "description": "Controlled depth, local focus, light and a restrained musical arc.",
+      "search": "depth focus light camera calm"
+    },
+    "explainer": {
+      "name": "Explainer",
+      "palette": [
+        "#f2f5ed",
+        "#203b35",
+        "#b5dc62"
+      ],
+      "description": "A clear question, moving evidence, comparisons, diagrams and a visual answer.",
+      "search": "build list control emphasis line"
+    }
+  },
+  "tools": {
+    "total_available": 214,
+    "categories": {
+      "type": 43,
+      "turn": 23,
+      "fx": 21,
+      "camera": 11,
+      "ui": 35,
+      "host": 7,
+      "object": 26,
+      "ground": 12,
+      "design": 14,
+      "studio": 22
+    },
+    "matches": [
+      {
+        "name": "HandleGather",
+        "category": "ui",
+        "purpose": [
+          "emphasis"
+        ],
+        "subject": [
+          "word",
+          "frame"
+        ],
+        "mood": [
+          "technical",
+          "playful"
+        ],
+        "frames": 26,
+        "summary": "a word types in fresh ink while small squares hop in from round the frame and lock as the handles of its selection box",
+        "use": "a name or a title being picked out on a canvas: the opening of a design or agent tool",
+        "caution": "one short word or name; exactly four squares",
+        "reel": {
+          "film": "library-ui",
+          "from": 2346,
+          "to": 2395
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/ui/HandleGather.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-ui.md",
+        "joined_script": "adapt_required",
+        "audit": "Separates characters or uses character positions. Do not use unchanged on Kurdish/Arabic; animate a fully shaped line or word mask instead."
+      },
+      {
+        "name": "RandomFill",
+        "category": "type",
+        "purpose": [
+          "enter"
+        ],
+        "subject": [
+          "line",
+          "letter"
+        ],
+        "mood": [
+          "technical"
+        ],
+        "frames": 10,
+        "summary": "a short line appears letter by letter in a shuffled order, the newest letters in a tint",
+        "use": "a status or a label that comes up as if computed",
+        "caution": "up to about 30 letters",
+        "reel": {
+          "film": "library-type",
+          "from": 2848,
+          "to": 2883
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/type/RandomFill.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-type.md",
+        "joined_script": "adapt_required",
+        "audit": "Separates characters or uses character positions. Do not use unchanged on Kurdish/Arabic; animate a fully shaped line or word mask instead."
+      },
+      {
+        "name": "LightStreak",
+        "category": "type",
+        "purpose": [
+          "enter",
+          "exit"
+        ],
+        "subject": [
+          "line",
+          "word"
+        ],
+        "mood": [
+          "editorial",
+          "technical"
+        ],
+        "frames": 8,
+        "summary": "a caption born from a horizontal streak of light: streak lines, the word doubled and smeared sideways, then sharp; it dies back into the streak",
+        "use": "a caption over footage or a dark scene that should feel broadcast or remembered",
+        "caution": "on dark grounds and footage; on paper the streak reads as a smudge",
+        "reel": {
+          "film": "library-type",
+          "from": 2256,
+          "to": 2315
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/type/LightStreak.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-type.md",
+        "joined_script": "whole_run_review",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "RowExpand",
+        "category": "ui",
+        "purpose": [
+          "emphasis",
+          "build"
+        ],
+        "subject": [
+          "list",
+          "card",
+          "window"
+        ],
+        "mood": [
+          "calm",
+          "technical"
+        ],
+        "frames": 80,
+        "summary": "an inbox row opens in place into its message: the same avatar, sender and subject travel to the header",
+        "use": "one item in a list that opens into its detail",
+        "caution": "give the message real content; keep previews short enough for one line",
+        "reel": {
+          "film": "library-ui",
+          "from": 366,
+          "to": 521
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/ui/RowExpand.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-ui.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "DepthField",
+        "category": "camera",
+        "purpose": [
+          "enter",
+          "exit",
+          "idle"
+        ],
+        "subject": [
+          "layer",
+          "card",
+          "icon"
+        ],
+        "mood": [
+          "calm",
+          "technical"
+        ],
+        "frames": 20,
+        "summary": "a field of chips at different depths: they arrive large from outside and shrink into place at their own speeds, drift apart, and fly out past the edges on a push",
+        "use": "the many things a product connects (teams, tools, sources) gathering round one centre, and leaving it",
+        "caution": "5-12 things at three or more depths, never on a grid; the centre stays sharp and still",
+        "reel": {
+          "film": "library-camera",
+          "from": 190,
+          "to": 279
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/camera/DepthField.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-camera.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "HalftoneField",
+        "category": "ground",
+        "purpose": [
+          "idle",
+          "emphasis"
+        ],
+        "subject": [
+          "pattern",
+          "palette"
+        ],
+        "mood": [
+          "playful",
+          "bold"
+        ],
+        "frames": 46,
+        "summary": "a light field of round halftone dots in one flat ink with black clusters; on each swap the clusters change and the ink eases to the next one",
+        "use": "behind a held line while the thing beside it changes in held steps (the field takes the colour of each)",
+        "caution": "the line sits on a plain backing box, never on the dots; swaps 12 f or more apart, inks of one lightness (faster or lighter-darker swaps strobe); checked on stills only (its motion not compared frame by frame)",
+        "reel": {
+          "film": "library-grounds",
+          "from": 288,
+          "to": 377
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/grounds/HalftoneField.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-grounds.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "MovingBands",
+        "category": "studio",
+        "engine": "studio",
+        "summary": "Carry rows of an image through a staggered cut",
+        "tags": "bands rows slide transition",
+        "source": "vendor/cinetic/skills/cinetic-studio/scripts/fx.py",
+        "api": "fx.bands",
+        "joined_script": "shape_before_effect",
+        "audit": "Use motion_text for shaping; preserve joined glyphs before masks or transformations."
+      },
+      {
+        "name": "MusicArrangement",
+        "category": "studio",
+        "engine": "studio",
+        "summary": "Arrange and duck a real recording to the film",
+        "tags": "music score sound duck arrangement",
+        "source": "vendor/cinetic/skills/cinetic-studio/scripts/stage.py",
+        "api": "stage.music_cut",
+        "joined_script": "shape_before_effect",
+        "audit": "Use motion_text for shaping; preserve joined glyphs before masks or transformations."
+      }
+    ],
+    "language": "ckb",
+    "note": "Catalog entries are creative building blocks, not automatic quality guarantees. Remotion pieces require a Remotion project; Studio helpers work in custom Python source. Character-splitting entries require adaptation for Kurdish."
+  },
+  "steps": [
+    "Write the promise and three distinct openings; choose the clearest.",
+    "Select one treatment and a connected transformation from the catalog.",
+    "Write the timed words, beats, handoffs and sound contacts.",
+    "Build the hardest two seconds and inspect actual frames, including Kurdish shaping.",
+    "Render, compare the weak passage, polish and check the encoded export."
+  ],
+  "contract": "The user supplies the idea. The assistant chooses typography, palette, timing, devices and renderer. Never ask the user to specify API names or substitute the brief into the Jump sample.",
+  "selected_treatment": {
+    "name": "Obsidian",
+    "palette": [
+      "#060b12",
+      "#a4ffe0",
+      "#f1f6f5",
+      "#575299"
+    ],
+    "duration_frames": 1320,
+    "description": "Cinematic glass, luminous architecture, deep camera moves and connected portal/whip handoffs."
+  }
+}

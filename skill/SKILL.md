@@ -1,18 +1,36 @@
 ---
-name: talking-head-reel
-description: Turn a raw talking-head video into a finished vertical reel - clean cut, word-timed animated subtitles (RTL and LTR: Kurdish Sorani, Arabic, English, ...), flowing motion graphics, voice polish, subtle SFX, 1080x1920 export. Use when the user wants a talking video cut, subtitled or animated for Reels, TikTok or Shorts.
+name: reel-kit
+description: Turn simple prompts into original motion films with built-in Cinetic Studio and the complete Remotion motion library, or edit footage into vertical reels. Choose a style, typography, camera, effects and sound from the idea. Supports editable source, joined Kurdish Sorani/English text and RTL/LTR footage workflows.
 ---
 
-# Talking-head reel
+# Reel Kit
 
-Uses the scripts in this repository (`cut/`, `subs/`, `graphics/`, `compose/`, `sound/`). Read `README.md` for the commands. This file is about judgement: order of work, what to check, what to avoid.
+Choose the workflow from the user's intent:
+
+- **Prompt, animation, launch film, explainer, kinetic typography or a reference such as Cinetic Jump:** read [motion.md](motion.md). Use the bundled Cinetic director and tools to author an original film. No footage is required. Build and review a moving proof, then render and check the export. Routine stage approvals below apply to talking-head editorial work, not to this path.
+- **General footage reel:** use `workflows/general/README.md` to assemble clips, choose a look and captions, then add custom graphics or motion scenes as the story needs them.
+- **Talking-head editing:** follow the workflow below.
+
+The assistant interprets the prompt and writes the creative plan/source. The local renderer runs that plan; it does not contain its own language model. Cinetic Studio is already part of this repository at `vendor/cinetic/skills/cinetic-studio`.
+
+Start simple prompt-to-video requests with `start_motion_film(prompt)` and
+complete its author/proof/sound/render/review handoff. The user should not need
+to name effects, fonts or transitions. An English prompt can request Kurdish
+output and a Kurdish prompt can request English output. Cinematic jobs have a
+built-in camera/depth recipe and a matching-browser production runner.
+
+## Talking-head reel
+
+Uses the scripts in this repository (`cut/`, `subs/`, `graphics/`, `compose/`, `sound/`, `qa/`). Read `README.md` for the commands. This file is about judgement: order of work, what to check, what to avoid.
 
 ## Work in stages and get approval between them
 
 1. **Clean cut.** Send a low-res numbered preview (`cut/preview.py`) and the table of kept clips with their source times. Wait for the OK. People answer with clip numbers.
 2. **High-quality clean export**, then an **MP3/WAV of the clean cut** for transcription. Transcribe the clean cut, not the raw file, so word times match the video being animated.
 3. **Subtitle proof.** Give the numbered `subs.txt`. Apply the user's corrections exactly and add recurring ones to their fixes file so they never have to repeat them.
-4. **Animated reel**, then fix rounds on the same file name.
+4. **Plan the graphics.** Run `subs/outline.py` on the transcript and show the user a short table: each line with its seconds, the visual you propose (split-screen steps, bigWord, note, 3D shape, takeover, none) and why. Wait for the OK before building. It saves a full render round.
+5. **Animated reel**, then fix rounds on the same file name.
+6. **Delivery check** (`qa/check.py`) before handing over; fix every FAIL and say what each WARN is.
 
 Do not run ahead a stage. Do not make content decisions (which section to drop to hit a length) for the user: list sections with their seconds and let them pick.
 
@@ -48,6 +66,8 @@ Do not run ahead a stage. Do not make content decisions (which section to drop t
 - Tell the user about any on-screen text they did not say.
 - Check a still sheet (`graphics/shot.py`) of every scene with your own eyes before a full render: overlap, overflow, clipped tops, captions crossing the face.
 - Everything must be a pure function of `t`. No CSS animations, timers or `Math.random`.
+- **3D** (`shape3d`, `scene3d`, `solid3d`/`lights3d` in `graphics/lib.js`, three.js): a lit solid or your own scene beside the head, or inside a takeover. It needs `npm install` in `graphics/`. Keep it small and rare (one or two per video), the same rule as other graphics: never behind or over the face, `x` outside the head, and nothing in the safe-zone margins. Inside `scene3d`, use the seeded `rand()` it passes to `setup` (never `Math.random`), set everything in `update` from `t`/`p` alone, and prefer `solid3d` so the object follows the chosen design. Check a still sheet in the real theme and text direction.
+- **Motion blur** is optional: `python3 render.py F0 F1 tag --blur 4` (about 4 times slower). Use it when drifting lines or 3D spin look steppy; render every part of one video with the same setting.
 
 ## Compositing and sound
 
@@ -60,5 +80,7 @@ Do not run ahead a stage. Do not make content decisions (which section to drop t
 
 - ffprobe: 1080x1920, expected frame rate, frame count equals the clean cut, AAC 48 kHz.
 - Pixel-compare frame 0 of the result with the clean video to prove the overlay is present from the start.
-- Still sheet across the final file; loudness measured; no test numbers left.
+- Run `python3 qa/check.py final.mp4 --frames <clean cut frames> --clean clean_video.mp4 --sheet safe.jpg`: it checks size, rate, codec, frame count, audio, loudness, black or frozen picture, long silences and frame 0, and shades the platform-covered zones on a sheet. Look at the sheet yourself.
+- Still sheet across the final file; no test numbers left.
+- If the user wants to finish by hand in an editor: `python3 cut/export_timeline.py source.mov cuts.json cut.edl` (not yet tested in an editor, say so).
 - Report in a few lines: file name, what changed, anything you added, and what you could not judge without watching playback (motion smoothness, timing feel).

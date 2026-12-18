@@ -1,0 +1,2235 @@
+{
+  "date": "2026-12-18",
+  "fonts": [
+    "Inter",
+    "Vazirmatn"
+  ],
+  "coverage": {
+    "remotion_entries": 192,
+    "language_cases": 384,
+    "sampled_motion_frames": 9216,
+    "native_canvas": [
+      1920,
+      1080
+    ],
+    "native_fps": 30,
+    "proxy_canvas": [
+      480,
+      270
+    ],
+    "portrait_mode": "live native canvas contained in a fixed 880×495 region of a portrait composition; not automatic recomposition",
+    "portrait_dom_records": 768
+  },
+  "limits": [
+    "24 sampled moments per language exercise each fixture; this is not every frame or every possible prop combination.",
+    "Six helper entries are exercised in their documented parent fixtures.",
+    "Whole-word variants preserve joining; Latin letter choreography is deliberately adapted.",
+    "Pixel/DOM checks do not certify artistic quality or correctness of every future film."
+  ],
+  "report": "examples/motion/exports/full-audit/audit/report.json",
+  "studio_report": "examples/motion/exports/full-audit/studio-audit/report.json",
+  "components": {
+    "WeightLine": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "WeightLine",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BarStack": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BarStack",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ScaleJump": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ScaleJump",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BlockOut": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BlockOut",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RiseLine": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RiseLine",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "MarkPhrase": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "MarkPhrase",
+      "adaptation": "joined word units; native choreography"
+    },
+    "BlurSweep": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BlurSweep",
+      "adaptation": "joined word units; native choreography"
+    },
+    "RollType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RollType",
+      "adaptation": "joined word units; native choreography"
+    },
+    "TrackedType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TrackedType",
+      "adaptation": "joined word units; native choreography"
+    },
+    "LightWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LightWord",
+      "adaptation": "joined word units; native choreography"
+    },
+    "TileWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TileWord",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotWord",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotDive": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotDive",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "HostType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "HostType",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DropWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DropWord",
+      "adaptation": "joined word units; native choreography"
+    },
+    "ArcToss": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ArcToss",
+      "adaptation": "joined word units; native choreography"
+    },
+    "PushApart": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PushApart",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "InkLine": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "InkLine",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ScrambleType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ScrambleType",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FaceCycle": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FaceCycle",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CornerLine": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CornerLine",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CutAway": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CutAway",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GradientPass": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GradientPass",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TypeHead": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TypeHead",
+      "adaptation": "joined word units; native choreography"
+    },
+    "CaretFollow": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CaretFollow",
+      "adaptation": "joined word units; native choreography"
+    },
+    "InlineChip": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "InlineChip",
+      "adaptation": "whole-word RTL layout"
+    },
+    "EchoStack": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "EchoStack",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TagSlap": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TagSlap",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GatherLine": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GatherLine",
+      "adaptation": "joined word units; native choreography"
+    },
+    "LightStreak": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LightStreak",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ClipExit": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ClipExit",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SplitWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SplitWord",
+      "adaptation": "whole-word RTL layout"
+    },
+    "HingeWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "HingeWord",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StepWhip": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StepWhip",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PartStack": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PartStack",
+      "adaptation": "whole-word RTL layout"
+    },
+    "SlideOff": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SlideOff",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "EatSquares": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "EatSquares",
+      "adaptation": "joined word units; native choreography"
+    },
+    "OutlineFill": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "OutlineFill",
+      "adaptation": "joined word units; native choreography"
+    },
+    "WordTicker": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "WordTicker",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RandomFill": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RandomFill",
+      "adaptation": "joined word units; native choreography"
+    },
+    "LetterRewrite": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LetterRewrite",
+      "adaptation": "whole-word RTL layout"
+    },
+    "TokenBlocks": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TokenBlocks",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GiantTruck": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GiantTruck",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotReveal": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotReveal",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BlockBurst": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BlockBurst",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GrowIris": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GrowIris",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DiveInto": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DiveInto",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "WhipGate": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "WhipGate",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Shove": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Shove",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ShapeMatch": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ShapeMatch",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GlitchCut": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GlitchCut",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "WindowOpen": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "WindowOpen",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotIris": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotIris",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ChipBloom": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ChipBloom",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FaceDive": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FaceDive",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "VelocityCut": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "VelocityCut",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FrameCollapse": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FrameCollapse",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "LensIris": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LensIris",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TiltLift": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TiltLift",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CrossFall": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CrossFall",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PixelStair": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PixelStair",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TileFlood": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TileFlood",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Interleave": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Interleave",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StampHop": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StampHop",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CollapsePill": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CollapsePill",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StepTear": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StepTear",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "LightSweep": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LightSweep",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Bloom": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Bloom",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TrackOverlay": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TrackOverlay",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotScreen": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotScreen",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ChromaHit": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ChromaHit",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "MorphBox": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "MorphBox",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GradeResolve": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GradeResolve",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Stepped": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Stepped",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ShimmerText": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ShimmerText",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GlyphSheen": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GlyphSheen",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PenMarks": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PenMarks",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "LensBulge": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LensBulge",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GlowBars": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GlowBars",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BlobKnock": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BlobKnock",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CornerHunt": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CornerHunt",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StepScan": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StepScan",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FrostEdge": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FrostEdge",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DriftField": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DriftField",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RingBurst": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RingBurst",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BackdropFocus": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BackdropFocus",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SliceShift": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SliceShift",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CaretCam": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CaretCam",
+      "adaptation": "joined word units; native choreography"
+    },
+    "PullReveal": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PullReveal",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DepthField": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DepthField",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FloorTilt": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FloorTilt",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PullTilt": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PullTilt",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RackFocus": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RackFocus",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ExposureRamp": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ExposureRamp",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TiltScroll": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TiltScroll",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RowTrack": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RowTrack",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PlanetPull": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PlanetPull",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FractalPull": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FractalPull",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "NoticePile": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "NoticePile",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CardFan": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CardFan",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BannerPop": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BannerPop",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RowExpand": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RowExpand",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PickList": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PickList",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BoardDrag": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BoardDrag",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StepList": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StepList",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TaskRun": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TaskRun",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ActionMorph": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ActionMorph",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Pointer": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ActionMorph",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PromptAnswer": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PromptAnswer",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ChatThread": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ChatThread",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SettingsCard": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SettingsCard",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ToggleSwitch": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SettingsCard",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ValueSlider": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SettingsCard",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CalendarWave": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CalendarWave",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PhoneDrop": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PhoneDrop",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SelectFrame": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SelectFrame",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "HubPill": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "HubPill",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GhostFill": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GhostFill",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FeedRush": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FeedRush",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StatCount": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StatCount",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "HandleGather": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "HandleGather",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotCaret": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotCaret",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ChipRoll": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ChipRoll",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "LinkPanel": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LinkPanel",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BentoFly": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BentoFly",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SendLaunch": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SendLaunch",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FileDrop": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FileDrop",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Cursor3D": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Cursor3D",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BackdropSwap": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BackdropSwap",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FloodAway": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FloodAway",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "StickyType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "StickyType",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "RowCool": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "RowCool",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SkeletonSweep": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SkeletonSweep",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GitHubIssueColumn": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GitHubIssueColumn",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GitHubIssueCard": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GitHubIssueColumn",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GitHubPullRequest": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GitHubPullRequest",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "VSCodeWindow": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "VSCodeWindow",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "VSCodeNotice": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "VSCodeWindow",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CanvasChrome": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CanvasChrome",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotCanvas": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CanvasChrome",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TilePop": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TilePop",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DealtStack": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DealtStack",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BlobMerge": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BlobMerge",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "LockupType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "LockupType",
+      "adaptation": "joined word units; native choreography"
+    },
+    "CubeSplit": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CubeSplit",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SquareTunnel": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SquareTunnel",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PixelMark": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PixelMark",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TumbleLockup": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TumbleLockup",
+      "adaptation": "joined word units; native choreography"
+    },
+    "DotRing": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotRing",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CurlRing": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CurlRing",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PillBurst": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PillBurst",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CellStack": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CellStack",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DiagonalStream": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DiagonalStream",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "BlockPrint": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "BlockPrint",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "MarkDolly": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "MarkDolly",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PixelatePortrait": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PixelatePortrait",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PlateSqueeze": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PlateSqueeze",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PixelIris": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PixelIris",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "ConstructType": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "ConstructType",
+      "adaptation": "joined word units; native choreography"
+    },
+    "MarkCondense": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "MarkCondense",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotWave": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotWave",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "OrbitRing": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "OrbitRing",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "WireTetra": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "WireTetra",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SpiralFan": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SpiralFan",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "SlotSwap": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "SlotSwap",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CardDrift": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CardDrift",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "HairlineGrid": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "HairlineGrid",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "TechGrid": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "TechGrid",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "DotLattice": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "DotLattice",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "HalftoneField": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "HalftoneField",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PlanetRim": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PlanetRim",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "OrbitLines": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "OrbitLines",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CobaltArcs": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CobaltArcs",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "PhotoPlate": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "PhotoPlate",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "CuttingMat": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "CuttingMat",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "GhostWord": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "GhostWord",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "FourUp": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "FourUp",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "IsoFloor": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "IsoFloor",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Drafting": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Drafting",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Blockprint": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Blockprint",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Nightdesk": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Nightdesk",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Ember": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Ember",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Gallery": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Gallery",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Quiet": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Quiet",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Cream": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Cream",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Folio": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Folio",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Pixel": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Pixel",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Sketchbook": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Sketchbook",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Cobalt": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Cobalt",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Frost": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Frost",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Tray": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Tray",
+      "adaptation": "native choreography with script font/measurement scope"
+    },
+    "Shout": {
+      "status": "sampled_fixture_passed",
+      "languages": [
+        "en",
+        "ckb"
+      ],
+      "sampled_frames_per_language": 24,
+      "portrait_samples_per_language": 2,
+      "fixture": "Shout",
+      "adaptation": "native choreography with script font/measurement scope"
+    }
+  },
+  "studio": {
+    "ResolutionCut": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "AdvancingMatte": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "OpenSeam": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "MovingBands": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "InkTransfer": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "Focus": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "PassingImages": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "ContactLight": {
+      "status": "passed",
+      "check": "Executed through Studio compositor with English and Sorani ink; deterministic seeking and RGB output."
+    },
+    "SharedText": {
+      "status": "passed",
+      "check": "Preserved shared shaped English/Sorani word."
+    },
+    "WordMotion": {
+      "status": "passed",
+      "check": "Executed actual shaped phrase reads in both languages."
+    },
+    "InkFlow": {
+      "status": "passed",
+      "check": "Executed full shaped-mask coverage transfer in both languages."
+    },
+    "PixelPass": {
+      "status": "passed",
+      "check": "Executed local pixel exchange on bilingual shaped plates."
+    },
+    "ContourMotion": {
+      "status": "passed",
+      "check": "Executed contour landmark pairing and intermediate geometry."
+    },
+    "Imprint": {
+      "status": "passed",
+      "check": "Executed continuous contact and wet/developed coverage."
+    },
+    "CameraRegistration": {
+      "status": "passed",
+      "check": "Executed exact two-anchor scene registration."
+    },
+    "SoundDrivenMotion": {
+      "status": "passed",
+      "check": "Executed decoded-band pressure and queried animation response."
+    },
+    "MusicArrangement": {
+      "status": "passed",
+      "check": "Executed real PCM arrangement and a measured edit overlap."
+    },
+    "ReferenceStudy": {
+      "status": "passed",
+      "check": "Executed CLI against the actual bilingual rendered/mastered test film; generated review artifacts."
+    },
+    "ListeningRoom": {
+      "status": "passed",
+      "check": "Executed CLI against the actual bilingual rendered/mastered test film; generated review artifacts."
+    },
+    "PaceReview": {
+      "status": "passed",
+      "check": "Executed CLI against the actual bilingual rendered/mastered test film; generated review artifacts."
+    },
+    "ExportReview": {
+      "status": "passed",
+      "check": "Executed CLI against the actual bilingual rendered/mastered test film; generated review artifacts."
+    },
+    "RecordLoop": {
+      "status": "passed",
+      "check": "Rendered actual native loop artwork at two moving poses; artwork itself is language-independent. Use Reel Kit text shaping for added labels."
+    }
+  }
+}

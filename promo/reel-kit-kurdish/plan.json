@@ -1,0 +1,13 @@
+{
+  "project_type": "custom_source",
+  "source": "film.py",
+  "brief": "brief.md",
+  "beats": "BEATS.md",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "seconds": 20,
+  "language": "ckb",
+  "font": "Vazirmatn",
+  "sound": "sound.py"
+}

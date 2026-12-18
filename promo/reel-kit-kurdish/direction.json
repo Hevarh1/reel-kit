@@ -1,0 +1,299 @@
+{
+  "brief": "Make a short Kurdish Sorani Reel Kit promo. Choose the style and demonstrate expressive, genuinely connected motion. Use cobalt ink, warm paper and coral contacts. Original artwork, music, editable source. No narration required.",
+  "language": "ckb",
+  "font": "Vazirmatn",
+  "direction": "rtl",
+  "defaults": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": "Choose the shortest duration that proves the idea."
+  },
+  "treatments": {
+    "editorial": {
+      "name": "Editorial",
+      "palette": [
+        "#faf9f6",
+        "#15171a",
+        "#315cce"
+      ],
+      "description": "Clear shaped type, generous spacing, deliberate cuts and one visual argument.",
+      "search": "calm editorial line camera"
+    },
+    "ink": {
+      "name": "Ink",
+      "palette": [
+        "#faf9f6",
+        "#154cf7",
+        "#ff5f19"
+      ],
+      "description": "Material color, printed texture, anticipation, contact and shaped-ink transformations.",
+      "search": "ink morph print contact"
+    },
+    "product": {
+      "name": "Product",
+      "palette": [
+        "#f5f7fa",
+        "#172034",
+        "#487af0"
+      ],
+      "description": "One task, authentic UI state changes, close detail and a connected result.",
+      "search": "ui window control camera join"
+    },
+    "playful": {
+      "name": "Playful",
+      "palette": [
+        "#f9ebda",
+        "#273344",
+        "#f26b3a"
+      ],
+      "description": "Soft physical motion, changing scale, expressive objects and readable payoffs.",
+      "search": "playful object shape loop"
+    },
+    "atmospheric": {
+      "name": "Atmospheric",
+      "palette": [
+        "#10131d",
+        "#ecedf5",
+        "#91b3ff"
+      ],
+      "description": "Controlled depth, local focus, light and a restrained musical arc.",
+      "search": "depth focus light camera calm"
+    },
+    "explainer": {
+      "name": "Explainer",
+      "palette": [
+        "#f2f5ed",
+        "#203b35",
+        "#b5dc62"
+      ],
+      "description": "A clear question, moving evidence, comparisons, diagrams and a visual answer.",
+      "search": "build list control emphasis line"
+    }
+  },
+  "tools": {
+    "total_available": 214,
+    "categories": {
+      "type": 43,
+      "turn": 23,
+      "fx": 21,
+      "camera": 11,
+      "ui": 35,
+      "host": 7,
+      "object": 26,
+      "ground": 12,
+      "design": 14,
+      "studio": 22
+    },
+    "matches": [
+      {
+        "name": "HandleGather",
+        "category": "ui",
+        "purpose": [
+          "emphasis"
+        ],
+        "subject": [
+          "word",
+          "frame"
+        ],
+        "mood": [
+          "technical",
+          "playful"
+        ],
+        "frames": 26,
+        "summary": "a word types in fresh ink while small squares hop in from round the frame and lock as the handles of its selection box",
+        "use": "a name or a title being picked out on a canvas: the opening of a design or agent tool",
+        "caution": "one short word or name; exactly four squares",
+        "reel": {
+          "film": "library-ui",
+          "from": 2346,
+          "to": 2395
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/ui/HandleGather.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-ui.md",
+        "joined_script": "adapt_required",
+        "audit": "Separates characters or uses character positions. Do not use unchanged on Kurdish/Arabic; animate a fully shaped line or word mask instead."
+      },
+      {
+        "name": "RandomFill",
+        "category": "type",
+        "purpose": [
+          "enter"
+        ],
+        "subject": [
+          "line",
+          "letter"
+        ],
+        "mood": [
+          "technical"
+        ],
+        "frames": 10,
+        "summary": "a short line appears letter by letter in a shuffled order, the newest letters in a tint",
+        "use": "a status or a label that comes up as if computed",
+        "caution": "up to about 30 letters",
+        "reel": {
+          "film": "library-type",
+          "from": 2848,
+          "to": 2883
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/type/RandomFill.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-type.md",
+        "joined_script": "adapt_required",
+        "audit": "Separates characters or uses character positions. Do not use unchanged on Kurdish/Arabic; animate a fully shaped line or word mask instead."
+      },
+      {
+        "name": "RowExpand",
+        "category": "ui",
+        "purpose": [
+          "emphasis",
+          "build"
+        ],
+        "subject": [
+          "list",
+          "card",
+          "window"
+        ],
+        "mood": [
+          "calm",
+          "technical"
+        ],
+        "frames": 80,
+        "summary": "an inbox row opens in place into its message: the same avatar, sender and subject travel to the header",
+        "use": "one item in a list that opens into its detail",
+        "caution": "give the message real content; keep previews short enough for one line",
+        "reel": {
+          "film": "library-ui",
+          "from": 366,
+          "to": 521
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/ui/RowExpand.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-ui.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "LinkPanel",
+        "category": "ui",
+        "purpose": [
+          "build"
+        ],
+        "subject": [
+          "list",
+          "card",
+          "number"
+        ],
+        "mood": [
+          "technical",
+          "bold"
+        ],
+        "frames": 70,
+        "summary": "a column of sources joined to the rows of a panel by bracket connectors, light pulses run along them, each row lights as its pulse arrives and settles, the totals count up",
+        "use": "the \"everything flows into one place\" beat: tracking, syncing, sources feeding one result",
+        "caution": "three to five sources; totals that agree with the rows",
+        "reel": {
+          "film": "library-ui",
+          "from": 2556,
+          "to": 2655
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/ui/LinkPanel.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-ui.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "CobaltArcs",
+        "category": "ground",
+        "purpose": [
+          "idle"
+        ],
+        "subject": [
+          "canvas",
+          "pattern"
+        ],
+        "mood": [
+          "calm",
+          "bold"
+        ],
+        "frames": 60,
+        "summary": "one flat saturated blue with quiet concentric hairline arcs round a point under the frame, widening slowly outward",
+        "use": "a brand-colour ground for glass cards and notices",
+        "caution": "keep the blue flat: no lighter centre, no glow at the foot; checked on stills only (its motion not compared frame by frame)",
+        "reel": {
+          "film": "library-grounds",
+          "from": 568,
+          "to": 657
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/grounds/CobaltArcs.tsx",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-grounds.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "Cobalt",
+        "category": "design",
+        "purpose": [
+          "build"
+        ],
+        "subject": [
+          "palette",
+          "type"
+        ],
+        "mood": [
+          "bold",
+          "calm"
+        ],
+        "frames": 75,
+        "summary": "one flat ultramarine as the whole ground with faint arcs, white glass cards with a hairline rim, big sentence-case headlines",
+        "use": "a creator or commerce product whose brand is one saturated blue",
+        "caution": "keep the blue flat; no lighter centre, no glow",
+        "reel": {
+          "film": "library-designs",
+          "from": 750,
+          "to": 824
+        },
+        "engine": "remotion",
+        "source": "vendor/cinetic/skills/cinetic/kit/src/kit/library/designs/Cobalt.ts",
+        "guide": "vendor/cinetic/skills/cinetic/references/library-designs.md",
+        "joined_script": "use_safe_text_for_labels",
+        "audit": "Source inventoried; not individually certified for Kurdish. Use ReelText for labels and inspect actual frames."
+      },
+      {
+        "name": "MovingBands",
+        "category": "studio",
+        "engine": "studio",
+        "summary": "Carry rows of an image through a staggered cut",
+        "tags": "bands rows slide transition",
+        "source": "vendor/cinetic/skills/cinetic-studio/scripts/fx.py",
+        "api": "fx.bands",
+        "joined_script": "shape_before_effect",
+        "audit": "Use motion_text for shaping; preserve joined glyphs before masks or transformations."
+      },
+      {
+        "name": "MusicArrangement",
+        "category": "studio",
+        "engine": "studio",
+        "summary": "Arrange and duck a real recording to the film",
+        "tags": "music score sound duck arrangement",
+        "source": "vendor/cinetic/skills/cinetic-studio/scripts/stage.py",
+        "api": "stage.music_cut",
+        "joined_script": "shape_before_effect",
+        "audit": "Use motion_text for shaping; preserve joined glyphs before masks or transformations."
+      }
+    ],
+    "language": "ckb",
+    "note": "Catalog entries are creative building blocks, not automatic quality guarantees. Remotion pieces require a Remotion project; Studio helpers work in custom Python source. Character-splitting entries require adaptation for Kurdish."
+  },
+  "steps": [
+    "Write the promise and three distinct openings; choose the clearest.",
+    "Select one treatment and a connected transformation from the catalog.",
+    "Write the timed words, beats, handoffs and sound contacts.",
+    "Build the hardest two seconds and inspect actual frames, including Kurdish shaping.",
+    "Render, compare the weak passage, polish and check the encoded export."
+  ],
+  "contract": "The user supplies the idea. The assistant chooses typography, palette, timing, devices and renderer. Never ask the user to specify API names or substitute the brief into the Jump sample."
+}

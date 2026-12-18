@@ -1,0 +1,14 @@
+import React from 'react';
+import {AbsoluteFill,Audio,staticFile,useCurrentFrame} from 'remotion';
+import {CoffeeWorld} from './CoffeeWorld';
+import {CinematicSequence} from '../../reel-kit/CinematicSequence';
+import {ReelText} from '../../reel-kit/ReelText';
+const cream='#f5e5c9',copper='#d69560';
+const fade=(f:number,a:number,d=28)=>Math.max(0,Math.min(1,(f-a)/d));
+const Copy:React.FC<{text:string;sub?:string;at?:number;size?:number}>=({text,sub,at=0,size=70})=><div style={{position:'absolute',top:310,left:90,right:90,zIndex:100}}><ReelText text={text} language="ckb" direction="rtl" color={cream} size={size} weight={500} at={at} duration={35} motion="rise"/>{sub&&<ReelText text={sub} language="ckb" direction="rtl" color={copper} size={30} at={at+25} motion="rise" style={{marginTop:14}}/>}</div>;
+const Process=()=>{const f=useCurrentFrame();return <AbsoluteFill><CoffeeWorld/><div style={{position:'absolute',left:90,right:90,top:200}}><ReelText text="هەناسە" language="ckb" size={40} color={copper} at={20} motion="rise"/></div>{f<290?<Copy text="هەر دانەیەک، چیرۆکێکە" at={15}/>:<Copy text={f<540?'بۆ ساتێکی تایبەت':'لە دانەیەکەوە…'} at={f<540?290:540}/>}</AbsoluteFill>};
+const Pour=()=>{const f=useCurrentFrame();return <AbsoluteFill><CoffeeWorld offset={720} view="pour"/><Copy text="بۆ کوپێک پڕ لە تام" sub="تامێک کە لەبیرت ناچێت" at={35}/></AbsoluteFill>};
+const Aroma=()=> <AbsoluteFill><CoffeeWorld offset={1080} view="macro"/><div style={{position:'absolute',top:0,left:0,right:0,height:650,background:'linear-gradient(#160d09dd,#160d09aa,transparent)'}}/><Copy text="بۆنی قاوە، ساتێک ئارامی" at={30} size={64}/></AbsoluteFill>;
+const Hero=()=>{const f=useCurrentFrame();return <AbsoluteFill><CoffeeWorld offset={1320} view="hero"/><Copy text="هەناسە" sub="ساتێک بۆ خۆت" at={28} size={115}/><div style={{position:'absolute',left:90,right:90,top:1640}}><ReelText text="کوپەکەت هەڵبژێرە" language="ckb" size={38} color={copper} at={100} motion="rise"/></div><AbsoluteFill style={{background:'#160d09',opacity:fade(f,315,44)}}/></AbsoluteFill>};
+export const Film:React.FC=()=> <AbsoluteFill style={{background:'#160d09'}}><CinematicSequence background="#160d09" shots={[{id:'bean-to-cup',start:0,scene:Process},{id:'pour',start:720,scene:Pour,enter:{kind:'whip',duration:28,direction:'up'}},{id:'aroma',start:1080,scene:Aroma,enter:{kind:'iris',duration:38,x:540,y:1090,radius:220,color:copper}},{id:'brand',start:1320,scene:Hero,enter:{kind:'whip',duration:28,direction:'left'}}]}/><Audio src={staticFile('coffee-score.wav')}/><AbsoluteFill style={{pointerEvents:'none',background:'radial-gradient(ellipse,transparent 45%,#08030266)'}}/></AbsoluteFill>;
+export const duration=1680;export const JOINS=[{at:720,len:28},{at:1080,len:38},{at:1320,len:28}];

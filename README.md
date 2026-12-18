@@ -4,7 +4,7 @@
 
 ### Your footage. Your ideas. Your edit.
 
-Turn clips and conversations into vertical videos with captions, motion graphics, and a local AI assistant.
+Turn prompts, clips and conversations into films with motion, captions and sound, directed by your AI assistant.
 
 [Get started](#get-started) · [See what you can make](#make-it-move) · [Connect an AI assistant](#connect-an-ai-assistant) · [Explore the workflows](#choose-your-workflow)
 
@@ -15,7 +15,7 @@ Turn clips and conversations into vertical videos with captions, motion graphics
 
 </div>
 
-Reel Kit is an open-source, code-driven toolkit for Reels, Shorts, and other vertical videos. Bring a collection of clips, a talking-head recording, or a mix of both. Assemble your footage, add a visual treatment, and layer in motion that fits the story.
+Reel Kit is an open-source, code-driven toolkit for Reels, Shorts, and other vertical videos. Start with an idea for an original animated film, a collection of clips, a talking-head recording, or a mix of them. Your coding assistant can direct an original motion sequence with the built-in Cinetic Studio tools, or assemble footage and layer in motion that fits the story.
 
 **Work locally.** The MCP server runs on your computer and does not upload your video files. Your assistant may share the conversation, filenames, or metadata with its provider depending on its settings. [Read the privacy details.](mcp_server/README.md#privacy)
 
@@ -25,6 +25,7 @@ Pick a look for the footage. Choose a caption treatment. Then add visual moments
 
 | Create | What it does |
 |---|---|
+| **A film from a prompt** | Give your coding assistant a brief. It authors the script, original scenes and sound, using the bundled Cinetic Studio tools, then renders an editable film. No footage is required. |
 | **A complete reel** | Combine clips, trim them, frame them vertically, mix music, and export a 1080 × 1920 video. |
 | **A visual look** | Choose from 10 reel looks, including cinematic, travel, noir, scrapbook, product, and broadcast-inspired news. |
 | **A motion sequence** | Add kinetic type, orbiting graphics, drawn diagrams, paper notes, a terminal, comic bursts, spotlights, and more. |
@@ -109,12 +110,25 @@ These are SRT caption treatments. `karaoke` is a yellow look, not word-by-word a
 
 ## Choose your workflow
 
+- **[Prompt to motion →](workflows/motion/README.md)** Direct original films with built-in Cinetic Studio and the complete 192-entry Remotion library: typography, transitions, camera moves, objects, UI, backgrounds and designs. Includes tested Kurdish/English text paths, scene plans through MCP and custom animation source through coding agents. Describe what you want in Kurdish or English: new prompt jobs include cinematic handoffs, continuous live-scene timelines and internal subject motion, with explicit style requests preserved. [Bilingual audit](examples/motion/exports/full-audit/audit/index.html) · [motion proof](examples/motion/exports/living-scenes/exports/film-4e43b3ae0735.mp4).
 - **[General reels →](workflows/general/README.md)** Combine footage for a product launch, trip, event, screen recording, or anything else.
 - **[Talking-head videos →](workflows/talking-head/README.md)** Clean up speech and build a word-timed edit around a speaker.
 - **[Animated overlays →](workflows/overlay-themes.md)** Explore themes, visual beats, components, and Instagram placement guidance.
 - **[Local MCP server →](mcp_server/README.md)** Give a compatible AI assistant tools to inspect clips and render a reel.
 
 The tools can be used together: assemble a reel first, then add visual beats or build a custom graphics timeline over the result.
+
+### Start with an idea
+
+From this checkout, just ask your connected coding assistant:
+
+> Make a cinematic 15-second promo for my app in Kurdish.
+
+> پرۆمۆیەکی سینەمایی ١٥ چرکەیی بۆ ئەپەکەم بە کوردی دروست بکە.
+
+The new `start_motion_film` entry point carries the request through an original script, Cinetic camera/depth/transitions, a moving proof, sound, rendering and review. It chooses fonts and text direction from the requested output language. The production runner uses Remotion’s matching headless browser, masters composed audio and checks the decoded export. The assistant finishes the video; a project scaffold is not delivery.
+
+The assistant interprets the brief, chooses a treatment and creates the film; the local toolkit does not run its own language model. Studio and the full Remotion kit are bundled in `vendor/cinetic`, so no separate plugin is needed. Install the optional [motion dependencies](workflows/motion/README.md#setup) first. The MCP server exposes brief direction, library search, project creation, visual previews and film rendering. Full Remotion and custom-source authoring use a coding agent with file and terminal access. See the [capability review](workflows/motion/CAPABILITIES.md) and [Kurdish verification guide](workflows/motion/KURDISH.md).
 
 ## Get started
 
@@ -173,7 +187,7 @@ New MCP visual beats and SRT captions target a conservative Instagram-safe area,
 
 ## Built in the open
 
-Reel Kit's independent implementation draws inspiration from projects such as [tscaps](https://github.com/francozanardi/tscaps), [CapCut Agentic](https://github.com/adnanemed/capcut-agentic), [Kerf](https://github.com/kamalivaturi/kerf), and [OpenCut](https://github.com/kuntokinte/opencut). Thanks to the creators building open tools for video.
+Reel Kit's footage implementation draws inspiration from projects such as [tscaps](https://github.com/francozanardi/tscaps), [CapCut Agentic](https://github.com/adnanemed/capcut-agentic), [Kerf](https://github.com/kamalivaturi/kerf), and [OpenCut](https://github.com/kuntokinte/opencut). Its motion workflow bundles [Cinetic Studio](https://github.com/Leonxlnx/cinetic) and the Jump example under their MIT license; see [upstream details and credits](vendor/cinetic/UPSTREAM.md). Thanks to the creators building open tools for video.
 
 ---
 
@@ -185,7 +199,7 @@ The following reference covers the original speech-editing and graphics pipeline
 
 - ffmpeg 4.4 or newer
 - Python 3.10+ with `numpy`, `scipy`, `opencv-python`, `playwright` (`pip install numpy scipy opencv-python playwright && playwright install chromium`, or set `CHROME=/path/to/chrome`)
-- Node/npm (only to install the fonts)
+- Node/npm (installs the fonts, and `three` for the optional 3D scenes: `cd graphics && npm install`)
 - A word-level transcript. The scripts read the JSON export of ElevenLabs Speech to Text (which supports Central Kurdish); any `{text, start_time, end_time}` word list works.
 
 ## Try the demo (no video needed)
@@ -238,8 +252,21 @@ Components (all work in every design and in both text directions):
 | `image`, `logoCard` | your own image or logo, on a glow or on a card with a label |
 | split screen: `steps`, `panelHeadline`, `slide` | content in the panel that covers the top while the speaker shifts down |
 | takeover: `codeWall`, or anything added to `TKC[i]` | full-screen scene, e.g. code typing itself |
+| 3D: `shape3d`, `scene3d`, `solid3d`, `lights3d` | a lit cube, icosahedron, torus, knot... beside the head, or your own three.js scene; see [3D scenes](#3d-scenes) |
 
 `example/showcase/` demonstrates the ones the basic demos don't use: copy its `config.js` and `timeline.js` into `graphics/`, build the words from its `transcript.json`, and try each `THEME`.
+
+## 3D scenes
+
+Real 3D (three.js) inside the same deterministic page, in every design and text direction. Run `npm install` in `graphics/` once.
+
+```js
+shape3d('knot', 0.5, 3.0, {side:'R'});            // kind: cube | ico | octa | sphere | torus | knot
+scene3d({a:3.1, b:4.8, x:270, y:430, w:460, h:460,   // your own scene
+  setup:(T,scene,cam,rand)=>{ const grp=solid3d(T,new T.TorusGeometry(1,.4,28,80)); scene.add(grp); lights3d(T,scene); return {grp}; },
+  update:(t,p,s)=>{ s.grp.rotation.set(.5,p*.9,0); }});   // set everything from t / p alone
+```
+`solid3d` gives the shape the look of the chosen design (night: dark glass with neon edges, punch: flat colour with ink edges, flow: soft matte). A scene can also live inside a takeover: `scene3d({..., parent:TKC[0], always:true})`. `example/3d/` shows all three uses: copy its `config.js` and `timeline.js` into `graphics/` and build the words from `example/showcase/transcript.json`. Every 3D scene is a pure function of time, so parts render in parallel in any order (tested: a frame rendered first or last is identical). Use it sparingly and beside the head, like every other graphic.
 
 ## Language setup
 
@@ -295,6 +322,7 @@ python3 shot.py sheet.jpg 1 5 9 --video ../proxy_of_clean.mp4   # check stills f
 python3 render.py 0 900 g0 &                                     # then render, in parallel parts
 python3 render.py 900 1800 g1
 ```
+Add `--blur 4` to either command for motion blur (4 sub-frames averaged over a 180-degree shutter; about 4 times slower; use the same setting for every part). Off by default.
 `render.py` writes `work/<tag>_rgb.mp4` (colour) and `work/<tag>_a.mp4` (alpha). `shot.py` also writes `work/xform.json` (zoom and shift of the speaker video) and `work/sfx_events.json`.
 
 Bring your own images and logos (`image('path.png', start, end)`); none are included.
@@ -314,6 +342,18 @@ python3 sound/sfx.py graphics/work/sfx_events.json sfx.wav <duration>
 sh sound/voice.sh mix video_only.mp4 voice_pro.wav sfx.wav final_reel.mp4 <duration>
 ```
 The result lands around -14 LUFS. All effects are synthesized, so there is nothing to license.
+
+### 6. Check (`qa/`)
+```
+python3 qa/check.py final_reel.mp4 --frames <frames of the clean cut> --clean clean_video.mp4 --sheet safe.jpg
+```
+PASS / WARN / FAIL for size, frame rate, codec, frame count, audio format, loudness, true peak, silences, black or frozen picture, and whether frame 0 already has the graphics. `safe.jpg` shades the parts of the frame the app covers. Exit code 1 if anything fails. Needs only ffmpeg and Python.
+
+### Extras
+- `python3 subs/outline.py transcript.json`: numbered outline of the talk with hints (lists, numbers, pauses, hook, call to action) for planning which line gets which graphic.
+- `python3 cut/export_timeline.py source.mov cuts.json cut.edl`: the cut as an EDL for Resolve, Premiere or Final Cut (not yet tested in an editor).
+- `sh tools/fetch_clip.sh <url>`: download a clip you may use, with yt-dlp.
+- [`extras/`](extras/README.md): the other tools from the "Turn Claude into a Video Editor" list, what each adds, and what was and was not taken.
 
 ## Design notes
 
