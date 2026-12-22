@@ -77,8 +77,19 @@ def recommended_treatment(brief):
     return next((name for name,words in groups if any(matches(w) for w in words)), 'cinematic')
 
 
+def catalog_entries():
+    return json.loads((HERE/'catalog.json').read_text())['entries']
+
+
+def atlas_entries():
+    data=json.loads((HERE/'atlas_catalog.json').read_text())
+    return [{**entry,'engine':'remotion','source':'workflows/motion/recipes/atlas/'+entry['file'],
+             'import':"import {"+entry['name']+"} from '../../reel-kit/atlas';",'collection':'atlas',
+             'joined_script':'preserve_shaped_runs'} for entry in data['entries']]
+
+
 def entries():
-    data=json.loads((HERE/'catalog.json').read_text())['entries']
+    data=catalog_entries()
     evidence=json.loads((HERE/'verification.json').read_text()) if (HERE/'verification.json').exists() else {}
     for entry in data:
         if entry['name'] in evidence.get('components',{}):
@@ -89,7 +100,7 @@ def entries():
         ('MorphSurface','Subject-independent parametric 3D surfaces with fresh geometry, normals and visibility bounds for each frame.','subject product transform morph geometry deformation mesh shape','workflows/motion/recipes/MorphSurface.ts'),
         ('CinematicSequence','Connected cinematic shots with stable local clocks through iris, polygon and whip handoffs.','cinematic transition live scene camera handoff clock timeline','workflows/motion/recipes/CinematicSequence.tsx'),
         ('ContentMotionReview','Measure changing pixels inside selected fixed regions of a locked-camera proof; inspect subject action as well.','review static inside content subject motion proof','workflows/motion/content_motion.py')]]
-    return data+helpers+[{'name':name,'category':'studio','engine':'studio','summary':summary,'tags':tags,
+    return data+atlas_entries()+helpers+[{'name':name,'category':'studio','engine':'studio','summary':summary,'tags':tags,
                  'source':('vendor/cinetic/'+api if api.startswith('examples/') else 'vendor/cinetic/skills/cinetic-studio/scripts/'+api.split('.')[0]+'.py'),
                  'api':api,'reel_kit_verification':evidence.get('studio',{}).get(name,{}),'joined_script':'shape_before_effect','audit':'Use motion_text for shaping; preserve joined glyphs before masks or transformations.'}
                 for name,api,summary,tags in STUDIO]

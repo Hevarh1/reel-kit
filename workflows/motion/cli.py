@@ -15,6 +15,9 @@ def main():
     make=sub.add_parser('make',help='Start a complete simple-prompt film job for the connected coding assistant')
     make.add_argument('prompt');make.add_argument('--workspace',type=Path,required=True)
     make.add_argument('--project');make.add_argument('--language',default='auto')
+    make.add_argument('--pick',action='append',default=[],help='Gallery id to use (repeatable)')
+    browse=sub.add_parser('browse',help='Search every animation and style that has a preview')
+    browse.add_argument('query',nargs='?',default='');browse.add_argument('--group');browse.add_argument('--limit',type=int,default=30)
     new=sub.add_parser('new',help='Create an editable project from a brief')
     new.add_argument('project',type=Path);new.add_argument('--brief',required=True)
     new.add_argument('--starter',choices=['original','jump'],default='original')
@@ -33,7 +36,11 @@ def main():
     args=parser.parse_args()
     if args.command=='make':
         from prompt_film import start
-        result=start(args.prompt,args.workspace,project=args.project,language=args.language)
+        result=start(args.prompt,args.workspace,project=args.project,language=args.language,picks=args.pick)
+    elif args.command=='browse':
+        sys.path.append(str(Path(__file__).resolve().parent/'gallery'))
+        from items import browse
+        result=browse(args.query,args.group,args.limit)
     elif args.command=='new':
         size=(1080,1920) if args.format=='portrait' else (1920,1080)
         result=create_project(args.project.resolve(),args.brief,starter=args.starter,width=size[0],height=size[1],ink=args.ink,language=args.language,engine=args.engine)

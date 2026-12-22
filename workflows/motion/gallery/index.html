@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Kit · Choose your motion</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--card:#141821;--line:#252b38;--text:#eef1f6;--dim:#97a0b3;--accent:#a4ffe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:34px 28px 12px}
+h1{margin:0 0 6px;font-size:34px;letter-spacing:-1px}
+p{margin:0;color:var(--dim)}
+.bar{position:sticky;top:0;z-index:5;background:#0b0d12f2;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#groups{padding:14px 28px 0}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px;font:inherit}
+input{flex:1;min-width:240px}
+button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06120e}
+main{padding:22px 28px 240px}
+h2{margin:30px 0 14px;font-size:20px}
+h2 span{color:var(--dim);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.grid.vertical{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+article.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.media{aspect-ratio:16/9;background:#05060a;cursor:zoom-in;position:relative}
+.vertical .media{aspect-ratio:9/16}
+.media video,.media img{width:100%;height:100%;object-fit:contain;display:block}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+h3{margin:0;font-size:16px}
+.summary{color:#c9d0de}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags i{font-style:normal;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+details{font-size:13px;color:var(--dim)}
+code{display:block;white-space:pre-wrap;word-break:break-all;background:#0b0d12;border-radius:8px;padding:8px;color:var(--accent);margin-top:6px;font-size:12px}
+.pick{margin-top:auto;align-self:flex-start}
+#tray{position:fixed;left:16px;right:16px;bottom:16px;background:#171c27;border:1px solid var(--accent);border-radius:18px;padding:16px;z-index:10;display:none;gap:10px;flex-direction:column;max-height:44vh;overflow:auto}
+#tray.on{display:flex}
+#tray input{flex:none;width:100%}
+dialog{border:1px solid var(--line);border-radius:18px;background:#05060a;padding:0;max-width:min(1100px,94vw);max-height:94vh}
+dialog video{display:block;max-width:100%;max-height:84vh}
+dialog form{display:flex;justify-content:flex-end;padding:8px}
+dialog::backdrop{background:#000c}
+</style>
+</head>
+<body>
+<header>
+  <h1>Choose your motion</h1>
+  <p>Hover to play, click to enlarge. Add what you like, then copy the prompt into your coding assistant.</p>
+</header>
+<div class="bar">
+  <div class="row">
+    <input id="search" type="search" placeholder="Search: price, kurdish, ripple, three.js, neon…" aria-label="Search">
+    <select id="tech" aria-label="Built with"><option value="">Built with anything</option></select>
+    <button id="all" aria-pressed="false">Play all visible</button>
+  </div>
+</div>
+<div class="row" id="groups"></div>
+<main id="main"></main>
+<aside id="tray">
+  <div class="row" id="chosen"></div>
+  <input id="idea" placeholder="What is the video about? e.g. a launch film for my coffee brand">
+  <div class="row">
+    <button id="copy">Copy prompt</button>
+    <button id="download">Download picks.json</button>
+    <button id="clear">Clear</button>
+  </div>
+</aside>
+<dialog id="zoom"><form method="dialog"><button aria-label="Close">✕ Close</button></form><video controls loop muted autoplay playsinline></video></dialog>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...children)=>{const node=Object.assign(document.createElement(tag),props);node.append(...children);return node};
+const data=window.GALLERY||[];
+const byId=new Map(data.map(d=>[d.id,d]));
+const store={get:()=>{try{return JSON.parse(localStorage.getItem('reelPicks')||'[]')}catch{return []}},set:v=>{try{localStorage.setItem('reelPicks',JSON.stringify(v))}catch{}}};
+let picks=store.get().filter(id=>byId.has(id));
+let group='';
+let playAll=false;
+
+const visible=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const video=entry.target;
+  video.dataset.visible=entry.isIntersecting?'1':'';
+  if(playAll&&entry.isIntersecting)video.play().catch(()=>{});else video.pause();
+}),{rootMargin:'80px'});
+
+function media(item){
+  const box=el('div',{className:'media'});
+  if(!item.preview)return box;
+  const video=el('video',{muted:true,loop:true,playsInline:true,preload:'none',poster:`posters/${item.preview}.jpg`,src:`clips/${item.preview}.mp4`});
+  video.setAttribute('aria-label',item.title+' preview');
+  box.onmouseenter=()=>video.play().catch(()=>{});
+  box.onmouseleave=()=>{if(!playAll)video.pause()};
+  box.onclick=()=>{const player=$('#zoom video');player.src=video.src;$('#zoom').showModal()};
+  box.append(video);visible.observe(video);
+  return box;
+}
+
+function card(item){
+  const button=el('button',{className:'pick'});
+  const article=el('article',{id:item.id},...(item.preview?[media(item)]:[]));
+  const paint=()=>{const on=picks.includes(item.id);article.classList.toggle('picked',on);button.textContent=on?'✓ Picked':'Add to picks';button.setAttribute('aria-pressed',on)};
+  button.onclick=()=>{picks=picks.includes(item.id)?picks.filter(id=>id!==item.id):[...picks,item.id];store.set(picks);paint();tray()};
+  article.paint=paint;
+  const details=el('details',{},el('summary',{textContent:'How it works'}),el('p',{textContent:item.how}));
+  if(item.use)details.append(el('p',{textContent:'Use it for: '+item.use}));
+  if(item.caution)details.append(el('p',{textContent:'Watch out: '+item.caution}));
+  if(item.usage)details.append(el('code',{textContent:item.usage}));
+  if(item.source)details.append(el('code',{textContent:item.source}));
+  article.append(el('div',{className:'body'},el('h3',{textContent:item.title}),el('div',{className:'summary',textContent:item.summary}),
+    el('div',{className:'tags'},...item.tech.map(t=>el('i',{textContent:t}))),details,button));
+  paint();
+  return article;
+}
+
+function render(){
+  const words=$('#search').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const tech=$('#tech').value;
+  const found=data.filter(d=>(!group||d.group===group)&&(!tech||d.tech.includes(tech))&&
+    words.every(w=>[d.id,d.title,d.group,d.summary,d.how,d.use,d.keywords,...d.tech].join(' ').toLowerCase().includes(w)));
+  visible.disconnect();
+  const main=$('#main');main.replaceChildren();
+  for(const name of new Set(found.map(d=>d.group))){
+    const list=found.filter(d=>d.group===name);
+    main.append(el('h2',{},name+' ',el('span',{textContent:list.length})),
+      el('div',{className:'grid'+(list[0].vertical?' vertical':'')},...list.map(card)));
+  }
+  if(!found.length)main.append(el('p',{textContent:'Nothing matches. Try fewer words.'}));
+}
+
+const prompt=()=>`Use Reel Kit to make a video: ${$('#idea').value.trim()||'<describe your idea>'}\nUse these picks: ${picks.join(', ')}\n(Call start_motion_film with these picks, or: python workflows/motion/cli.py make "…" --workspace PATH ${picks.map(p=>'--pick '+p).join(' ')})`;
+
+function tray(){
+  $('#tray').classList.toggle('on',picks.length>0);
+  $('#chosen').replaceChildren(...picks.map(id=>el('button',{textContent:byId.get(id).title+' ×',title:'Remove',onclick:()=>{
+    picks=picks.filter(p=>p!==id);store.set(picks);document.getElementById(id)?.paint();tray()}})));
+}
+
+const chips=['',...new Set(data.map(d=>d.group))];
+$('#groups').append(...chips.map(name=>el('button',{textContent:name?`${name} ${data.filter(d=>d.group===name).length}`:`Everything ${data.length}`,onclick:e=>{
+  group=name;[...$('#groups').children].forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));render();scrollTo(0,0)},ariaPressed:String(!name)})));
+$('#tech').append(...[...new Set(data.flatMap(d=>d.tech))].sort().map(t=>el('option',{value:t,textContent:t})));
+$('#search').oninput=render;
+$('#tech').onchange=render;
+$('#all').onclick=e=>{playAll=!playAll;e.currentTarget.setAttribute('aria-pressed',playAll);document.querySelectorAll('.media video').forEach(v=>playAll&&v.dataset.visible?v.play().catch(()=>{}):v.pause())};
+$('#copy').onclick=async e=>{const button=e.currentTarget,text=prompt();try{await navigator.clipboard.writeText(text);button.textContent='Copied ✓';setTimeout(()=>button.textContent='Copy prompt',1500)}catch{window.prompt('Copy this prompt',text)}};
+$('#download').onclick=()=>{const blob=new Blob([JSON.stringify({idea:$('#idea').value.trim(),picks},null,2)+'\n'],{type:'application/json'});
+  const link=el('a',{href:URL.createObjectURL(blob),download:'picks.json'});link.click();URL.revokeObjectURL(link.href)};
+$('#clear').onclick=()=>{picks=[];store.set(picks);tray();render()};
+$('#zoom').onclick=e=>{if(e.target===$('#zoom'))$('#zoom').close()};
+$('#zoom').onclose=()=>$('#zoom video').pause();
+render();tray();
+</script>
+</body>
+</html>

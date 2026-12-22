@@ -8,7 +8,7 @@ Create original animated films, brand promos and vertical reels with a coding as
 
 **Kurdish Sorani + English · Cinematic motion · Footage editing · Local rendering**
 
-[Quick start](#quick-start) · [See it in motion](#see-it-in-motion) · [Example prompts](#describe-what-you-want) · [MCP setup](#connect-an-assistant-with-mcp) · [Documentation](#documentation)
+[Quick start](#quick-start) · [**Browse every style**](#choose-your-style) · [See it in motion](#see-it-in-motion) · [Example prompts](#describe-what-you-want) · [MCP setup](#connect-an-assistant-with-mcp) · [Documentation](#documentation)
 
 </div>
 
@@ -34,6 +34,77 @@ The motion workflow includes **Cinetic Studio, the complete 192-entry Cinetic Re
 These previews come from locally rendered, editable source. The coffee sequence is an excerpt from a 28-second original concept promo; the skincare and audio examples are short, silent integration proofs. Their subjects change shape inside the scene—the camera is not just moving over a still image. The brand treatments are original concepts, not captures of real products.
 
 Explore the [coffee project's source and credits](promo/coffee-copper-ckb/CREDITS.md), the [long Reel Kit showcase source](promo/film-2943dd328d10/src/films/main/Film.tsx), or the [verification record](workflows/motion/VALIDATION.md). Generated full-resolution movies, dependencies and detailed review captures stay local and are excluded from Git.
+
+## Choose your style
+
+You don't need to know any effect names. **Look first, then pick.**
+
+### ▶ [Open the live gallery](https://hevarh1.github.io/reel-kit/)
+
+297 choices, 291 with moving previews. Search, filter, play, pick, then copy a ready-made prompt.
+
+<a href="https://hevarh1.github.io/reel-kit/"><img src="docs/gallery/showcase/picker.jpg" alt="The gallery: preview cards with two styles picked and a prompt box at the bottom"></a>
+
+1. **Watch** — hover to play, click to enlarge.
+2. **Pick** — press **Add to picks** on anything you like.
+3. **Create** — type your idea, press **Copy prompt** and paste it into your coding assistant.
+
+### A full film made from these pieces
+
+<p align="center"><img src="docs/gallery/showcase/ticket-drop.webp" width="720" alt="TicketDrop film: kinetic headline, spinning ticket, checkout, payment ripple, stadium seats filling and a sold-out burst"></p>
+
+### A taste of each category
+
+**[Text & type](docs/gallery/CATALOG.md#text--type)** — `PriceRoll` · `Odometer` · `DropWord` · `FaceCycle`
+
+![Animated text previews](docs/gallery/showcase/text.webp)
+
+**[Transitions](docs/gallery/CATALOG.md#transitions)** — `BandWipe` · `CapsuleBurst` · `GrowIris` · `PixelStair`
+
+![Transition previews](docs/gallery/showcase/transitions.webp)
+
+**[Effects](docs/gallery/CATALOG.md#effects)** — `SoldOutBurst` · `SeatSweep` · `ShimmerText` · `PenMarks`
+
+![Effect previews](docs/gallery/showcase/effects.webp)
+
+**[Camera moves](docs/gallery/CATALOG.md#camera)** — `DepthField` · `FloorTilt` · `RackFocus` · `TiltScroll`
+
+![Camera move previews](docs/gallery/showcase/camera.webp)
+
+**[UI & product](docs/gallery/CATALOG.md#ui--product)** — `Checkout` · `PhoneDrop` · `BentoFly` · `ChatThread`
+
+![UI and product previews](docs/gallery/showcase/ui.webp)
+
+**[Objects & 3D](docs/gallery/CATALOG.md#objects--3d)** — `TicketFan` · `FoilKnot` · `OrbitRing` · `SquareTunnel`
+
+![3D object previews](docs/gallery/showcase/objects.webp)
+
+**[Backgrounds](docs/gallery/CATALOG.md#backgrounds)** — `HalftoneField` · `OrbitLines` · `IsoFloor` · `CinematicWorld`
+
+![Background previews](docs/gallery/showcase/backgrounds.webp)
+
+**[Design layouts](docs/gallery/CATALOG.md#design-layouts)** — `Drafting` · `Ember` · `Cream` · `Frost`
+
+![Design layout previews](docs/gallery/showcase/design.webp)
+
+The same choices work from the terminal and MCP:
+
+```sh
+.venv/bin/python workflows/motion/cli.py browse ripple
+.venv/bin/python workflows/motion/cli.py browse --group "Text & type" --limit 60
+
+.venv/bin/python workflows/motion/cli.py make "A launch film for my coffee brand" \
+  --workspace ../reel-kit-projects --project coffee \
+  --pick RippleHandoff --pick KineticWords
+```
+
+Over MCP, call `browse_styles` and pass the chosen ids as `picks` to `start_motion_film`. Picks guide the direction; the assistant still authors a film around your idea. Offline, open `docs/gallery/index.html` from your clone.
+
+### The Atlas collection
+
+Fifteen components in [`workflows/motion/recipes/atlas`](workflows/motion/recipes/atlas), rebuilt for Remotion from the Atlas Stripe motion study: kinetic words, price and number rolls, a wordmark reveal, a 3D ticket stack and ring, checkout card, ripple check, seat sweep, "sold out" slam, particle burst, three transitions and the complete 12.5-second `TicketDrop` film. Pass your own copy and colors. The untouched original is in [`vendor/atlas`](vendor/atlas/NOTICE.md).
+
+To rebuild the previews after changing a component, run [`build.py`](workflows/motion/gallery/build.py), then [`showcase.py`](workflows/motion/gallery/showcase.py) for the images above.
 
 ## What you can make
 
@@ -155,6 +226,7 @@ Install dependencies into the same Python environment that runs the server. Rest
 | Tool | Use it for |
 | --- | --- |
 | `start_motion_film` | Start a complete description-to-film job, including brand direction and the production handoff |
+| `browse_styles` | Search every animation and style, with preview files, and collect ids to pass as `picks` |
 | `direct_motion_brief` | Get language, treatment, subject and production guidance without creating a project |
 | `motion_library` / `motion_guidance` | Find building blocks and read the bundled direction, language and rendering guides |
 | `create_motion_project` | Scaffold a Studio plan or full Remotion project |
@@ -192,26 +264,21 @@ The footage tools work independently of original motion films. Mix the layers th
 | Overlay themes | 15 | The appearance of supported captions, panels and callouts |
 | SRT caption styles | 12 | Subtitle typography and placement; word-timed animation uses the separate transcript workflow |
 
-<details>
-<summary><strong>Preview the footage looks, visual beats, themes and captions</strong></summary>
+**Reel looks** — `cinematic` · `travel` · `retro` · `noir` · `neon` · `scrapbook` ([all 10](docs/gallery/CATALOG.md#footage-looks))
 
-**Reel looks:** `cinematic`, `travel`, `energetic`, `documentary`, `retro`, `noir`, `neon`, `scrapbook`, `product`, `news`.
+![Animated footage look previews](docs/gallery/showcase/looks.webp)
 
-![The ten reel looks on an illustrated sample](docs/design-preview-reel-looks.png)
+**Visual beats** — `kinetic` · `orbit` · `diagram` · `broadcast` · `terminal` · `comic` ([all 10](docs/gallery/CATALOG.md#visual-beats))
 
-**Animated visual beats:** `kinetic`, `orbit`, `diagram`, `editorial`, `broadcast`, `scrapbook`, `terminal`, `comic`, `spotlight`, `stack`.
+![Animated visual beat previews](docs/gallery/showcase/beats.webp)
 
-![The ten timed visual-beat compositions](docs/design-preview-visual-beats.gif)
+**Overlay themes** — `flow` · `punch` · `cyber` · `luxury` · `comic` · `scrapbook` ([all 15](docs/gallery/CATALOG.md#overlay-themes))
 
-**Overlay themes:** `flow`, `night`, `punch`, `editorial`, `broadcast`, `creator`, `cyber`, `terminal`, `scrapbook`, `luxury`, `sport`, `education`, `wellness`, `comic`, `monochrome`.
+![Animated overlay theme previews](docs/gallery/showcase/themes.webp)
 
-![The fifteen overlay themes](docs/design-preview-overlay-themes.jpg)
+**Caption styles** — `clean` · `karaoke` · `neon` · `boxed` ([all 12](docs/gallery/CATALOG.md#caption-styles))
 
-**Caption styles:** `clean`, `karaoke`, `bold`, `minimal`, `neon`, `editorial`, `typewriter`, `boxed`, `pop`, `documentary`, `headline`, `pastel`.
-
-![The twelve SRT caption styles](docs/design-preview-captions.png)
-
-</details>
+![Caption style previews](docs/gallery/showcase/captions.webp)
 
 Looks do not automatically select the best shots or cut to a musical beat. Visual beats are overlays, not overlapping transitions between source clips. SRT does not contain word timings: `karaoke` is a caption look, not word-by-word highlighting. Transcription is supplied separately.
 
@@ -278,6 +345,7 @@ The tested pair is Inter/Vazirmatn. Other fonts and scripts need their own rende
 
 | Guide | Contents |
 | --- | --- |
+| [Style gallery](docs/gallery/CATALOG.md) | A moving preview and id for each animation, look, theme and caption style |
 | [Motion production](workflows/motion/README.md) | Setup, prompt jobs, Studio plans, custom Remotion source, CLI and rendering |
 | [Capabilities](workflows/motion/CAPABILITIES.md) | Both Cinetic toolchains, categories and authoring paths |
 | [Brand direction](workflows/motion/recipes/brand-direction.md) | Identity, subject action, transformation and renderer choices |
@@ -294,6 +362,8 @@ The tested pair is Inter/Vazirmatn. Other fonts and scripts need their own rende
 ```text
 workflows/motion/    Direction, library, adapters, project creation and production
 vendor/cinetic/     Bundled upstream source, references and license notices
+vendor/atlas/       Original Atlas motion study (not covered by MIT)
+docs/gallery/       Preview clips, offline picker and catalog
 mcp_server/         Local assistant tools
 workflows/general/  Footage montage renderer
 cut/  subs/         Speech editing and word-timed captions
@@ -327,7 +397,9 @@ Found a problem or have an example to share? [Open an issue](https://github.com/
 
 ## Credits and license
 
-Reel Kit is released under the [MIT license](LICENSE). It bundles [Cinetic by Leonxlnx](https://github.com/Leonxlnx/cinetic) under its included MIT notices; see [upstream provenance](vendor/cinetic/UPSTREAM.md) and [motion credits](workflows/motion/CREDITS.md).
+Reel Kit is released under the [MIT license](LICENSE), **except [`vendor/atlas`](vendor/atlas/NOTICE.md)**. That folder is the Atlas motion study, included with permission; it is not MIT-licensed. It contains the Stripe wordmark, which belongs to Stripe, Inc.; Reel Kit is not affiliated with or endorsed by Stripe, so don't use the wordmark in your own films.
+
+Reel Kit also bundles [Cinetic by Leonxlnx](https://github.com/Leonxlnx/cinetic) under its included MIT notices; see [upstream provenance](vendor/cinetic/UPSTREAM.md) and [motion credits](workflows/motion/CREDITS.md).
 
 Dependencies and assets retain their own licenses. In particular, full Remotion projects are subject to [Remotion's license and terms](https://www.remotion.dev/docs/license); Reel Kit's MIT license does not replace those terms. Bundled Inter/Vazirmatn and the credited example fonts retain their Open Font Licenses. Music catalogs link to recordings with individual licenses; original synthesized scores are credited with their projects.
 

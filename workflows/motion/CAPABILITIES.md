@@ -60,6 +60,16 @@ Reel Kit's language adapter without a separate plugin install. Install that
 project's dependencies once; source authoring/rendering requires a coding agent.
 The data-only MCP renderer remains intentionally separate from source execution.
 
+## Browse and pick
+
+Every animation and style has a moving preview in the
+[style gallery](../../docs/gallery/CATALOG.md). Search it with
+`cli.py browse [query] --group NAME` or MCP `browse_styles`, and pass chosen ids
+with `make --pick ID` or `start_motion_film(prompt, picks=[...])`. The
+`recipes/atlas` components (type, ticket/checkout scenes, 3D stack and ring,
+transitions and the `TicketDrop` film) are copied into full Remotion projects and
+listed in `atlas_catalog.json`.
+
 ## Selection and quality
 
 Included does not mean every legacy example should become a default. Studio v3

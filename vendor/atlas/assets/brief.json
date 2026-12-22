@@ -1,0 +1,15 @@
+{
+  "brand": "Stripe",
+  "event": "Afterhours",
+  "city": "London",
+  "date": "24 Aug",
+  "time": "22:00",
+  "currency": "£",
+  "unitPrice": 45,
+  "blue": "#635bff",
+  "purple": "#594aff",
+  "highlight": "#7b71ff",
+  "shade": "#4521e5",
+  "lime": "#c2ff51",
+  "mint": "#6af2bb"
+}

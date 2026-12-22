@@ -12,9 +12,19 @@ import uuid
 HERE = Path(__file__).resolve().parent
 
 
-def start(prompt, workspace, *, project=None, language='auto'):
+def chosen(picks):
+    """Validate gallery picks and keep only what the authoring assistant needs."""
+    if not picks:
+        return []
+    sys.path.append(str(HERE / 'gallery'))
+    from items import resolve
+    return [{key: entry[key] for key in ('id', 'title', 'group', 'how', 'usage', 'source')} for entry in resolve(picks)]
+
+
+def start(prompt, workspace, *, project=None, language='auto', picks=None):
     from library import brief_packet
     from studio import create_project
+    selected = chosen(picks)
     packet = brief_packet(prompt, language)
     workspace = Path(workspace).resolve(strict=True)
     if not workspace.is_dir():
@@ -50,12 +60,21 @@ def start(prompt, workspace, *, project=None, language='auto'):
         'tools. A data-only MCP client can use preview_motion_film/render_motion_film, '
         'but must not claim it rendered the full Remotion source.'
     )
+    if selected:
+        instructions += (
+            ' The user chose these in the preview gallery (see picks): use every one, keeping its '
+            'look and motion while adapting copy, colours and timing to the brief. Read each source '
+            'before using it. Atlas pieces import from ../../reel-kit/atlas. Studio, footage, beat, '
+            'theme and caption picks belong to their own renderers: apply them there, or recreate '
+            'the look in the film and say so.'
+        )
     job = {
         'version': 1, 'status': 'needs_authored_film', 'prompt': prompt,
         'language': packet['language'], 'direction': packet['direction'],
         'engine': 'remotion', 'recommended_treatment': packet['recommended_treatment'],
         'instructions': instructions, 'brand_direction':packet['brand_direction'], 'motion_standard':packet['motion_standard'], 'commands': commands,
         'shell_commands': {name: shlex.join(args) for name, args in commands.items()},
+        'picks': selected,
     }
     (folder / 'reel-kit-job.json').write_text(json.dumps(job, ensure_ascii=False, indent=2) + '\n')
     return {**result, **job, 'direction_packet': packet}

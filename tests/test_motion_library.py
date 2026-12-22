@@ -13,7 +13,11 @@ import library
 class MotionLibraryTest(unittest.TestCase):
     def test_complete_catalog_points_to_real_sources_and_flags_character_effects(self):
         entries=library.entries()
-        self.assertEqual(sum(e['engine']=='remotion' for e in entries),192)
+        self.assertEqual(sum(e['engine']=='remotion' and e.get('collection')!='atlas' for e in entries),192)
+        atlas=[e for e in entries if e.get('collection')=='atlas']
+        for entry in atlas:
+            self.assertIn(f"export const {entry['name']}",(ROOT/entry['source']).read_text(),entry['name'])
+        self.assertTrue(any(e['name']=='SeatSweep' for e in library.search('seat counter')['matches']))
         for entry in entries:self.assertTrue((ROOT/entry['source']).exists(),entry['source'])
         tracked=next(e for e in entries if e['name']=='TrackedType')
         self.assertEqual(tracked['joined_script'],'adapt_required')

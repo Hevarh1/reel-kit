@@ -26,6 +26,8 @@ sys.path.insert(0, str(ROOT / 'workflows' / 'general'))
 from render import STYLES, LOOKS  # noqa: E402
 sys.path.insert(0, str(ROOT / 'workflows' / 'motion'))
 import studio as motion_studio  # noqa: E402
+from library import entries as motion_entries  # noqa: E402
+sys.path.append(str(ROOT / 'workflows' / 'motion' / 'gallery'))
 
 mcp = FastMCP('Reel Kit', instructions=(
     'For a request to make a video from a simple English or Kurdish prompt, use '
@@ -76,12 +78,25 @@ class VisualBeat(BaseModel):
 
 @mcp.tool()
 def start_motion_film(prompt: str, project: str | None = None,
-                      language: Literal['auto','en','ckb','ar','fa','ku'] = 'auto') -> dict:
-    """Start making a finished original video from one simple Kurdish or English prompt. Use this first for prompt-to-video requests; no footage or technical choices required. Auto-selects output-language typography and motion direction, creates the full Cinetic project, and returns the complete author/proof/render/review handoff. The connected coding assistant must execute those steps and deliver the MP4, not stop at this packet. Does not itself call a language model or execute film source."""
+                      language: Literal['auto','en','ckb','ar','fa','ku'] = 'auto',
+                      picks: list[str] | None = None) -> dict:
+    """Start making a finished original video from one simple Kurdish or English prompt. Use this first for prompt-to-video requests; no footage or technical choices required. Auto-selects output-language typography and motion direction, creates the full Cinetic project, and returns the complete author/proof/render/review handoff. The connected coding assistant must execute those steps and deliver the MP4, not stop at this packet. Does not itself call a language model or execute film source. picks are optional ids chosen from browse_styles or the preview gallery."""
     from prompt_film import start
     if project is not None:
         local_path(project,must_exist=False)
-    return start(prompt,WORKSPACE,project=project,language=language)
+    return start(prompt,WORKSPACE,project=project,language=language,picks=picks)
+
+
+@mcp.tool()
+def browse_styles(query: str = '', group: str | None = None, limit: int = 30) -> dict:
+    """Browse every animation, text style, transition, design style and footage look, each with what it does, how, its tech and a preview clip path. Show the user the previews (or docs/gallery/index.html) so they can choose, then pass the ids as picks to start_motion_film. Groups are listed in the result."""
+    from items import browse
+    result = browse(query, group, limit)
+    for match in result['matches']:
+        if match['preview']:
+            match['preview'] = str(ROOT / match['preview'])
+    result['gallery'] = str(ROOT / result['gallery'])
+    return result
 
 
 @mcp.prompt()
@@ -96,7 +111,7 @@ def make_video(prompt: str) -> str:
 @mcp.tool()
 def list_styles() -> dict:
     """List available caption styles and explain their limitations."""
-    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'animated_visual_beats': VISUAL_BEATS, 'motion_studio': {'tools': ['start_motion_film','direct_motion_brief','motion_library','motion_guidance','create_motion_project','preview_motion_film','render_motion_film','review_motion_film','review_content_motion'], 'scenes': ['canvas','jump'], 'transitions': list(motion_studio.TRANSITIONS), 'library_entries': 192, 'engines': ['studio','remotion'], 'languages': ['en','ckb'], 'note': 'Create original films without footage. The assistant authors scenes from the prompt; call motion_guidance first.'}, 'instagram_safe_zone': {'canvas': '1080x1920', 'text_area': 'x=100..840, y=270..1248', 'note': 'Conservative approximation; platform UI varies. Check long text and the final video.'}, 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
+    return {'reel_looks': LOOKS, 'caption_styles': list(STYLES), 'animated_visual_beats': VISUAL_BEATS, 'motion_studio': {'tools': ['start_motion_film','direct_motion_brief','motion_library','motion_guidance','create_motion_project','preview_motion_film','render_motion_film','review_motion_film','review_content_motion'], 'scenes': ['canvas','jump'], 'transitions': list(motion_studio.TRANSITIONS), 'library_entries': sum(e['engine'] == 'remotion' for e in motion_entries()), 'engines': ['studio','remotion'], 'languages': ['en','ckb'], 'note': 'Create original films without footage. The assistant authors scenes from the prompt; call motion_guidance first.'}, 'instagram_safe_zone': {'canvas': '1080x1920', 'text_area': 'x=100..840, y=270..1248', 'note': 'Conservative approximation; platform UI varies. Check long text and the final video.'}, 'note': 'Reel looks apply video treatments and a default caption style; captions are SRT, not word-timed animations.'}
 
 
 @mcp.tool()

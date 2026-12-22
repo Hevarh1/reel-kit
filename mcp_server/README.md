@@ -67,6 +67,15 @@ Add a local stdio server to your MCP-compatible app. The precise settings locati
 
 Restart the assistant if needed. Ask it, for example: “Inspect `clip1.mp4` and `clip2.mp4`, combine them in that order, use the travel reel look and `captions.srt`, and save `finished.mp4`.” Paths are relative to the configured workspace. The server refuses paths outside it and does not overwrite existing output files. The output directory must already exist. Video and audio inputs must use a supported common media extension.
 
+## Browse styles and pick them
+
+`browse_styles(query, group, limit)` searches the [style gallery](../docs/gallery/CATALOG.md):
+animations, transitions, text styles, design layouts, footage looks, visual beats,
+overlay themes and caption styles. Each result has an id, what it does, how it
+works, what it is built with and the absolute path of its preview clip when one
+exists, so the assistant can show it. Leave the arguments empty to see the groups.
+Pass chosen ids as `start_motion_film(prompt, picks=[...])`.
+
 ## Privacy
 
 The server itself runs on your computer, communicates with the assistant via stdio, and does not upload media. FFmpeg and FFprobe are restricted to local file and pipe protocols. Files and rendered outputs remain on the local machine. Temporary processing files are created locally and removed after rendering.

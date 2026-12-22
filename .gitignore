@@ -8,6 +8,10 @@ __pycache__/
 *.mp3
 package-lock.json
 
+# Committed preview clips and the original Atlas soundtrack.
+!/docs/gallery/clips/*.mp4
+!/vendor/atlas/assets/mix.wav
+
 # Personal edits and media belong outside the repository.
 /projects/
 

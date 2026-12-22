@@ -22,6 +22,7 @@ def create(folder,brief,*,width=1080,height=1920,language='auto'):
     shutil.copy2(HERE/'recipes/CinematicWorld.tsx',adapter/'CinematicWorld.tsx')
     for name in ('ActiveScene.tsx','SceneFrame.tsx','CinematicSequence.tsx','MorphSurface.ts'):
         shutil.copy2(HERE/'recipes'/name,adapter/name)
+    shutil.copytree(HERE/'recipes/atlas',adapter/'atlas')
     shutil.copy2(HERE/'recipes/cinematic.md',folder/'CINEMATIC.md')
     shutil.copy2(HERE/'recipes/living-cinema.md',folder/'LIVING-CINEMA.md')
     shutil.copy2(HERE/'recipes/brand-direction.md',folder/'BRAND-DIRECTION.md')

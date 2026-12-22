@@ -100,6 +100,24 @@ class PromptFilmTest(unittest.TestCase):
                 self.assertEqual(job['brand_direction']['plan_file'],'brand-plan.json')
                 self.assertIn('subject-specific',job['instructions'])
 
+    def test_gallery_picks_are_real_items_carried_into_the_job(self):
+        sys.path.append(str(ROOT/'workflows/motion/gallery'))
+        import items
+        known=items.items()
+        self.assertEqual(len(known),len({i['id'] for i in known}))
+        for entry in known:
+            if entry['preview']:
+                self.assertTrue((ROOT/'docs/gallery/clips'/(entry['preview']+'.mp4')).is_file(),entry['id'])
+        with tempfile.TemporaryDirectory() as temp:
+            job=prompt_film.start('A ticket drop',temp,picks=['SeatSweep','style-editorial','SeatSweep'])
+            saved=json.loads((Path(job['project'])/'reel-kit-job.json').read_text())
+            self.assertEqual([p['id'] for p in saved['picks']],['SeatSweep','style-editorial'])
+            self.assertIn('use every one',saved['instructions'])
+            self.assertTrue((Path(job['project'])/'src/reel-kit/atlas/Scenes.tsx').is_file())
+            with self.assertRaisesRegex(ValueError,'Unknown pick'):
+                prompt_film.start('A ticket drop',temp,project='bad',picks=['nope'])
+            self.assertFalse((Path(temp)/'bad').exists())
+
     def test_project_cannot_escape_workspace_through_path_or_symlink(self):
         with tempfile.TemporaryDirectory() as temp, tempfile.TemporaryDirectory() as outside:
             workspace=Path(temp)

@@ -8,6 +8,10 @@ understands a prompt. Do the creative work yourself.
 
 ## Start with the idea
 
+If the user wants to choose a look, or names one, search `browse_styles` (or
+`cli.py browse`) and show the preview clips. Pass their ids as `picks` (CLI
+`--pick`) and use those pieces in the film. Without picks, choose yourself.
+
 For a short prompt, call `start_motion_film(prompt)` through MCP or
 `python workflows/motion/cli.py make PROMPT --workspace PATH`. It creates a
 full-library job with language/treatment direction and setup/proof/final commands.
