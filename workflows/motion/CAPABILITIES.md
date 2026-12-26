@@ -68,7 +68,11 @@ Every animation and style has a moving preview in the
 with `make --pick ID` or `start_motion_film(prompt, picks=[...])`. The
 `recipes/atlas` components (type, ticket/checkout scenes, 3D stack and ring,
 transitions and the `TicketDrop` film) are copied into full Remotion projects and
-listed in `atlas_catalog.json`.
+listed in `atlas_catalog.json`. `recipes/signals` works the same way through
+`signals_catalog.json`: `ShaderOrb`, an assistant orb with timed states and an
+optional voice level, and `SankeyFlow`, a data-driven flow chart with Kurdish
+and right-to-left support. Both are adapted from MIT projects; keep their
+`LICENSES.txt` with the source.
 
 ## Selection and quality
 

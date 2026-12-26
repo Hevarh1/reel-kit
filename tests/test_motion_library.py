@@ -13,11 +13,14 @@ import library
 class MotionLibraryTest(unittest.TestCase):
     def test_complete_catalog_points_to_real_sources_and_flags_character_effects(self):
         entries=library.entries()
-        self.assertEqual(sum(e['engine']=='remotion' and e.get('collection')!='atlas' for e in entries),192)
-        atlas=[e for e in entries if e.get('collection')=='atlas']
-        for entry in atlas:
+        self.assertEqual(sum(e['engine']=='remotion' and not e.get('collection') for e in entries),192)
+        recipes=[e for e in entries if e.get('collection')]
+        self.assertEqual({e['collection'] for e in recipes},{'atlas','signals'})
+        for entry in recipes:
             self.assertIn(f"export const {entry['name']}",(ROOT/entry['source']).read_text(),entry['name'])
         self.assertTrue(any(e['name']=='SeatSweep' for e in library.search('seat counter')['matches']))
+        for query,name in [('sankey data chart','SankeyFlow'),('ai voice orb','ShaderOrb')]:
+            self.assertEqual(library.search(query)['matches'][0]['name'],name)
         for entry in entries:self.assertTrue((ROOT/entry['source']).exists(),entry['source'])
         tracked=next(e for e in entries if e['name']=='TrackedType')
         self.assertEqual(tracked['joined_script'],'adapt_required')
@@ -55,6 +58,8 @@ class MotionLibraryTest(unittest.TestCase):
             self.assertEqual(result['engine'],'remotion')
             self.assertTrue((folder/'src/kit/library/type/TrackedType.tsx').exists())
             self.assertTrue((folder/'src/reel-kit/ReelText.tsx').exists())
+            for name in ('index.ts','ShaderOrb.tsx','SankeyFlow.tsx','LICENSES.txt'):
+                self.assertTrue((folder/'src/reel-kit/signals'/name).is_file(),name)
             self.assertTrue((folder/'public/reel-kit/fonts/Vazirmatn.ttf').exists())
             self.assertIn('DOM.Iterable',json.loads((folder/'tsconfig.json').read_text())['compilerOptions']['lib'])
             self.assertEqual(json.loads((folder/'direction.json').read_text())['direction'],'rtl')

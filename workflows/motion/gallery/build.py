@@ -70,7 +70,8 @@ def project(work, node_modules):
     if not folder.exists():
         create(folder, 'Gallery previews', width=1920, height=1080, language='en')
     adapter = folder / 'src/reel-kit'
-    shutil.copytree(MOTION / 'recipes/atlas', adapter / 'atlas', dirs_exist_ok=True)
+    for name in ('atlas', 'signals'):
+        shutil.copytree(MOTION / 'recipes' / name, adapter / name, dirs_exist_ok=True)
     for name in ('ActiveScene.tsx', 'SceneFrame.tsx', 'CinematicSequence.tsx', 'MorphSurface.ts'):
         shutil.copy2(MOTION / 'recipes' / name, adapter / name)
     previews = folder / 'src/gallery'
@@ -104,8 +105,8 @@ def render(folder, work, composition, scale, force):
 
 
 def preview_ids():
-    atlas = [e['name'] for e in library.atlas_entries()]
-    return (atlas + ['text-' + m for m in ('rise', 'focus', 'reveal', 'scale')]
+    recipes = [e['name'] for e in library.atlas_entries() + library.signal_entries()]
+    return (recipes + ['text-' + m for m in ('rise', 'focus', 'reveal', 'scale')]
             + ['active-' + k for k in ('assembly', 'flow', 'terrain', 'network')]
             + ['SceneFrame', 'MorphSurface', 'CinematicSequence', 'CinematicWorld']
             + ['style-' + key for key in library.TREATMENTS])

@@ -74,6 +74,13 @@ def atlas_items():
                    keywords=entry['tags'] + ' atlas stripe commercial')
 
 
+def signal_items():
+    for entry in library.signal_entries():
+        yield item(entry['name'], entry['name'], CATEGORY_GROUPS[entry['category']], entry['summary'], how=entry['how'],
+                   tech=['Remotion', *entry['tech']], use=entry['use'], caution=entry['caution'], usage=entry['usage'], source=entry['source'],
+                   keywords=entry['tags'] + ' signals')
+
+
 def adapter_items():
     for motion, text in [('rise', 'Lines lift into place as they fade in.'), ('focus', 'Lines resolve from a soft blur.'),
                          ('reveal', 'A wipe uncovers the line in reading direction, right to left for Kurdish.'),
@@ -190,7 +197,7 @@ def footage_items():
 
 
 def items():
-    found = [*atlas_items(), *library_items(), *adapter_items(), *studio_items(), *treatment_items(), *footage_items()]
+    found = [*atlas_items(), *signal_items(), *library_items(), *adapter_items(), *studio_items(), *treatment_items(), *footage_items()]
     return sorted(found, key=lambda i: GROUPS.index(i['group']))
 
 

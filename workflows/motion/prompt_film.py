@@ -64,7 +64,7 @@ def start(prompt, workspace, *, project=None, language='auto', picks=None):
         instructions += (
             ' The user chose these in the preview gallery (see picks): use every one, keeping its '
             'look and motion while adapting copy, colours and timing to the brief. Read each source '
-            'before using it. Atlas pieces import from ../../reel-kit/atlas. Studio, footage, beat, '
+            'before using it. Atlas pieces import from ../../reel-kit/atlas, signals pieces from ../../reel-kit/signals. Studio, footage, beat, '
             'theme and caption picks belong to their own renderers: apply them there, or recreate '
             'the look in the film and say so.'
         )

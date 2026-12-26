@@ -195,46 +195,47 @@ Each grid reads left to right, top to bottom, in the same order as the ids liste
 | # | id | What it does |
 |---|---|---|
 | 1 | [`Checkout`](clips/Checkout.mp4) | A cursor adds a second item, the total rolls, Pay is pressed and becomes a circle. |
-| 2 | [`NoticePile`](clips/NoticePile.mp4) | one notice lands alone and is held, then more, faster and faster, in a pile with depth; it can fold back |
-| 3 | [`CardFan`](clips/CardFan.mp4) | a card lands by shrinking and fans its siblings out from behind it, holds, folds them back and leaves upward |
-| 4 | [`BannerPop`](clips/BannerPop.mp4) | a banner grows out of its icon, a badge pops, title and body arrive by word, a sheen crosses it once |
-| 5 | [`RowExpand`](clips/RowExpand.mp4) | an inbox row opens in place into its message: the same avatar, sender and subject travel to the header |
-| 6 | [`PickList`](clips/PickList.mp4) | a command palette: a query typed, the list travels in one move until the target row sits in the band, Enter |
-| 7 | [`BoardDrag`](clips/BoardDrag.mp4) | a project board; the pointer lifts one card, carries it along an arc and drops it into another column |
-| 8 | [`StepList`](clips/StepList.mp4) | a stepped list carousel: the active label big beside an icon tile, neighbours fading by distance, steps accelerating |
-| 9 | [`TaskRun`](clips/TaskRun.mp4) | rows join a card one by one with a spinner that closes to a check as the next arrives, the cadence accelerating |
-| 10 | [`ActionMorph`](clips/ActionMorph.mp4) | a button becomes its own progress bar and closes into a check, the done label sliding out beside it |
-| 11 | [`Pointer`](clips/Pointer.mp4) | a pointer that looks right: arcing, decelerating travel, a lifting shadow, a squash press and a soft ring |
-| 12 | [`PromptAnswer`](clips/PromptAnswer.mp4) | a prompt typed and sent, the text travels to its bubble, an answer card grows out of the composer word by word |
-| 13 | [`ChatThread`](clips/ChatThread.mp4) | a chat in its window: typing dots widen into messages, a reply typed and sent from the composer, Read settles |
-| 14 | [`SettingsCard`](clips/SettingsCard.mp4) | a settings card driven by a pointer: a toggle, a segment and a slider changed one after another |
-| 15 | [`ToggleSwitch`](clips/ToggleSwitch.mp4) | a switch whose knob travels with a stretch and a small overshoot while the track takes the accent |
-| 16 | [`ValueSlider`](clips/ValueSlider.mp4) | a slider thumb follows eased keys, swelling with a soft accent halo while dragged, its value in a pill |
-| 17 | [`CalendarWave`](clips/CalendarWave.mp4) | a week fills in a wave: events appear as pale ghosts crossing the week diagonally, then take their colour |
-| 18 | [`PhoneDrop`](clips/PhoneDrop.mp4) | a phone drops in with weight, a notice settles, the camera pushes into its reply field, a reply is sent, it leaves |
-| 19 | [`SelectFrame`](clips/SelectFrame.mp4) | a 2 px accent selection frame dragged open from its top-left corner, handles popping on one after another |
-| 20 | [`HubPill`](clips/HubPill.mp4) | words append into a hub pill that widens to fit and inks in from colour; each word brings a tool tile with a connector dot; the tiles fly out past the camera |
-| 21 | [`GhostFill`](clips/GhostFill.mp4) | ghost slots round a mark take their colours one app tile at a time, scattered, faster and faster, label pills popping beside a few |
-| 22 | [`FeedRush`](clips/FeedRush.mp4) | a comment feed fills row by row, rushes into a vertical smear while a reading counter races, then brakes and lands on one highlighted row |
-| 23 | [`StatCount`](clips/StatCount.mp4) | glass stat cards cut on blank over a picture, their figures appear and count up in whole numbers, each at its own rate |
-| 24 | [`HandleGather`](clips/HandleGather.mp4) | a word types in fresh ink while small squares hop in from round the frame and lock as the handles of its selection box |
+| 2 | [`SankeyFlow`](clips/SankeyFlow.mp4) | Bands of flow travel between columns; each bar and total grows only as its flow arrives. |
+| 3 | [`NoticePile`](clips/NoticePile.mp4) | one notice lands alone and is held, then more, faster and faster, in a pile with depth; it can fold back |
+| 4 | [`CardFan`](clips/CardFan.mp4) | a card lands by shrinking and fans its siblings out from behind it, holds, folds them back and leaves upward |
+| 5 | [`BannerPop`](clips/BannerPop.mp4) | a banner grows out of its icon, a badge pops, title and body arrive by word, a sheen crosses it once |
+| 6 | [`RowExpand`](clips/RowExpand.mp4) | an inbox row opens in place into its message: the same avatar, sender and subject travel to the header |
+| 7 | [`PickList`](clips/PickList.mp4) | a command palette: a query typed, the list travels in one move until the target row sits in the band, Enter |
+| 8 | [`BoardDrag`](clips/BoardDrag.mp4) | a project board; the pointer lifts one card, carries it along an arc and drops it into another column |
+| 9 | [`StepList`](clips/StepList.mp4) | a stepped list carousel: the active label big beside an icon tile, neighbours fading by distance, steps accelerating |
+| 10 | [`TaskRun`](clips/TaskRun.mp4) | rows join a card one by one with a spinner that closes to a check as the next arrives, the cadence accelerating |
+| 11 | [`ActionMorph`](clips/ActionMorph.mp4) | a button becomes its own progress bar and closes into a check, the done label sliding out beside it |
+| 12 | [`Pointer`](clips/Pointer.mp4) | a pointer that looks right: arcing, decelerating travel, a lifting shadow, a squash press and a soft ring |
+| 13 | [`PromptAnswer`](clips/PromptAnswer.mp4) | a prompt typed and sent, the text travels to its bubble, an answer card grows out of the composer word by word |
+| 14 | [`ChatThread`](clips/ChatThread.mp4) | a chat in its window: typing dots widen into messages, a reply typed and sent from the composer, Read settles |
+| 15 | [`SettingsCard`](clips/SettingsCard.mp4) | a settings card driven by a pointer: a toggle, a segment and a slider changed one after another |
+| 16 | [`ToggleSwitch`](clips/ToggleSwitch.mp4) | a switch whose knob travels with a stretch and a small overshoot while the track takes the accent |
+| 17 | [`ValueSlider`](clips/ValueSlider.mp4) | a slider thumb follows eased keys, swelling with a soft accent halo while dragged, its value in a pill |
+| 18 | [`CalendarWave`](clips/CalendarWave.mp4) | a week fills in a wave: events appear as pale ghosts crossing the week diagonally, then take their colour |
+| 19 | [`PhoneDrop`](clips/PhoneDrop.mp4) | a phone drops in with weight, a notice settles, the camera pushes into its reply field, a reply is sent, it leaves |
+| 20 | [`SelectFrame`](clips/SelectFrame.mp4) | a 2 px accent selection frame dragged open from its top-left corner, handles popping on one after another |
+| 21 | [`HubPill`](clips/HubPill.mp4) | words append into a hub pill that widens to fit and inks in from colour; each word brings a tool tile with a connector dot; the tiles fly out past the camera |
+| 22 | [`GhostFill`](clips/GhostFill.mp4) | ghost slots round a mark take their colours one app tile at a time, scattered, faster and faster, label pills popping beside a few |
+| 23 | [`FeedRush`](clips/FeedRush.mp4) | a comment feed fills row by row, rushes into a vertical smear while a reading counter races, then brakes and lands on one highlighted row |
+| 24 | [`StatCount`](clips/StatCount.mp4) | glass stat cards cut on blank over a picture, their figures appear and count up in whole numbers, each at its own rate |
 
 ![UI & product previews, part 2](sheets/ui-product-2.webp)
 
 | # | id | What it does |
 |---|---|---|
-| 1 | [`DotCaret`](clips/DotCaret.mp4) | a dot drops into a browser address field and stretches into the caret; the placeholder goes, the field widens, the view pushes in |
-| 2 | [`ChipRoll`](clips/ChipRoll.mp4) | an app chip inside a sentence rolls like a slot reel to the next tool, its neighbours faint above and below, the line closing up |
-| 3 | [`LinkPanel`](clips/LinkPanel.mp4) | a column of sources joined to the rows of a panel by bracket connectors, light pulses run along them, each row lights as its pulse arrives and settles, the totals count up |
-| 4 | [`BentoFly`](clips/BentoFly.mp4) | on a cut, photo tiles, solid tiles, discs and a pill arrive from every side already moving and brake into a bento grid |
-| 5 | [`SendLaunch`](clips/SendLaunch.mp4) | the send button lifts away and the composer falls out of frame; on the cut a small spark of pixels on a dark ground leads the app window in with a smear |
-| 6 | [`FileDrop`](clips/FileDrop.mp4) | the pointer carries a file in on an arc, the file swinging from its tip like a pendulum, drops it into the composer, the send button appears |
-| 7 | [`Cursor3D`](clips/Cursor3D.mp4) | a chunky extruded arrowhead cursor with a satin top, a side wall and a soft shadow glides onto a button, presses and rests with a slow tilt |
-| 8 | [`BackdropSwap`](clips/BackdropSwap.mp4) | a phone holds its place at the centre while the pictures behind it hard-cut every five frames, the phone shifting a few pixels with each |
-| 9 | [`FloodAway`](clips/FloodAway.mp4) | the cards round a line flood one by one with a saturated colour, keeping their shape and corners, then blow away outward, the outer ones first, turning edge-on |
-| 10 | [`StickyType`](clips/StickyType.mp4) | a sticky label appears as a square, stretches while its words type into it and draws a connector to what it annotates |
-| 11 | [`RowCool`](clips/RowCool.mp4) | a progress log under a shimmering header: each row lands with its verb in its icon's colour, cools to the ink as the next arrives, the block nudging up |
-| 12 | [`SkeletonSweep`](clips/SkeletonSweep.mp4) | tinted skeleton bars cascade in a row a frame, then a warm band sweeps across and turns them into the real text behind it |
+| 1 | [`HandleGather`](clips/HandleGather.mp4) | a word types in fresh ink while small squares hop in from round the frame and lock as the handles of its selection box |
+| 2 | [`DotCaret`](clips/DotCaret.mp4) | a dot drops into a browser address field and stretches into the caret; the placeholder goes, the field widens, the view pushes in |
+| 3 | [`ChipRoll`](clips/ChipRoll.mp4) | an app chip inside a sentence rolls like a slot reel to the next tool, its neighbours faint above and below, the line closing up |
+| 4 | [`LinkPanel`](clips/LinkPanel.mp4) | a column of sources joined to the rows of a panel by bracket connectors, light pulses run along them, each row lights as its pulse arrives and settles, the totals count up |
+| 5 | [`BentoFly`](clips/BentoFly.mp4) | on a cut, photo tiles, solid tiles, discs and a pill arrive from every side already moving and brake into a bento grid |
+| 6 | [`SendLaunch`](clips/SendLaunch.mp4) | the send button lifts away and the composer falls out of frame; on the cut a small spark of pixels on a dark ground leads the app window in with a smear |
+| 7 | [`FileDrop`](clips/FileDrop.mp4) | the pointer carries a file in on an arc, the file swinging from its tip like a pendulum, drops it into the composer, the send button appears |
+| 8 | [`Cursor3D`](clips/Cursor3D.mp4) | a chunky extruded arrowhead cursor with a satin top, a side wall and a soft shadow glides onto a button, presses and rests with a slow tilt |
+| 9 | [`BackdropSwap`](clips/BackdropSwap.mp4) | a phone holds its place at the centre while the pictures behind it hard-cut every five frames, the phone shifting a few pixels with each |
+| 10 | [`FloodAway`](clips/FloodAway.mp4) | the cards round a line flood one by one with a saturated colour, keeping their shape and corners, then blow away outward, the outer ones first, turning edge-on |
+| 11 | [`StickyType`](clips/StickyType.mp4) | a sticky label appears as a square, stretches while its words type into it and draws a connector to what it annotates |
+| 12 | [`RowCool`](clips/RowCool.mp4) | a progress log under a shimmering header: each row lands with its verb in its icon's colour, cools to the ink as the next arrives, the block nudging up |
+| 13 | [`SkeletonSweep`](clips/SkeletonSweep.mp4) | tinted skeleton bars cascade in a row a frame, then a warm band sweeps across and turns them into the real text behind it |
 
 ## Objects & 3D
 
@@ -245,39 +246,40 @@ Each grid reads left to right, top to bottom, in the same order as the ids liste
 | 1 | [`FoilKnot`](clips/FoilKnot.mp4) | A ribbed iridescent knot turning in space, like holographic foil. |
 | 2 | [`TicketFan`](clips/TicketFan.mp4) | A foil macro pulls back into three fanned tickets with a moving light flare. |
 | 3 | [`PaperStubs`](clips/PaperStubs.mp4) | Perforated paper stubs bend and tumble in from the edges. |
-| 4 | [`TilePop`](clips/TilePop.mp4) | photo tiles pop on one a frame, scattered, then gather into a rising ribbon; each is born two-tone and cuts to true colour |
-| 5 | [`DealtStack`](clips/DealtStack.mp4) | photo cards dealt one on another in the gap of a line, each breaking through in square blocks, the stack fanning up and pushing the words apart |
-| 6 | [`BlobMerge`](clips/BlobMerge.mp4) | two round blobs drift together, merge with a liquid neck, split smaller, merge into a pill and shrink to a dot that snaps into the mark |
-| 7 | [`LockupType`](clips/LockupType.mp4) | the mark holds, then slides left in one glide as the name appears beside it a letter about every frame and a half, the lockup ending centred |
-| 8 | [`CubeSplit`](clips/CubeSplit.mp4) | an isometric cube splits into four, the four swing into a ring of eight blocks, and the ring tips over and lands flat as a pixel mark |
-| 9 | [`SquareTunnel`](clips/SquareTunnel.mp4) | a square opens into a ring and new squares are born in its hole, every ring growing outward at one speed, until the last grows solid over the frame |
-| 10 | [`PixelMark`](clips/PixelMark.mp4) | a mark of square cells assembles by trial, partial sets blinking on and off, then holds as hairline guides run out along its cell edges |
-| 11 | [`TumbleLockup`](clips/TumbleLockup.mp4) | the app tile grows from a dot with a tilt and overshoot, its glyph on it from the first frame, while the letters of the name tumble in two frames apart, small and slanted, rising into place in ink |
-| 12 | [`DotRing`](clips/DotRing.mp4) | scattered dots fly on arcs into a turning ring, stretch into dashes that close it, the ring floods with colour segment by segment and a light runs round it |
-| 13 | [`CurlRing`](clips/CurlRing.mp4) | a row of picture tiles turns to colour, tips into a diagonal and curls into a ring tile after tile, the ring spinning and imploding into the centre |
-| 14 | [`PillBurst`](clips/PillBurst.mp4) | tool pills burst out from behind a line and settle round it tilted; on the next line they fall under gravity and land in a heap at the bottom |
-| 15 | [`CellStack`](clips/CellStack.mp4) | square cells appear in a row on a white plate, rows join below as dots that grow, the plate becomes a square, then the rows light in turn like a loader |
-| 16 | [`DiagonalStream`](clips/DiagonalStream.mp4) | two bands of rounded picture cards run along one diagonal above and below a centred word, edge cards softened, each turned a little |
-| 17 | [`BlockPrint`](clips/BlockPrint.mp4) | a collage prints itself: rectangles land as flat pastel blocks and cut to their photographs a few frames later, some staying colour, the group creeping larger |
-| 18 | [`MarkDolly`](clips/MarkDolly.mp4) | an extreme close-up of the mark as an extruded bevelled solid pulls back and turns until the whole mark stands in the frame, then cuts to the flat mark |
-| 19 | [`PixelatePortrait`](clips/PixelatePortrait.mp4) | a photograph breaks into coarse blocks and cuts to the mark as a coarse one-bit pixel figure that sharpens in held resolution steps |
-| 20 | [`PlateSqueeze`](clips/PlateSqueeze.mp4) | the full colour field squeezes in from the sides, then from all four, into the small app icon plate round the mark, leaving a step of itself for a few frames |
-| 21 | [`PixelIris`](clips/PixelIris.mp4) | a ring of square pixels opens from a point and races past the corners, the next scene inside settling from soft and large to sharp |
-| 22 | [`ConstructType`](clips/ConstructType.mp4) | two handle dots, a hairline between them, a box opening to the right in held steps, and the name typing into it, each letter pale then ink |
-| 23 | [`MarkCondense`](clips/MarkCondense.mp4) | a blueprint of the mark draws itself (a hairline tile, a construction circle, corner handles), then the real mark condenses inside out of a pale mottled blur and the blueprint fades |
-| 24 | [`DotWave`](clips/DotWave.mp4) | a glowing dot opens sideways into a row of fine bars that lives like a level meter, dim rows above and below, and can calm back to one quiet dotted line |
+| 4 | [`ShaderOrb`](clips/ShaderOrb.mp4) | A glowing glass orb that listens, thinks, searches, creates and speaks, blending between states. |
+| 5 | [`TilePop`](clips/TilePop.mp4) | photo tiles pop on one a frame, scattered, then gather into a rising ribbon; each is born two-tone and cuts to true colour |
+| 6 | [`DealtStack`](clips/DealtStack.mp4) | photo cards dealt one on another in the gap of a line, each breaking through in square blocks, the stack fanning up and pushing the words apart |
+| 7 | [`BlobMerge`](clips/BlobMerge.mp4) | two round blobs drift together, merge with a liquid neck, split smaller, merge into a pill and shrink to a dot that snaps into the mark |
+| 8 | [`LockupType`](clips/LockupType.mp4) | the mark holds, then slides left in one glide as the name appears beside it a letter about every frame and a half, the lockup ending centred |
+| 9 | [`CubeSplit`](clips/CubeSplit.mp4) | an isometric cube splits into four, the four swing into a ring of eight blocks, and the ring tips over and lands flat as a pixel mark |
+| 10 | [`SquareTunnel`](clips/SquareTunnel.mp4) | a square opens into a ring and new squares are born in its hole, every ring growing outward at one speed, until the last grows solid over the frame |
+| 11 | [`PixelMark`](clips/PixelMark.mp4) | a mark of square cells assembles by trial, partial sets blinking on and off, then holds as hairline guides run out along its cell edges |
+| 12 | [`TumbleLockup`](clips/TumbleLockup.mp4) | the app tile grows from a dot with a tilt and overshoot, its glyph on it from the first frame, while the letters of the name tumble in two frames apart, small and slanted, rising into place in ink |
+| 13 | [`DotRing`](clips/DotRing.mp4) | scattered dots fly on arcs into a turning ring, stretch into dashes that close it, the ring floods with colour segment by segment and a light runs round it |
+| 14 | [`CurlRing`](clips/CurlRing.mp4) | a row of picture tiles turns to colour, tips into a diagonal and curls into a ring tile after tile, the ring spinning and imploding into the centre |
+| 15 | [`PillBurst`](clips/PillBurst.mp4) | tool pills burst out from behind a line and settle round it tilted; on the next line they fall under gravity and land in a heap at the bottom |
+| 16 | [`CellStack`](clips/CellStack.mp4) | square cells appear in a row on a white plate, rows join below as dots that grow, the plate becomes a square, then the rows light in turn like a loader |
+| 17 | [`DiagonalStream`](clips/DiagonalStream.mp4) | two bands of rounded picture cards run along one diagonal above and below a centred word, edge cards softened, each turned a little |
+| 18 | [`BlockPrint`](clips/BlockPrint.mp4) | a collage prints itself: rectangles land as flat pastel blocks and cut to their photographs a few frames later, some staying colour, the group creeping larger |
+| 19 | [`MarkDolly`](clips/MarkDolly.mp4) | an extreme close-up of the mark as an extruded bevelled solid pulls back and turns until the whole mark stands in the frame, then cuts to the flat mark |
+| 20 | [`PixelatePortrait`](clips/PixelatePortrait.mp4) | a photograph breaks into coarse blocks and cuts to the mark as a coarse one-bit pixel figure that sharpens in held resolution steps |
+| 21 | [`PlateSqueeze`](clips/PlateSqueeze.mp4) | the full colour field squeezes in from the sides, then from all four, into the small app icon plate round the mark, leaving a step of itself for a few frames |
+| 22 | [`PixelIris`](clips/PixelIris.mp4) | a ring of square pixels opens from a point and races past the corners, the next scene inside settling from soft and large to sharp |
+| 23 | [`ConstructType`](clips/ConstructType.mp4) | two handle dots, a hairline between them, a box opening to the right in held steps, and the name typing into it, each letter pale then ink |
+| 24 | [`MarkCondense`](clips/MarkCondense.mp4) | a blueprint of the mark draws itself (a hairline tile, a construction circle, corner handles), then the real mark condenses inside out of a pale mottled blur and the blueprint fades |
 
 ![Objects & 3D previews, part 2](sheets/objects-3d-2.webp)
 
 | # | id | What it does |
 |---|---|---|
-| 1 | [`OrbitRing`](clips/OrbitRing.mp4) | tiles ride a flat ellipse round a centre object, large and sharp in front, small, soft and dimmer behind it |
-| 2 | [`WireTetra`](clips/WireTetra.mp4) | a hairline between two dots turns in space, splits into a triangle, lifts into a wire tetrahedron, fills face by face with frosted glass and swings close as a warm light blooms inside |
-| 3 | [`SpiralFan`](clips/SpiralFan.mp4) | a square shrinks and tips, and the cards under it fan out like a deck along a spiral arm while the whole cloud spins clockwise and opens wide round the centre |
-| 4 | [`SlotSwap`](clips/SlotSwap.mp4) | between two words a picture card cuts to the next picture faster and faster, each a new size, the words hugging every card on the same frame |
-| 5 | [`CardDrift`](clips/CardDrift.mp4) | small cards float round a centred line at several depths, each drifting slowly outward at its own speed, while extra chips pop into the gaps one at a time |
-| 6 | [`MorphSurface`](clips/MorphSurface.mp4) | A 3D surface that changes shape, here a sphere becoming a vessel. |
-| 7 | [`studio-RecordLoop`](clips/studio-RecordLoop.mp4) | A seamless record-and-sleeve animation with editable cover art |
+| 1 | [`DotWave`](clips/DotWave.mp4) | a glowing dot opens sideways into a row of fine bars that lives like a level meter, dim rows above and below, and can calm back to one quiet dotted line |
+| 2 | [`OrbitRing`](clips/OrbitRing.mp4) | tiles ride a flat ellipse round a centre object, large and sharp in front, small, soft and dimmer behind it |
+| 3 | [`WireTetra`](clips/WireTetra.mp4) | a hairline between two dots turns in space, splits into a triangle, lifts into a wire tetrahedron, fills face by face with frosted glass and swings close as a warm light blooms inside |
+| 4 | [`SpiralFan`](clips/SpiralFan.mp4) | a square shrinks and tips, and the cards under it fan out like a deck along a spiral arm while the whole cloud spins clockwise and opens wide round the centre |
+| 5 | [`SlotSwap`](clips/SlotSwap.mp4) | between two words a picture card cuts to the next picture faster and faster, each a new size, the words hugging every card on the same frame |
+| 6 | [`CardDrift`](clips/CardDrift.mp4) | small cards float round a centred line at several depths, each drifting slowly outward at its own speed, while extra chips pop into the gaps one at a time |
+| 7 | [`MorphSurface`](clips/MorphSurface.mp4) | A 3D surface that changes shape, here a sphere becoming a vessel. |
+| 8 | [`studio-RecordLoop`](clips/studio-RecordLoop.mp4) | A seamless record-and-sleeve animation with editable cover art |
 
 ## Hosts
 

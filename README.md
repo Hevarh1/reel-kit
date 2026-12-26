@@ -41,7 +41,7 @@ You don't need to know any effect names. **Look first, then pick.**
 
 ### ▶ [Open the live gallery](https://hevarh1.github.io/reel-kit/)
 
-297 choices, 291 with moving previews. Search, filter, play, pick, then copy a ready-made prompt.
+299 choices, 293 with moving previews. Search, filter, play, pick, then copy a ready-made prompt.
 
 <a href="https://hevarh1.github.io/reel-kit/"><img src="docs/gallery/showcase/picker.jpg" alt="The gallery: preview cards with two styles picked and a prompt box at the bottom"></a>
 
@@ -103,6 +103,10 @@ Over MCP, call `browse_styles` and pass the chosen ids as `picks` to `start_moti
 ### The Atlas collection
 
 Fifteen components in [`workflows/motion/recipes/atlas`](workflows/motion/recipes/atlas), rebuilt for Remotion from the Atlas Stripe motion study: kinetic words, price and number rolls, a wordmark reveal, a 3D ticket stack and ring, checkout card, ripple check, seat sweep, "sold out" slam, particle burst, three transitions and the complete 12.5-second `TicketDrop` film. Pass your own copy and colors. The untouched original is in [`vendor/atlas`](vendor/atlas/NOTICE.md).
+
+### Signals
+
+Two components in [`workflows/motion/recipes/signals`](workflows/motion/recipes/signals) for AI and data stories. `ShaderOrb` is a glowing assistant orb that listens, thinks, searches, creates and speaks on cue, and can follow a voice recording's level. `SankeyFlow` turns your nodes and links into a chart whose bars and totals fill as the flow reaches them, with Kurdish and right-to-left labels. They are adapted from [OrbUI](https://github.com/designeraashish/orbui) and [beUI](https://github.com/starc007/ui-components), both MIT.
 
 To rebuild the previews after changing a component, run [`build.py`](workflows/motion/gallery/build.py), then [`showcase.py`](workflows/motion/gallery/showcase.py) for the images above.
 

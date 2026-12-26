@@ -88,6 +88,12 @@ def atlas_entries():
              'joined_script':'preserve_shaped_runs'} for entry in data['entries']]
 
 
+def signal_entries():
+    data=json.loads((HERE/'signals_catalog.json').read_text())
+    return [{**entry,'engine':'remotion','source':'workflows/motion/recipes/signals/'+entry['file'],
+             'import':"import {"+entry['name']+"} from '../../reel-kit/signals';",'collection':'signals'} for entry in data['entries']]
+
+
 def entries():
     data=catalog_entries()
     evidence=json.loads((HERE/'verification.json').read_text()) if (HERE/'verification.json').exists() else {}
@@ -100,7 +106,7 @@ def entries():
         ('MorphSurface','Subject-independent parametric 3D surfaces with fresh geometry, normals and visibility bounds for each frame.','subject product transform morph geometry deformation mesh shape','workflows/motion/recipes/MorphSurface.ts'),
         ('CinematicSequence','Connected cinematic shots with stable local clocks through iris, polygon and whip handoffs.','cinematic transition live scene camera handoff clock timeline','workflows/motion/recipes/CinematicSequence.tsx'),
         ('ContentMotionReview','Measure changing pixels inside selected fixed regions of a locked-camera proof; inspect subject action as well.','review static inside content subject motion proof','workflows/motion/content_motion.py')]]
-    return data+atlas_entries()+helpers+[{'name':name,'category':'studio','engine':'studio','summary':summary,'tags':tags,
+    return data+atlas_entries()+signal_entries()+helpers+[{'name':name,'category':'studio','engine':'studio','summary':summary,'tags':tags,
                  'source':('vendor/cinetic/'+api if api.startswith('examples/') else 'vendor/cinetic/skills/cinetic-studio/scripts/'+api.split('.')[0]+'.py'),
                  'api':api,'reel_kit_verification':evidence.get('studio',{}).get(name,{}),'joined_script':'shape_before_effect','audit':'Use motion_text for shaping; preserve joined glyphs before masks or transformations.'}
                 for name,api,summary,tags in STUDIO]

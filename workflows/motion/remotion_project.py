@@ -22,7 +22,7 @@ def create(folder,brief,*,width=1080,height=1920,language='auto'):
     shutil.copy2(HERE/'recipes/CinematicWorld.tsx',adapter/'CinematicWorld.tsx')
     for name in ('ActiveScene.tsx','SceneFrame.tsx','CinematicSequence.tsx','MorphSurface.ts'):
         shutil.copy2(HERE/'recipes'/name,adapter/name)
-    shutil.copytree(HERE/'recipes/atlas',adapter/'atlas')
+    for name in ('atlas','signals'):shutil.copytree(HERE/'recipes'/name,adapter/name)
     shutil.copy2(HERE/'recipes/cinematic.md',folder/'CINEMATIC.md')
     shutil.copy2(HERE/'recipes/living-cinema.md',folder/'LIVING-CINEMA.md')
     shutil.copy2(HERE/'recipes/brand-direction.md',folder/'BRAND-DIRECTION.md')
@@ -41,7 +41,7 @@ def create(folder,brief,*,width=1080,height=1920,language='auto'):
     (folder/'BRIEF.md').write_text('# Film brief\n\n'+brief.strip()+'\n',encoding='utf-8')
     (folder/'direction.json').write_text(json.dumps(packet,indent=2,ensure_ascii=False)+'\n')
     (folder/'BEATS.md').write_text('# Timed script and story\n\nAuthor from the brief before rendering.\n\n## Opening candidates\n\n## Beats and reading windows\n\n| Time | Visible copy / read window | Subject action and consequence | Internal event times | Camera | Handoff |\n| --- | --- | --- | --- | --- | --- |\n\n## Handoffs\n\n## Sound contacts\n\n## Polish findings\n')
-    (folder/'CREDITS.md').write_text('# Credits\n\nCinetic motion library: Leonxlnx, MIT.\nReel Kit adapters: repository license.\nInter and Vazirmatn: SIL Open Font License; licenses in public/reel-kit/fonts.\nRecord any supplied footage, brands and soundtrack terms here before delivery.\n')
+    (folder/'CREDITS.md').write_text('# Credits\n\nCinetic motion library: Leonxlnx, MIT.\nReel Kit adapters: repository license.\nReel Kit signals (ShaderOrb, SankeyFlow): adapted from OrbUI and beUI, MIT; notices in src/reel-kit/signals/LICENSES.txt.\nInter and Vazirmatn: SIL Open Font License; licenses in public/reel-kit/fonts.\nRecord any supplied footage, brands and soundtrack terms here before delivery.\n')
     # A truthful, neutral starter rather than a fixed final-film template.
     (folder/'src/films/main/Film.tsx').write_text('''import React from 'react';
 import {AbsoluteFill} from 'remotion';

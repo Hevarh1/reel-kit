@@ -6,6 +6,7 @@ import {
   BandWipe, CapsuleBurst, Checkout, FoilKnot, KineticWords, Odometer, PaperStubs, PriceRoll, RippleCheck, RippleHandoff,
   RiseWordmark, SeatSweep, SoldOutBurst, TicketDrop, TicketFan,
 } from '../reel-kit/atlas';
+import {SankeyFlow, ShaderOrb, type OrbCue} from '../reel-kit/signals';
 import {ActiveScene, type ActiveSceneKind} from '../reel-kit/ActiveScene';
 import {SceneFrame} from '../reel-kit/SceneFrame';
 import {CinematicSequence} from '../reel-kit/CinematicSequence';
@@ -73,6 +74,20 @@ const Framed: React.FC = () => {
     })}
   </AbsoluteFill>;
 };
+
+const ORB_CUES: OrbCue[] = [{at: 0, state: 'listening'}, {at: 1.5, state: 'thinking'}, {at: 3, state: 'searching'}, {at: 4.4, state: 'speaking'}];
+const OrbDemo: React.FC = () => <AbsoluteFill style={{background: '#0a0711', alignItems: 'center', justifyContent: 'center'}}>
+  <ShaderOrb cues={ORB_CUES} size={980} />
+</AbsoluteFill>;
+
+const FLOW_NODES = [{id: 'ads', label: 'Ads'}, {id: 'search', label: 'Search'}, {id: 'site', label: 'Site'}, {id: 'app', label: 'App'},
+  {id: 'buy', label: 'Buy'}, {id: 'later', label: 'Later'}];
+const FLOW_LINKS = [{source: 'ads', target: 'site', value: 34}, {source: 'ads', target: 'app', value: 18}, {source: 'search', target: 'site', value: 14},
+  {source: 'search', target: 'app', value: 26}, {source: 'site', target: 'buy', value: 30}, {source: 'site', target: 'later', value: 18},
+  {source: 'app', target: 'buy', value: 32}, {source: 'app', target: 'later', value: 12}];
+const FlowDemo: React.FC = () => <AbsoluteFill style={{background: '#f7f7f5', alignItems: 'center', justifyContent: 'center'}}>
+  <SankeyFlow nodes={FLOW_NODES} links={FLOW_LINKS} height={900} gutter={300} fontSize={76} nodeWidth={34} nodePadding={110} />
+</AbsoluteFill>;
 
 type Treatment = {key: string; name: string; palette: string[]};
 const Poster: React.FC<{treatment: Treatment}> = ({treatment}) => {
@@ -154,6 +169,8 @@ export const previews = () => {
     {make('pv-TicketFan', 2.6, <TicketFan />)}
     {make('pv-PaperStubs', 2.4, <PaperStubs background="#f7f7f5" />)}
     {make('pv-TicketDrop', 12.5, <TicketDrop />)}
+    {make('pv-ShaderOrb', 6, <OrbDemo />)}
+    {make('pv-SankeyFlow', 5, <FlowDemo />)}
     {(['rise', 'focus', 'reveal', 'scale'] as const).map(m => make('pv-text-' + m, 2.6, <TextMotion motion={m} />))}
     {(['assembly', 'flow', 'terrain', 'network'] as const).map(kind => make('pv-active-' + kind, 3, <ActiveScene kind={kind} />))}
     {make('pv-SceneFrame', 3, <Framed />)}

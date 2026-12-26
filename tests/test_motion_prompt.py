@@ -109,9 +109,9 @@ class PromptFilmTest(unittest.TestCase):
             if entry['preview']:
                 self.assertTrue((ROOT/'docs/gallery/clips'/(entry['preview']+'.mp4')).is_file(),entry['id'])
         with tempfile.TemporaryDirectory() as temp:
-            job=prompt_film.start('A ticket drop',temp,picks=['SeatSweep','style-editorial','SeatSweep'])
+            job=prompt_film.start('A ticket drop',temp,picks=['SeatSweep','style-editorial','SeatSweep','SankeyFlow'])
             saved=json.loads((Path(job['project'])/'reel-kit-job.json').read_text())
-            self.assertEqual([p['id'] for p in saved['picks']],['SeatSweep','style-editorial'])
+            self.assertEqual([p['id'] for p in saved['picks']],['SeatSweep','style-editorial','SankeyFlow'])
             self.assertIn('use every one',saved['instructions'])
             self.assertTrue((Path(job['project'])/'src/reel-kit/atlas/Scenes.tsx').is_file())
             with self.assertRaisesRegex(ValueError,'Unknown pick'):
