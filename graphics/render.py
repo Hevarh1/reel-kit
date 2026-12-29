@@ -1,6 +1,7 @@
 """Render the scene page to two video files: colour (straight alpha) and alpha-as-gray.
    python3 render.py <first_frame> <last_frame_exclusive> <tag> [--fps 30000/1001] [--dur seconds]
-   Output: work/<tag>_rgb.mp4 and work/<tag>_a.mp4. Run several frame ranges in parallel for long videos."""
+   Output: work/<tag>_rgb.mp4 and work/<tag>_a.mp4. For long videos render several frame ranges as separate parts:
+   parts.py runs them for you, as many at once as this machine can take."""
 import sys,subprocess,os,time,argparse,cv2,numpy as np
 from fractions import Fraction
 from playwright.sync_api import sync_playwright

@@ -395,6 +395,12 @@ For graphics changes, also run the browser render-order check:
 .venv/bin/python -m unittest discover -s tests -p 'test_split_render.py'
 ```
 
+For the footage tools (machine sizing, render parts, composite, delivery check):
+
+```sh
+.venv/bin/python -m unittest discover -s tests -p 'test_footage_tools.py'
+```
+
 Contributions are welcome. Keep Cinetic's vendored source unchanged; put integration changes in `workflows/motion/`. Include a focused regression or rendered example for behavior changes, retain asset/license credits and explain what was visually checked. Please keep personal media, browser downloads, environments, dependencies and generated render folders out of Git.
 
 Found a problem or have an example to share? [Open an issue](https://github.com/Hevarh1/reel-kit/issues) with the command or prompt, platform/runtime versions and a small reproduction. Avoid including private footage or credentials.

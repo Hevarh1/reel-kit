@@ -27,7 +27,9 @@ def ex(i0,i1,base):
     return str(base)+''.join('+'+q for q in parts)
 Z=ex(2,3,1); Y=ex(4,5,0)
 x0=f"{CX}-{CX}/({Z})"; x1=f"{CX}+{W-CX}/({Z})"; y0=f"{CY}-({CY}+({Y}))/({Z})"; y2=f"{CY}+({H-CY}-({Y}))/({Z})"
-fc=(f"[0:v]fps={a.fps},format=yuv420p,perspective=x0='{x0}':y0='{y0}':x1='{x1}':y1='{y0}':x2='{x0}':y2='{y2}':x3='{x1}':y3='{y2}':sense=source:eval=frame:interpolation=cubic[v1];"
+# no zoom or shift anywhere in this part: the warp would map every pixel onto itself, so leave it out (same frames, less work)
+warp='' if (Z,Y)==('1','0') else f",perspective=x0='{x0}':y0='{y0}':x1='{x1}':y1='{y0}':x2='{x0}':y2='{y2}':x3='{x1}':y3='{y2}':sense=source:eval=frame:interpolation=cubic"
+fc=(f"[0:v]fps={a.fps},format=yuv420p{warp}[v1];"
     f"[2:v]fps={a.fps},format=gray[fa];[1:v]fps={a.fps}[fr];[fr][fa]alphamerge[f];[v1][f]overlay=shortest=1,format=yuv420p[vo]")
 cmd=['ffmpeg','-y','-v','error','-stats','-ss',f'{S:.5f}','-t',f'{D+0.3:.5f}','-i',a.video,'-i',a.rgb,'-i',a.alpha,
  '-filter_complex',fc,'-map','[vo]','-an','-frames:v',str(a.f1-a.f0),'-c:v','libx264','-preset',a.preset,'-crf',a.crf,'-g','30','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-video_track_timescale','30000',a.out]

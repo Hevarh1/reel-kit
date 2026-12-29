@@ -110,6 +110,8 @@ python3 cut/export_clips.py source.mov cuts.json clips_out       # full quality,
 ffmpeg -f concat -safe 0 -i clips_out/list.txt -c copy clean_video.mp4
 python3 cut/cut_audio.py a48.wav cuts.json clean_audio.wav
 ```
+`export_clips.py` encodes with x264 `medium` at crf 15. The clips are a working copy that `comp.py` encodes again, and on test footage `medium` gave the same file size and the same final picture as `slow` for about 30% less processor time (`--preset slow` brings the old setting back).
+
 **The word-ending rule.** Many speakers let the last word of a sentence fade out. `bounds.py` treats the sound as finished only when the level stays under -72 dB for 100 ms, then adds 0.22 s after it and 0.12 s before the next onset. Cutting on a simple loudness threshold clips those endings.
 
 When a line was said several times, keep the last clean take. If the transcript is not available yet, `repeats.py` finds stretches that contain the same audio.
@@ -130,9 +132,10 @@ The page is deterministic: `renderAt(t)` sets every element from the time alone,
 
 ```
 python3 shot.py sheet.jpg 1 5 9 --video ../proxy_of_clean.mp4   # check stills first, every scene
-python3 render.py 0 900 g0 &                                     # then render, in parallel parts
-python3 render.py 900 1800 g1
+python3 parts.py 0 1800                                          # then render: 900-frame parts g0, g1, sized to this machine
 ```
+`parts.py` runs `render.py F0 F1 tag` once per part (`render.py 0 900 g0`, `render.py 900 1800 g1`) and decides how many run at the same time from the machine: fast cores, free memory (a part needs about 2 GB), a laptop without a fan (at most 2) and low power mode (1). The number never changes where a part starts or ends, only how many run together; on a hot or busy laptop the parts simply run one after another. `python3 _machine.py` shows the number, `--jobs N` or `REEL_JOBS=N` sets it, `--plan` lists the parts without rendering, and `python3 parts.py 0 1800 --only g1` re-renders one part after a change.
+
 Add `--blur 4` to either command for motion blur (4 sub-frames averaged over a 180-degree shutter; about 4 times slower; use the same setting for every part). Off by default.
 `render.py` writes `work/<tag>_rgb.mp4` (colour) and `work/<tag>_a.mp4` (alpha). `shot.py` also writes `work/xform.json` (zoom and shift of the speaker video) and `work/sfx_events.json`.
 
@@ -158,7 +161,7 @@ The result lands around -14 LUFS. All effects are synthesized, so there is nothi
 ```
 python3 qa/check.py final_reel.mp4 --frames <frames of the clean cut> --clean clean_video.mp4 --sheet safe.jpg
 ```
-PASS / WARN / FAIL for size, frame rate, codec, frame count, audio format, loudness, true peak, silences, black or frozen picture, and whether frame 0 already has the graphics. `safe.jpg` shades the parts of the frame the app covers. Exit code 1 if anything fails. Needs only ffmpeg and Python.
+PASS / WARN / FAIL for size, frame rate, codec, frame count, audio format, loudness, true peak, silences, black or frozen picture, and whether frame 0 already has the graphics. All of these come from one read of the file. `safe.jpg` shades the parts of the frame the app covers. Exit code 1 if anything fails. Needs only ffmpeg and Python.
 
 ### Extras
 - `python3 subs/outline.py transcript.json`: numbered outline of the talk with hints (lists, numbers, pauses, hook, call to action) for planning which line gets which graphic.
@@ -181,6 +184,8 @@ PASS / WARN / FAIL for size, frame rate, codec, frame count, audio format, loudn
 - `scale`/`crop`/`overlay` with integer positions make slow zooms shimmer. `comp.py` zooms with the `perspective` filter at sub-pixel precision.
 - Web fonts load lazily per script subset, so the first frames can render without text. `render.py` plays the whole timeline once before capturing.
 - Premultiplied alpha brightens edges after YUV conversion. Layers are stored as straight colour plus a separate alpha video.
+- A few edge pixels are not perfectly repeatable. In the Sorani demo, the frames in the second after a step dot finishes scaling in (241 to 275) came out with a handful of different antialiasing pixels depending on which frame the render started from, and from some starting frames they differed between two runs of the same command (a few dozen pixels per frame, worst frame 73 dB PSNR against another run: far below visible). The cause was not found; waiting 1.5 s before each screenshot did not settle it. Renders that start at frame 0 with the capture loop as it is were repeatable in every test, which is why three faster ways to capture were tried and left out: a decode thread beside the capture loop (23% quicker), several browsers taking turns frame by frame, and direct DevTools screenshots each changed those pixels. Whole parts run side by side (`parts.py`) remain the way to use more of the machine.
+- When a part has no zoom or shift, `comp.py` leaves the `perspective` filter out. The result is byte-identical and costs about 13% less processor time.
 
 ## Licence
 

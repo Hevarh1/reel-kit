@@ -72,6 +72,7 @@ Do not run ahead a stage. Do not make content decisions (which section to drop t
 ## Compositing and sound
 
 - Render layers in parts whose frame ranges match the composite parts exactly; give `comp.py` the matching layer files. Never seek into layer files.
+- Render the parts with `python3 graphics/parts.py F0 F1` and let it decide how many run at once (it reads the cores, free memory, fan and low power mode). Do not start several `render.py` by hand on a laptop: too many at once only adds heat and memory pressure. Run the composite parts one after another; x264 already uses every core.
 - Zoom range 1.00 to about 1.08, slow. If the user dislikes camera movement, set every zoom to 1.0 and recomposite; layers do not need re-rendering.
 - Zoom/shift change = recomposite only. Text or graphic change = re-render that part. Audio change = re-mux.
 - SFX quiet: whooshes -22 to -25 dB, ticks -27 to -31, at most one impact. Voice chain and mix are in `sound/voice.sh`; aim for about -14 LUFS.
