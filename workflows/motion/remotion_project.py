@@ -59,7 +59,7 @@ export const duration=180;
         'language':packet['language'],
         'starter_sha256':hashlib.sha256((folder/'src/films/main/Film.tsx').read_bytes()).hexdigest(),
     },indent=2)+'\n')
-    (folder/'DIRECTOR.md').write_text('# Reel Kit director\n\nRead '+str(ROOT/'skill/motion.md')+' and '+str(HERE/'CAPABILITIES.md')+'.\n\nAll 192 library entries are in src/kit/library. Search via motion_library or the Reel Kit CLI.\nUse src/reel-kit/ReelText for Kurdish/Arabic and mixed lines. Never split joined-script characters into HTML spans.\n\nInstall once with npm install, then npm run check. Use scripts/frames.mjs for previews, joins, sound and final renders. Read the bundled rendering guide before final delivery.\n')
+    (folder/'DIRECTOR.md').write_text('# Reel Kit director\n\nRead '+str(ROOT/'skill/motion.md')+' and '+str(HERE/'CAPABILITIES.md')+'.\n\nAll 192 library entries are in src/kit/library. Search via motion_library or the Reel Kit CLI.\nUse src/reel-kit/ReelText for Kurdish/Arabic and mixed lines. Never split joined-script characters into HTML spans.\n\nInstall once with npm install, then npm run check. Use scripts/frames.mjs for previews, joins, sound and final renders, started as python '+str(HERE/'production.py')+' frames PROJECT COMMAND so it uses the GPU settings and waits for other renders. Read the bundled rendering guide before final delivery.\n')
     from compatibility import apply
     from demo_assets import install
     apply(folder)

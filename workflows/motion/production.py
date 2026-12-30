@@ -7,16 +7,23 @@ MCP's data renderer deliberately does not call this module.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import uuid
 
+from render_slot import concurrency, one_render
+
 HERE = Path(__file__).resolve().parent
 
 
-def run(command, project):
-    subprocess.run(command, cwd=project, check=True)
+# frames.mjs commands that open the browser; the others only read files and need no slot.
+FRAMES_RENDERS = {'sheet', 'still', 'render', 'audio', 'final', 'joins'}
+
+
+def run(command, project, **kw):
+    subprocess.run(command, cwd=project, check=True, **kw)
 
 
 def manifest(project):
@@ -57,7 +64,7 @@ def render(project, *, proof=False, frames=None):
     output.parent.mkdir(exist_ok=True)
     run(['npm', 'run', 'check'], project)
     command = cli(project) + ['render', 'src/index.ts', 'main', str(output),
-                              '--concurrency=1', '--gl=angle', '--log=error']
+                              f'--concurrency={concurrency()}', '--gl=angle', '--log=error']
     if proof:
         command += ['--scale=0.5']
     if frames:
@@ -67,7 +74,8 @@ def render(project, *, proof=False, frames=None):
             # Sub-second motion samples are too short for gated loudness
             # measurement. Review them as visual proofs; score the full film.
             command += ['--muted']
-    run(command, project)
+    with one_render() as slot:
+        run(command, project, **slot)
     info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', str(output)]))
     audio = any(s.get('codec_type') == 'audio' for s in info['streams'])
     if audio:
@@ -108,15 +116,40 @@ def render(project, *, proof=False, frames=None):
     return result
 
 
+def frames(project, arguments):
+    """Run the project's own frames.mjs with Reel Kit's graphics and concurrency settings.
+
+    The script is bundled third-party code, so the settings go in through the variables it already reads.
+    Values the user has set are kept.
+    """
+    project = Path(project).resolve(strict=True)
+    script = project / 'scripts/frames.mjs'
+    if not script.is_file():
+        raise ValueError('This project has no scripts/frames.mjs.')
+    env = dict(os.environ)
+    env.setdefault('CINETIC_GL', 'angle')
+    env.setdefault('CINETIC_CONCURRENCY', str(concurrency()))
+    command = ['node', str(script), *arguments]
+    if FRAMES_RENDERS & set(arguments[:1]) or (arguments[:1] == ['library'] and '--strip' in arguments):
+        with one_render() as slot:
+            run(command, project, env=env, **slot)
+    else:
+        run(command, project, env=env)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest='command', required=True)
     subs.add_parser('setup').add_argument('project', type=Path)
     r = subs.add_parser('render'); r.add_argument('project', type=Path)
     r.add_argument('--proof', action='store_true'); r.add_argument('--frames')
+    f = subs.add_parser('frames', help="Run the project's scripts/frames.mjs with Reel Kit's render settings")
+    f.add_argument('project', type=Path); f.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.command == 'setup':
         setup(args.project)
+    elif args.command == 'frames':
+        frames(args.project, args.arguments)
     else:
         print(json.dumps(render(args.project, proof=args.proof, frames=args.frames), indent=2))
 

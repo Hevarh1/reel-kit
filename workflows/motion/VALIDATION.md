@@ -1,5 +1,50 @@
 # Integration verification
 
+## Render concurrency — 2026-12-30
+
+MacBook Air M4 (10 cores, no fan, 24 GB), mains power, macOS Low Power Mode on,
+Remotion 4.0.545 with its matched headless browser and `--gl=angle`. Renders ran
+one at a time from a prebuilt bundle, 180 frames each, in rising then falling
+order. Seconds are wall time; CPU is processor time summed over the render's
+processes, and memory is their peak.
+
+| Film | Frames at once | Seconds | CPU s | Memory GB |
+| --- | --- | --- | --- | --- |
+| 2D, 1080×1920 (`film-2943dd328d10`, 2150–2329) | 1 | 12.4 / 11.9 | 30 | 1.6 |
+| | **2** | 9.7 / 28.1 / 8.8 / 8.9 | 38 | 1.8 |
+| | 3 | 8.7 / 9.0 | 41 | 2.2 |
+| | 4 | 9.2 / 9.0 | 44 | 2.5 |
+| Three.js, 1080×1920 (`coffee-copper-ckb`, 560–739) | 1 | 18.1 / 17.1 | 31 | 1.7 |
+| | **2** | 11.5 / 12.1 | 43 | 2.1 |
+| | 3 | 11.2 / 12.0 | 52 | 2.5 |
+| | 4 | 11.4 / 11.9 | 55 | 2.9 |
+| Gallery, 480×270 (`library-fx`, 300–479) | 1 | 13.9 / 11.2 | 8 | 0.9 |
+| | 2 | 6.9 / 6.9 | 8 | 1.2 |
+| | **3** | 5.3 / 5.3 | 9 | 1.4 |
+| | 5 (previous) | 4.9 / 5.0 | 13 | 2.0 |
+
+- The 28.1 s run is an unexplained stall: its CPU time was normal and two repeats
+  took 8.8 and 8.9 s.
+- Films use 2 and gallery previews use 3. `REEL_CONCURRENCY` overrides both, up to
+  the available cores.
+- One worker had been chosen together with the matched browser to stop corruption
+  seen in system Chrome 159, so pictures were compared with the concurrency 1
+  result. Repeats at 1 were identical. The 2D film at 2 was identical in all 180
+  frames. Lossless frames of the Three.js film at 2 differed by at most 1 of 255
+  levels in under 0.001% of a frame's pixels; the encoder amplifies that a little
+  in the MP4. At 3 and 4 the 2D film drew thin lines in one tilted layer slightly
+  differently, which is not visible at normal size.
+- `frames.mjs` settings on the 2D film at concurrency 2: 16.1 / 16.0 s without
+  `--gl`, against about 9 s with `--gl=angle`. `production.py frames` sets it.
+- The complete 28-second, 1,680-frame Three.js film rendered through
+  `production.py` without a crash or export error. Browser memory rose from about
+  1.0 to 1.4 GB during the render. Against the earlier one-worker master, no
+  32-pixel block of any frame differed by more than 3.5 levels on average, so there
+  were no missing or corrupt tiles. Films longer than this were not tested here.
+- A second render started during that film waited and then completed.
+- The lock is tested on macOS. Its Windows branch is covered by a simulated test
+  only, and Linux uses the same system call as macOS. Temperature was not measured.
+
 ## Simple-prompt production — 2026-12-18
 
 - 22 Python/MCP tests pass, including real stdio discovery/calls of
@@ -19,8 +64,8 @@
   `proof_needs_visual_review` plus the proof path in the job. Sub-second ranges
   are deliberately muted because gated loudness measurement requires a longer
   sample; the complete film retains mastered audio.
-- Production uses matching Chrome Headless Shell 158.0.8127.2 with one graphics
-  worker, avoiding the intermittent corruption found with system Chrome 159.
+- Production used matching Chrome Headless Shell 158.0.8127.2 with one graphics
+  worker (since raised to two, see above), avoiding the intermittent corruption found with system Chrome 159.
   This matching path also rendered the 22-second Obsidian promo cleanly.
 - Fixture: `examples/motion/PromptProductionFilm.tsx`. Generated evidence:
   `examples/motion/exports/prompt-production/exports/film-e5f2a44215a9-master.mp4`

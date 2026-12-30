@@ -34,7 +34,7 @@ After updating this server, restart its MCP connection to load the new tools.
 
 The returned commands use `workflows/motion/production.py`: setup installs the
 project dependencies and matching headless browser; rendering type-checks,
-uses one graphics worker, masters composed audio and checks the decoded movie.
+renders one film at a time, masters composed audio and checks the decoded movie.
 Full source is authored and executed with the coding assistant's own file and
 terminal tools. The data-only endpoint remains separate from source execution.
 

@@ -23,7 +23,8 @@ selects Sorani/RTL even when the request itself is English.
 Use `workflows/motion/production.py setup PROJECT`, author the original film,
 then run `production.py render PROJECT --proof --frames A-B` around the hard
 handoff. After visual review run `production.py render PROJECT`. It type-checks,
-uses Remotion's matching headless browser with one worker, masters composed
+uses Remotion's matching headless browser, draws two frames at once
+(`REEL_CONCURRENCY` overrides), waits for any other Reel Kit render, masters composed
 audio with Cinetic and produces decoded QA sheets and a report. Inspect those
 and the actual moving film. A silent picture needs a score and a fresh review
 before delivery unless silence was requested. Full-source production uses the

@@ -9,7 +9,6 @@ The work folder is disposable; only docs/gallery/ is meant to be committed.
 """
 import argparse
 import json
-import os
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +22,7 @@ sys.path.insert(0, str(MOTION))
 sys.path.insert(0, str(ROOT / 'workflows/general'))
 
 import library  # noqa: E402
+from render_slot import PREVIEW, concurrency, one_render  # noqa: E402
 
 FPS = 30
 SIZE = 480  # preview width for 16:9 clips; vertical clips use height 480
@@ -99,8 +99,9 @@ def render(folder, work, composition, scale, force):
     if out.exists() and not force:
         return out
     print('render', composition, flush=True)
-    run(['npx', 'remotion', 'render', 'src/index.ts', composition, out, f'--scale={scale}', '--crf=16', '--gl=angle',
-         f'--concurrency={max(1, (os.cpu_count() or 4) // 2)}', '--overwrite', '--muted'], cwd=folder, timeout=3600)
+    with one_render() as slot:
+        run(['npx', 'remotion', 'render', 'src/index.ts', composition, out, f'--scale={scale}', '--crf=16', '--gl=angle',
+             f'--concurrency={concurrency(PREVIEW)}', '--overwrite', '--muted'], cwd=folder, timeout=3600, **slot)
     return out
 
 

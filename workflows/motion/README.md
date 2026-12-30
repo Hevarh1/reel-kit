@@ -33,6 +33,14 @@ It returns explicit visual/sound review status, and marks a silent picture as
 needing a score unless silence was requested. First setup installs the project's
 Node dependencies and matching browser. Later renders reuse them.
 
+Films render two frames at once on the GPU (`--gl=angle`), the setting that
+measured close to the fastest with the least work
+([numbers](VALIDATION.md#render-concurrency--2026-12-30)). Set
+`REEL_CONCURRENCY=1` for less heat and memory, or a higher number to experiment;
+it is held to the cores available. Only one Remotion render started by Reel Kit
+runs at a time on a computer. A second one waits, and the system frees the slot
+if a render crashes. `REEL_RENDER_LOCK=0` turns the waiting off.
+
 The AI director is the connected coding assistant with file/terminal access;
 this repository does not contain a standalone model or a chat application.
 MCP-only data clients retain the separate plan renderer and cannot execute
@@ -107,7 +115,11 @@ npm run check
 The scaffold includes all library source, `src/reel-kit/ReelText.tsx`, local
 English/Kurdish fonts, the brief and beat/credit files. The assistant authors
 `src/films/main/Film.tsx` and uses the bundled `scripts/frames.mjs` to preview,
-inspect joins and render. `node scripts/frames.mjs --help` and
+inspect joins and render. Run it through Reel Kit to get GPU drawing, the
+measured concurrency and the one-at-a-time slot:
+`production.py frames PROJECT render --range 0-449` (any `frames.mjs` command
+works). `CINETIC_GL` and `CINETIC_CONCURRENCY` still override it; use
+`CINETIC_GL=swangle` when a GPU is unstable. The header of `scripts/frames.mjs` and
 `motion_guidance(topic="rendering")` explain those commands. Creation does not
 install packages or execute generated film source through MCP. The complete
 library was type-checked and all 192 entries had bilingual sampled renders; each new film
