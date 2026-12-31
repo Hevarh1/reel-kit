@@ -119,6 +119,25 @@ class CompositeTest(unittest.TestCase):
                 self.assertEqual(counted(d / f'{name}.mp4'), 20)
             self.assertNotEqual((d / 'still.mp4').read_bytes(), (d / 'zoom.mp4').read_bytes())
 
+    def test_skipping_the_warp_on_still_frames_changes_nothing(self):
+        # a split screen between two zooms, an odd shift, a shift up, and a gap with neither
+        split = [[0, .5, 1.0, 1.05, 0, 0], [.5, .8, 1, 1, 0, 152], [.8, 1.6, 1, 1, 152, 152], [1.6, 1.9, 1, 1, 152, 0], [2.3, 3, 1.02, 1.06, 0, 0]]
+        cases = {'split': (split, 0, 80), 'later part': (split, 31, 85), 'odd': ([[.5, 1.5, 1, 1, 31, 31]], 0, 60), 'up': ([[.5, 1.5, 1, 1, -40, -40]], 0, 60),
+                 'two shifts': ([[.2, .9, 1, 1, 40, 40], [1.2, 1.8, 1, 1, 96, 96]], 0, 60)}
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            for name, source in (('clean', 'testsrc2=s=270x480:r=30000/1001'), ('rgb', 'testsrc=s=270x480:r=30000/1001'), ('alpha', 'color=gray:s=270x480:r=30000/1001')):
+                made = run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', source, '-frames:v', '110', *ENCODE, d / f'{name}.mp4')
+                self.assertEqual(made.returncode, 0, made.stderr)
+            for name, (xform, f0, f1) in cases.items():
+                (d / 'x.json').write_text(json.dumps(xform))
+                for out, extra in (('quick', []), ('full', ['--warp-all'])):
+                    result = run(sys.executable, ROOT / 'compose/comp.py', '--video', d / 'clean.mp4', '--rgb', d / 'rgb.mp4', '--alpha', d / 'alpha.mp4', '--xform', d / 'x.json',
+                                 '--f0', f0, '--f1', f1, '--size', '270x480', '--centre', '131,150', '--preset', 'ultrafast', '--out', d / f'{out}.mp4', *extra)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(counted(d / 'quick.mp4'), f1 - f0)
+                self.assertEqual((d / 'quick.mp4').read_bytes(), (d / 'full.mp4').read_bytes(), name)
+
 
 if __name__ == '__main__':
     unittest.main()

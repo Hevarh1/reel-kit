@@ -5,11 +5,13 @@ import unittest
 from pathlib import Path
 from shutil import copy2
 
+import cv2
+import numpy as np
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'graphics'))
-from _browser import chrome_kwargs
+from _browser import chrome_kwargs, quick_shots
 
 
 class SplitRenderTest(unittest.TestCase):
@@ -41,6 +43,18 @@ class SplitRenderTest(unittest.TestCase):
                     page.wait_for_timeout(300)
                     self.assertFalse(errors, errors)
                     self.assertEqual(first,page.screenshot())
+                    # render.py's quicker capture must give the same transparent picture as Playwright's own. Drawing the same
+                    # moment twice can itself move a few edge pixels in Chrome (7 of 2 million here), so allow a handful
+                    pixels=lambda png: cv2.imdecode(np.frombuffer(png,np.uint8),cv2.IMREAD_UNCHANGED)
+                    shoot=quick_shots(page)
+                    for t in (.5,2,4.5):
+                        page.evaluate(f'renderAt({t})')
+                        page.wait_for_timeout(300)
+                        expected=pixels(page.screenshot(type='png',omit_background=True))
+                        self.assertEqual(expected.shape,(1920,1080,4))
+                        actual=pixels(shoot(t))
+                        self.assertEqual(expected.shape,actual.shape)
+                        self.assertLess(int((expected!=actual).any(axis=2).sum()),50,f'capture differs at {t} s')
                 finally:
                     browser.close()
 
